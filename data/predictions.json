@@ -1,591 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-30T08:48:50+01:00",
+ "generatedAt": "2026-12-01T08:47:19+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 27,
-  "resolved": 27,
+  "active": 22,
+  "resolved": 32,
   "byDomain": {
-   "Geopolitics": 6,
-   "AI": 1,
-   "Crypto": 16,
-   "Macro": 4
+   "Macro": 4,
+   "Crypto": 14,
+   "Geopolitics": 4
   }
  },
  "predictions": [
-  {
-   "id": "37cc34ac5c",
-   "question": "By Nov 30, 2026, will the US government officially confirm a suspension of intelligence sharing with Ukraine or of PURL weapons purchases for Ukraine?",
-   "domain": "Geopolitics",
-   "status": "Active",
-   "confidence": "Low",
-   "probLow": 1.0,
-   "probHigh": 7.0,
-   "midpoint": 4.0,
-   "horizon": "2026-11-30",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-11-30",
-   "created": "2026-10-16",
-   "summary": "Washington has threatened to cut intelligence sharing and PURL weapons purchases if Kyiv keeps striking Russian energy. This asks whether the US officially confirms such a cut, not just anonymous reports, by end of November.",
-   "triggers": [
-    {
-     "label": "Toward yes",
-     "text": "Ukraine keeps striking Russian refineries after Zelensky ended the energy-strike pause (Oct 14); Trump escalates rhetoric ('disgrace', calls for a new Ukrainian leader); NATO says PURL deliveries halted; on-record US confirmation of withheld missile warnings."
-    },
-    {
-     "label": "Toward no",
-     "text": "a working energy ceasefire accepted by both sides; diesel/oil prices easing; US officials continuing to say intel is flowing; EU-brokered de-escalation."
-    }
-   ],
-   "resolution": "Resolves YES only on an on-the-record confirmation by the White House, Pentagon, State Department, ODNI or the President that intelligence sharing or PURL purchases for Ukraine are suspended/paused (full or a named category). Anonymous-source reports or Ukrainian claims alone do not count. Resolves NO otherwise by Nov 30, 2026.",
-   "market": null,
-   "sources": [
-    {
-     "publisher": "Al Jazeera",
-     "date": "Oct 19 2026",
-     "note": "Rubio: 'There has been no pause' in intelligence sharing; Zelensky: sharing was interrupted then 'deblocked'",
-     "url": "https://www.aljazeera.com/news/2026/10/19/rubio-says-there-was-no-us-pause-in-intelligence-sharing-with"
-    },
-    {
-     "publisher": "Ukrainian News Agency",
-     "date": "Oct 26 2026",
-     "note": "Zelensky (Oct 24 interview): US ballistic intel flow fully restored; 2 of 3 Oslo issues resolved; Kushner again urged no refinery strikes",
-     "url": "https://ukranews.com/en/news/1183395-the-provision-of-u-s-intelligence-on-ballistics-in-ukraine-has-been-fully-restored-zelenskyy"
-    },
-    {
-     "publisher": "CNN",
-     "date": "Oct 11 2026",
-     "note": "US warned it could suspend intel sharing and PURL purchases if Kyiv keeps hitting Russian energy; precedent: March 2025 suspension",
-     "url": "https://www.cnn.com/2026/10/11/politics/ukraine-us-weapons-intelligence"
-    },
-    {
-     "publisher": "CNBC",
-     "date": "Oct 16 2026",
-     "note": "Trump on record: 'it wasn't me… it's the same as it's always been'; restrictions cut connectivity above 160 kph",
-     "url": "https://www.cnbc.com/2026/10/16/trump-denies-musk-claim-he-ordered-starlink-restrictions-in-ukraine.html"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-16",
-     "from": null,
-     "to": [
-      25.0,
-      40.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-10-18",
-     "from": [
-      25.0,
-      40.0
-     ],
-     "to": [
-      20.0,
-      35.0
-     ],
-     "reason": "The Oct 16 Reuters/Defense News report (order to throttle Starshield came from inside the White House) shows the US is willing to curb support quietly, but (a) a Starshield throttle is not intel sharing or PURL, so it doesn't count under the resolution rules, (b) it rests on anonymous officials, which also doesn't count, and (c) the on-record line is denial: Trump on Oct 16 ('it wasn't me… same as it's always been') and earlier that intel is still being shared. The administration is choosing deniable curbs over announced suspensions, so on-record confirmation by Nov 30 looks a bit less likely, even as pressure on Kyiv rises."
-    },
-    {
-     "date": "2026-10-30",
-     "from": [
-      20.0,
-      35.0
-     ],
-     "to": [
-      10.0,
-      20.0
-     ],
-     "reason": "The on-record US line is now explicit denial plus restoration: Rubio (Oct 19) 'There has been no pause', and Zelensky said on Oct 24 that the US ballistic-missile warning flow is fully restored after the Oslo talks (Starlink speed limits also resolved; Patriots still short). An on-record confirmation of a suspension would now require a fresh rupture, e.g. renewed Ukrainian refinery strikes after Kushner again asked Kyiv to stop. 31 days left. Stale After moved to 2026-11-13. [Backfill run: the Oct 28–30 daily reviews did not run.]."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      10.0,
-      20.0
-     ],
-     "to": [
-      3.0,
-      17.0
-     ],
-     "reason": "Rule: judgment (no liquid market). Nine days left and still no on-record US confirmation of a suspension; the last on-record US line remains denial/restoration (Rubio Oct 19; Zelensky Oct 20/24 on restored early-warning intel). Poland's Nov 13 decision to stop funding its own PURL contributions (Tusk via Interfax-Ukraine) is a European funding move, not a US suspension, so it does not count. Midpoint 10% (down 5 for the shrinking window with no fresh rupture); half-width 7 for a ~1–1.5-week horizon. Stale After → 2026-11-27."
-    },
-    {
-     "date": "2026-11-28",
-     "from": [
-      3.0,
-      17.0
-     ],
-     "to": [
-      1.0,
-      7.0
-     ],
-     "reason": "Rule: judgment (no liquid market). Two days left and still no on-record US confirmation of a suspension of intelligence sharing or PURL purchases; the 27–28 Nov news scan (X news search on intelligence sharing / PURL) shows only peace-deal rhetoric (Putin claiming the EU blocks a US–Russia deal) and continued strikes, no US rupture. Midpoint 4% for the shrinking window; half-width capped by the distance to 0. Stale After stays 2026-11-30 (resolution)."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "488c42e11a",
-   "question": "Will Google publicly release its next Gemini 'Pro' model by Nov 30, 2026?",
-   "domain": "AI",
-   "status": "Active",
-   "confidence": "Medium",
-   "probLow": 1.0,
-   "probHigh": 4.0,
-   "midpoint": 2.5,
-   "horizon": "2026-11-30",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-11-30",
-   "created": "2026-10-18",
-   "summary": "Google just shipped Gemini 4 Argon and says the rest of the Gemini 4 family is coming. This asks whether a new public 'Pro' model lands by Nov 30.",
-   "triggers": [
-    {
-     "label": "Toward YES",
-     "text": "Google announces Gemini 4 Pro (or any '-pro' model, incl. a GA promotion of a Pro preview) with public access; Argon's introductory pricing ends Nov 30, a natural point for a lineup refresh; competitive pressure from OpenAI/Anthropic launches."
-    },
-    {
-     "label": "Toward NO",
-     "text": "Google spacing launches after Argon; Pro reserved for early 2027; closed or trusted-tester-only previews (don't count)."
-    }
-   ],
-   "resolution": "Per Polymarket rules: YES if any Gemini model released after market creation and labelled 'Pro' (e.g. gemini-4.0-pro-preview, or a GA promotion of an existing Pro preview) is made available to the general public, incl. open beta/open waitlist, by Nov 30, 2026 ET. Flash, Flash-Lite, Argon or other non-Pro labels and closed betas do not count. Otherwise NO.",
-   "market": {
-    "venue": "Polymarket",
-    "name": "Will the next Google Gemini Pro model be released by November 30, 2026?",
-    "url": "https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt/will-the-next-google-gemini-pro-model-be-released-by-november-30-2026",
-    "yesPrice": 1.65,
-    "asOf": "2026-11-22T08:50:00+01:00",
-    "gapPts": 0.9,
-    "insideBand": true
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 22 2026",
-     "note": "'Will the next Google Gemini Pro model be released by November 30, 2026?': Yes 0.0165 (bid 0.005 / ask 0.028, liquidity ~$3.8k)",
-     "url": "https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt/will-the-next-google-gemini-pro-model-be-released-by-november-30-2026"
-    },
-    {
-     "publisher": "Google blog",
-     "date": "Nov 18 2026",
-     "note": "Gemini 4 Neon launched in the Gemini API, Gemini for business, Antigravity and the Gemini app (Pro/Ultra subscribers); no Pro-labelled model",
-     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
-    },
-    {
-     "publisher": "9to5Google",
-     "date": "Nov 18 2026",
-     "note": "Neon replaces Gemini 3.1 Pro and Argon in the Gemini app; picker is Hydrogen / Neon / Carbon",
-     "url": "https://9to5google.com/2026/11/18/gemini-4-neon-announcement/"
-    },
-    {
-     "publisher": "Google blog",
-     "date": "Nov 12 2026",
-     "note": "Gemini 4 Hydrogen launched for all tiers; no Pro label",
-     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-18",
-     "from": null,
-     "to": [
-      20.0,
-      35.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-10-30",
-     "from": [
-      20.0,
-      35.0
-     ],
-     "to": [
-      8.0,
-      18.0
-     ],
-     "reason": "As of Oct 22–26 no new Pro model exists: Gemini 3.5 Pro never shipped and stays in partner testing, gemini-3.1-pro-preview is still the only Pro ID, and Google filled the flagship slot with Gemini 4 Argon (GA Oct 13), which does not count under the rules. A 'Gemini 4 Pro' inside 31 days would need a fresh launch on top of Argon's introductory pricing, which runs to Nov 30. Market Yes fell from 0.25 to 0.12 (thin). [Backfill run: the Oct 28–30 daily reviews did not run.]."
-    },
-    {
-     "date": "2026-11-07",
-     "from": [
-      8.0,
-      18.0
-     ],
-     "to": [
-      1.0,
-      15.0
-     ],
-     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Yes 0.08 (bid 0.07 / ask 0.09, liquidity ~$1.7k, thin) via Gamma API Nov 7 ~08:50 Rome. New information since Oct 30: Google's next flagship after Argon is Gemini 4 Carbon (announced Oct 28, not labelled Pro, limited to cyber defenders via Fairwind), and the latest release is Gemini Omni 1.2 Flash (Nov 5); still no Pro-labelled model or Pro preview. Midpoint 8 on the anchor; half-width ~7 (23 days left), capped by distance to 0. Stale After 2026-11-14."
-    },
-    {
-     "date": "2026-11-17",
-     "from": [
-      1.0,
-      15.0
-     ],
-     "to": [
-      1.0,
-      9.0
-     ],
-     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0415 (bid 0.024 / ask 0.059, liquidity ~$1.6k, thin) read Nov 17 ~08:52 Rome. New information: Google launched Gemini 4 Hydrogen on Nov 12 (post updated Nov 16) as its fast everyday model alongside Carbon and Argon; it is not Pro-labelled, and the Gemini 4 lineup now has three named non-Pro models, which makes a separate 'Pro' label before Nov 30 less likely. Still no Pro model or public Pro preview. Midpoint 5 (~1 pt above the market for the Nov 30 intro-pricing refresh); half-width capped by distance to 0. Stale After → 2026-11-24."
-    },
-    {
-     "date": "2026-11-22",
-     "from": [
-      1.0,
-      9.0
-     ],
-     "to": [
-      1.0,
-      4.0
-     ],
-     "reason": "(confidence Low → Medium). Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0165 (bid 0.005 / ask 0.028, last 0.012, liquidity ~$3.8k, thin), read Nov 22 ~08:50 Rome. New question-specific information toward NO: Google launched Gemini 4 Neon on Nov 18 (Google blog, Nov 18) as the model between Carbon and Hydrogen, and it replaces Gemini 3.1 Pro and Argon in the Gemini app picker (9to5Google, Nov 18). The Gemini 4 family now has four named models (Argon, Carbon, Neon, Hydrogen) and none is labelled Pro, so a Pro-labelled release in the last 8 days looks very unlikely. Midpoint 2.5%, ~1 pt above the market; ~1-week half-width capped by distance to 0. Stale After → 2026-11-28."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "489740bc45",
-   "question": "Will US spot AVAX ETFs (BAVA, VAVX, GAVA) reach cumulative net inflows of at least $36.6M since launch (SoSoValue) by Nov 30, 2026?",
-   "domain": "Crypto",
-   "status": "Active",
-   "confidence": "Medium",
-   "probLow": 1.0,
-   "probHigh": 4.0,
-   "midpoint": 2.5,
-   "horizon": "2026-11-30",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-11-30",
-   "created": "2026-10-18",
-   "summary": "US spot AVAX ETFs have drawn about $31.6M in cumulative net inflows since launch, with most days flat. This asks whether demand picks up enough to add another ~$5M by end of November.",
-   "triggers": [
-    {
-     "label": "Toward YES",
-     "text": "Schwab AVAX go-live or a confirmed date (broader retail attention); AVAX rallying back above $11; staking yield marketing (VAVX net staking yield 4.24%); more single-day prints like Oct 8."
-    },
-    {
-     "label": "Toward NO",
-     "text": "most sessions print $0 (every session Oct 9–16); largest recent outflow −$0.595M (Sep 16); Schwab direct trading could substitute for ETF demand; broad crypto ETF outflows and risk-off into Fed Dec 9."
-    }
-   ],
-   "resolution": "Resolves YES if SoSoValue's US spot AVAX ETF 'cumulative total net inflow' (or the same series as relayed by kryptoliczby.pl) is ≥ $36.6M for any trading day up to and including Nov 30, 2026 data; NO otherwise. If a new US spot AVAX ETF launches, its flows count. If SoSoValue stops publishing, sum issuer-reported daily flows.",
-   "market": null,
-   "sources": [
-    {
-     "publisher": "CryptoETF.today",
-     "date": null,
-     "note": "cumulative +$30.4M; Nov 13–20 all zero; 30-session net −$1.0M; avg entry $9.25 vs AVAX $6.32",
-     "url": "https://cryptoetf.today/en/avalanche-etf-flows"
-    },
-    {
-     "publisher": "TokenPost",
-     "date": "Nov 13 2026",
-     "note": "AVAX spot ETFs +$227,150 on Nov 12 (BAVA only), after four flat sessions; table shows cumulative $13.18M, net assets $45.97M",
-     "url": "https://www.tokenpost.com/news/investing/56252"
-    },
-    {
-     "publisher": "Charles Schwab press release",
-     "date": "Nov 9 2026",
-     "note": "AVAX/USD now available to buy and sell in Schwab Crypto",
-     "url": "https://pressroom.aboutschwab.com/press-releases/press-release/2026/Charles-Schwab-Makes-Solana-Avalanche-and-Chainlink-Available-to-Trade-Through-Schwab-Crypto-Accounts/default.aspx"
-    },
-    {
-     "publisher": "Kryptoliczby",
-     "date": "Oct 16 2026",
-     "note": "cumulative +$31.6M",
-     "url": "https://kryptoliczby.pl/etf-avalanche/"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-18",
-     "from": null,
-     "to": [
-      35.0,
-      50.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-07",
-     "from": [
-      35.0,
-      50.0
-     ],
-     "to": [
-      2.0,
-      10.0
-     ],
-     "reason": "(confidence Low → Medium). Rule: judgment (no market). NEW INFORMATION: cumulative net inflow has gone down, not up. SoSoValue (via Kryptoliczby) shows +$30.4M cumulative on Nov 6 (vs +$31.6M on Oct 16); every session Oct 19–Nov 6 was $0 except two outflows, Nov 2 −$433k and Nov 5 −$841k (the largest outflow on record). Reaching $36.6M now needs about +$6.2M net in roughly 16 sessions (Nov 9–30 data), i.e. more than the whole of October and comparable only to the April launch period; the 30-session net is about +$1.5M. AVAX ~$8.36 sits below the ETF holders' average entry (~$9.26), and crypto ETFs are in risk-off outflows. Paths to YES: a Schwab AVAX go-live with spillover, or a single large creation like Apr 27 (+$8.7M). Midpoint 6; half-width 4, capped by distance to 0. Stale After 2026-11-16."
-    },
-    {
-     "date": "2026-11-14",
-     "from": [
-      2.0,
-      10.0
-     ],
-     "to": [
-      1.0,
-      7.0
-     ],
-     "reason": "(Medium). Rule: judgment (no market). NEW INFORMATION: cumulative net inflow is still +$30.4M as of Nov 13 (CryptoETF.today, 3 of 3 funds reported); the only inflow since Nov 5 was +$227k into BAVA on Nov 12, three days after Schwab Crypto opened AVAX trading (Nov 9), so the Schwab spillover path has not shown up. Reaching $36.6M needs ≈+$6.2M in about 11 sessions (Nov 16–30, Thanksgiving closed), i.e. ~4× the last 30-session net (+$1.5M). AVAX ~$8.01 is 13.7% under the ETF holders' average entry ($9.25). Note: TokenPost's Nov 13 table shows a lower SoSoValue cumulative figure ($13.18M), which would put YES even further away; the band uses the higher +$30.4M series. Midpoint 4%. Stale After → 2026-11-23."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      1.0,
-      7.0
-     ],
-     "to": [
-      1.0,
-      4.0
-     ],
-     "reason": "Rule: judgment (no market). New information: cumulative net inflow still +$30.4M through Nov 20 data (CryptoETF.today, published Nov 21 05:49 UTC; 3 of 3 funds, five straight zero-flow sessions); reaching $36.6M needs ≈+$6.2M in the 6 remaining sessions (Nov 23–25, 27, 30), versus a 30-session net of −$1.0M and a largest single inflow of +$230K in the last 30 sessions. AVAX closed $6.35 on Nov 20, ~32% under ETF holders' average entry ($9.25), in a risk-off tape. Midpoint 2.5%, capped near 0. Stale After → 2026-11-27."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "62a4892693",
-   "question": "Will the US and Iran both announce acceptance of a diplomatic agreement on Strait of Hormuz shipping by Nov 30, 2026?",
-   "domain": "Geopolitics",
-   "status": "Active",
-   "confidence": "Low",
-   "probLow": 1.0,
-   "probHigh": 5.0,
-   "midpoint": 3.0,
-   "horizon": "2026-11-30",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-11-30",
-   "created": "2026-11-03",
-   "summary": "Tracks whether Washington and Tehran both formally accept a deal that reopens or eases shipping through the Strait of Hormuz before the end of November. On Nov 12 Trump said the US does not need a deal with Iran and shut down Vice President Vance's talks.",
-   "triggers": [
-    {
-     "label": "Toward YES",
-     "text": "a walk-back of Trump's Nov 12 'we don't need a deal' post, or Vance/Rubio being re-authorized to negotiate; the US lifts or pauses the naval blockade of Iranian ports; Qatar/Doha-mediated talks produce a joint statement; a senior US–Iran meeting (Vance, Witkoff or Rubio with Araghchi or Ghalibaf) is scheduled; Hormuz ship transits recover."
-    },
-    {
-     "label": "Toward NO",
-     "text": "Trump repeating that the US does not need a deal and has 'their Strait'; Vance talks remaining shut; renewed or wider US/Israeli strikes; IRGC attacks on tankers, mines or US aircraft; Tehran insisting the blockade must end first while Washington wants nuclear terms bundled; one side announcing a deal the other denies."
-    }
-   ],
-   "resolution": "Per Polymarket rules: resolves YES if a diplomatic agreement between the United States and Iran over traffic in the Strait of Hormuz is announced by Nov 30, 2026, 11:59 PM ET, and both countries announce acceptance of the same agreement (joint or separate declarative statements). The agreement must set Iranian policies, obligations or commitments aimed at permitting, restoring or increasing shipping through the strait. Statements about ongoing or prospective talks do not count. If acceptance is ambiguous, the market can stay open up to 14 days for confirmation. Thesis invalidated if the US resumes major combat operations against Iran, or if talks are publicly suspended by either side.",
-   "market": {
-    "venue": "Polymarket",
-    "name": "US-Iran Hormuz Agreement by November 30?",
-    "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
-    "yesPrice": 2.65,
-    "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": 0.4,
-    "insideBand": true
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 21 2026",
-     "note": "'US-Iran Hormuz Agreement by November 30?' Yes 0.0265 (bid 0.026 / ask 0.027, liquidity ~$40k), live",
-     "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30"
-    },
-    {
-     "publisher": "Pakistan Today",
-     "date": "Nov 20 2026",
-     "note": "Shehbaz: Pakistan pressing US and Iran to resume talks; Iran offers to reopen Hormuz within two days if the US eases sanctions, releases assets and ends the blockade; Washington yet to respond",
-     "url": "https://www.pakistantoday.com.pk/2026/11/20/pakistan-pressing-us-iran-to-resume-talks-to-end-middle-east-conflict-pm"
-    },
-    {
-     "publisher": "CNBC",
-     "date": "Nov 12 2026",
-     "note": "Trump posts \"We don't need a deal with Iran. Those days have long since passed\" and \"we've got their Strait!\", and directs Vance away from Iran talks",
-     "url": "https://www.cnbc.com/2026/11/12/trump-iran-deal-hormuz-strait.html"
-    },
-    {
-     "publisher": "The Washington Post",
-     "date": "Nov 12 2026",
-     "note": "Trump closes down Vance's Iran negotiations, preferring to leave the naval blockade in place",
-     "url": "https://www.washingtonpost.com/politics/2026/11/12/trump-shuts-down-vance-iran-negotiating-efforts-says-no-deal-needed/"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-11-03",
-     "from": null,
-     "to": [
-      17.0,
-      45.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-08",
-     "from": [
-      17.0,
-      45.0
-     ],
-     "to": [
-      8.0,
-      32.0
-     ],
-     "reason": "NEW INFORMATION: the US carried out new 'minor' strikes on Qeshm air defences on Nov 6–7 (Euronews, Al Jazeera); a Qatari two-day draft (US lifts blockade and releases part of frozen assets, Iran invites IAEA, Hormuz reopens on day two) is on the table but neither side has accepted it (Guardian, Nov 7), and Iran's security council says the strait stays shut until its seven conditions are met; Iran is studying the nuclear proposals. Rule: market anchor. Polymarket Yes 0.165 (bid 0.16 / ask 0.17, liquidity ~$125k), just above the 0.15 edge, so the 0.75 log-odds shading (0.23) is blended halfway toward the raw market: anchor ~0.20, midpoint 20%. Half-width 12 (horizon ~3 weeks). Stale After moved to 2026-11-13."
-    },
-    {
-     "date": "2026-11-09",
-     "from": [
-      8.0,
-      32.0
-     ],
-     "to": [
-      3.0,
-      27.0
-     ],
-     "reason": "NEW INFORMATION: on Nov 8 Rubio said talks 'haven't been very productive' because Iran's demands are 'outrageous and ridiculous' and he sees no breakthrough; Araghchi says mediators have been inactive since the midterms and need more time; Iran links further talks to sanctions relief, frozen assets and reparations while the US wants nuclear terms first (Iran International, Nov 8). Trump told CNN new strikes are 'highly unlikely' only if Iran signs a strong deal, and reportedly gave Vance 'a few days' to reach one; more tanker incidents in/near Hormuz (Reuters, Nov 8). Rule: market anchor. Polymarket Gamma Yes 0.135 (bid 0.13 / ask 0.14, liquidity ~$100k), below the 0.15 edge so used near as-is (~0.14); midpoint 15%. Half-width 12, capped near 0. Stale After stays 2026-11-13."
-    },
-    {
-     "date": "2026-11-13",
-     "from": [
-      3.0,
-      27.0
-     ],
-     "to": [
-      1.0,
-      17.0
-     ],
-     "reason": "NEW INFORMATION: on 12 Nov Trump posted \"We don't need a deal with Iran. Those days have long since passed. We've got their money, Hundreds of Billions of Dollars, and we've got their Strait!\" and directed Vice President Vance to stop Iran negotiations and focus on domestic crime and corruption (CNBC, Washington Post, NBC, 12 Nov). Rule: market anchor. Polymarket Gamma Yes 0.085 (bid 0.08 / ask 0.09, liquidity ~$138k, volume ~$909k) read Nov 13 ~08:52 Rome; market verified live (active, accepting orders, not closed, ends Dec 1 04:59 UTC = Nov 30 11:59 PM ET) and its rules still match this row; conditionId checked against Gamma. Price is below the 0.15 edge, so used as-is; midpoint 9%. Horizon ~17 days (~2.5 weeks); half-width would be ~12, but that would breach 0, so the band is 1–17 to stay centred on 9%. Midpoint is ~0.5 pts above the raw 8.5% mid (inside the 6-pt cap). The market has already moved about 5 pts since the 11 Nov review (then Yes 0.135); no extra downward judgment applied on top of the priced news. Stale After → 2026-11-18."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      1.0,
-      17.0
-     ],
-     "to": [
-      1.0,
-      5.0
-     ],
-     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0265 (bid 0.026 / ask 0.027, liquidity ~$40k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: Iran's latest proposal requires the US to end hostilities, lift oil sanctions, end the naval blockade and release frozen assets before Tehran reopens the strait, and Washington has not responded; Pakistan and Qatar are still trying to bring both sides back to the table (Pakistan Today, Nov 20). No agreement text exists with 9 days left. Midpoint 3% (≈0.5 pt above the market); half-width capped by distance to 0. Stale After → 2026-11-26."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "b8455bbcb9",
-   "question": "Will AVAX's CoinGecko USD price for Dec 1, 2026 (00:00 UTC daily data point) be between $8.00 and $12.00 inclusive?",
-   "domain": "Crypto",
-   "status": "Active",
-   "confidence": "Medium",
-   "probLow": 1.0,
-   "probHigh": 3.0,
-   "midpoint": 2.0,
-   "horizon": "2026-12-01",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-11-30",
-   "created": "2026-10-18",
-   "summary": "AVAX trades near $10. This asks whether it is still between $8 and $12 on Dec 1, a measure of whether the market stays range-bound or breaks out either way.",
-   "triggers": [
-    {
-     "label": "Toward YES (stays in range)",
-     "text": "quiet alt market, ETF flows near zero (most Oct sessions $0), no Schwab date before December."
-    },
-    {
-     "label": "Toward NO (breaks out)",
-     "text": "Schwab AVAX go-live (upside); BTC below $70k or above $95k; MSCI Nov 11 deletion list shocks crypto equities; US/Israel strikes on Iran after Nov 3 with an oil spike (downside)."
-    }
-   ],
-   "resolution": "Resolves on the CoinGecko AVAX (avalanche-2) USD daily price data point stamped 2026-12-01 00:00 UTC from the market_chart endpoint (equivalent to the Nov 30 UTC close). YES if $8.00 ≤ price ≤ $12.00; NO otherwise. If CoinGecko is unavailable, use CoinMarketCap's Nov 30 UTC close.",
-   "market": null,
-   "sources": [
-    {
-     "publisher": "Binance spot API 91×1d klines + ticker",
-     "date": "Nov 21 2026",
-     "note": "AVAX/USDT $6.271; σ90 4.56%/day; Nov 21 low $6.015",
-     "url": "https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=91"
-    },
-    {
-     "publisher": "CryptoETF.today",
-     "date": null,
-     "note": "AVAX close $6.35 (Nov 20); ETF holders' average entry $9.25",
-     "url": "https://cryptoetf.today/en/avalanche-etf-flows"
-    },
-    {
-     "publisher": "CoinGecko simple price API",
-     "date": "Nov 21 2026",
-     "note": "avalanche-2 $6.27",
-     "url": "https://api.coingecko.com/api/v3/simple/price?ids=avalanche-2&vs_currencies=usd"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-18",
-     "from": null,
-     "to": [
-      48.0,
-      60.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-14",
-     "from": [
-      48.0,
-      60.0
-     ],
-     "to": [
-      38.0,
-      60.0
-     ],
-     "reason": "(Low). Rule: judgment/lognormal (no market). AVAX/USDT ~$8.013 sits right at the $8 floor; σ90 = 4.39%/day over ~16.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 49.2% (almost all of the miss is below $8). Midpoint 49%, half-width 11 (~2.5-week horizon). Move is the model's spot input after the Nov 13–14 crash, not momentum. Stale After → 2026-11-21."
-    },
-    {
-     "date": "2026-11-15",
-     "from": [
-      38.0,
-      60.0
-     ],
-     "to": [
-      16.0,
-      38.0
-     ],
-     "reason": "(Low). Rule: judgment/lognormal (no market). AVAX/USDT ~$7.133 (CoinGecko $7.14) is now 11% below the $8 floor after the Nov 14–15 liquidation leg (Binance low $6.743); σ90 = 4.65%/day over ~15.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 26.6%. Midpoint 27%, half-width 11 (~2-week horizon). Move is the model's spot input, not momentum. Stale After → 2026-11-18."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      16.0,
-      38.0
-     ],
-     "to": [
-      1.0,
-      9.0
-     ],
-     "reason": "(confidence Low → Medium). Rule: judgment/lognormal (no market). AVAX/USDT ~$6.27 (CoinGecko $6.27) read Nov 21 ~08:50 Rome is now 22% below the $8 floor after the Nov 20–21 crypto-wide liquidation leg (Binance low $6.015); σ90 = 4.56%/day over ~9.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 4.3%. Midpoint 5% (≈1 pt over the model for fat tails); half-width capped by distance to 0. The move is the model's spot input, not momentum. Stale After → 2026-11-26."
-    },
-    {
-     "date": "2026-11-28",
-     "from": [
-      1.0,
-      9.0
-     ],
-     "to": [
-      1.0,
-      3.0
-     ],
-     "reason": "Rule: judgment/lognormal (no market). Binance AVAX/USDT spot $6.541 (daily klines read 28 Nov ~08:55 Rome, https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=91), σ90 = 4.51%/day over ~3.6 days to Dec 1 00:00 UTC → zero-drift P(≥$8) ≈ 0.9%; needs +22% in under 4 days. Midpoint 2% (≈1 pt over the model for fat tails), capped near 0. Spot is the model input, not momentum. Stale After → 2026-12-01 (resolution)."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
   {
    "id": "f464f0a00b",
    "question": "Will the FOMC raise the fed funds target range by 50bp or more at its Dec 8–9, 2026 meeting?",
@@ -1374,8 +800,8 @@
    "probHigh": 45.0,
    "midpoint": 30.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-03",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-04",
+   "lastReviewed": "2026-12-01",
    "created": "2026-11-21",
    "summary": "Bitcoin broke below $60,000 on Nov 20 and hit $55,130 on Nov 21. This asks whether it falls to $50,000 or lower on Binance before the end of 2026.",
    "triggers": [
@@ -2026,8 +1452,8 @@
    "probHigh": 80.0,
    "midpoint": 65.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-03",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-04",
+   "lastReviewed": "2026-12-01",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -2248,8 +1674,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-03",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-04",
+   "lastReviewed": "2026-12-01",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -2732,6 +2158,609 @@
   }
  ],
  "resolved": [
+  {
+   "id": "488c42e11a",
+   "question": "Will Google publicly release its next Gemini 'Pro' model by Nov 30, 2026?",
+   "domain": "AI",
+   "status": "Resolved-No",
+   "confidence": "Medium",
+   "probLow": 1.0,
+   "probHigh": 4.0,
+   "midpoint": 2.5,
+   "horizon": "2026-11-30",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-10-18",
+   "summary": "Google just shipped Gemini 4 Argon and says the rest of the Gemini 4 family is coming. This asks whether a new public 'Pro' model lands by Nov 30.",
+   "triggers": [
+    {
+     "label": "Toward YES",
+     "text": "Google announces Gemini 4 Pro (or any '-pro' model, incl. a GA promotion of a Pro preview) with public access; Argon's introductory pricing ends Nov 30, a natural point for a lineup refresh; competitive pressure from OpenAI/Anthropic launches."
+    },
+    {
+     "label": "Toward NO",
+     "text": "Google spacing launches after Argon; Pro reserved for early 2027; closed or trusted-tester-only previews (don't count)."
+    }
+   ],
+   "resolution": "Per Polymarket rules: YES if any Gemini model released after market creation and labelled 'Pro' (e.g. gemini-4.0-pro-preview, or a GA promotion of an existing Pro preview) is made available to the general public, incl. open beta/open waitlist, by Nov 30, 2026 ET. Flash, Flash-Lite, Argon or other non-Pro labels and closed betas do not count. Otherwise NO.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will the next Google Gemini Pro model be released by November 30, 2026?",
+    "url": "https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt/will-the-next-google-gemini-pro-model-be-released-by-november-30-2026",
+    "yesPrice": 1.65,
+    "asOf": "2026-11-22T08:50:00+01:00",
+    "gapPts": 0.9,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 22 2026",
+     "note": "'Will the next Google Gemini Pro model be released by November 30, 2026?': Yes 0.0165 (bid 0.005 / ask 0.028, liquidity ~$3.8k)",
+     "url": "https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt/will-the-next-google-gemini-pro-model-be-released-by-november-30-2026"
+    },
+    {
+     "publisher": "Google blog",
+     "date": "Nov 18 2026",
+     "note": "Gemini 4 Neon launched in the Gemini API, Gemini for business, Antigravity and the Gemini app (Pro/Ultra subscribers); no Pro-labelled model",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    {
+     "publisher": "9to5Google",
+     "date": "Nov 18 2026",
+     "note": "Neon replaces Gemini 3.1 Pro and Argon in the Gemini app; picker is Hydrogen / Neon / Carbon",
+     "url": "https://9to5google.com/2026/11/18/gemini-4-neon-announcement/"
+    },
+    {
+     "publisher": "Google blog",
+     "date": "Nov 12 2026",
+     "note": "Gemini 4 Hydrogen launched for all tiers; no Pro label",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+    },
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 1 2026",
+     "note": "market closed, umaResolutionStatus resolved, outcome No",
+     "url": "https://gamma-api.polymarket.com/markets?slug=will-the-next-google-gemini-pro-model-be-released-by-november-30-2026&closed=true"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-18",
+     "from": null,
+     "to": [
+      20.0,
+      35.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-10-30",
+     "from": [
+      20.0,
+      35.0
+     ],
+     "to": [
+      8.0,
+      18.0
+     ],
+     "reason": "As of Oct 22–26 no new Pro model exists: Gemini 3.5 Pro never shipped and stays in partner testing, gemini-3.1-pro-preview is still the only Pro ID, and Google filled the flagship slot with Gemini 4 Argon (GA Oct 13), which does not count under the rules. A 'Gemini 4 Pro' inside 31 days would need a fresh launch on top of Argon's introductory pricing, which runs to Nov 30. Market Yes fell from 0.25 to 0.12 (thin). [Backfill run: the Oct 28–30 daily reviews did not run.]."
+    },
+    {
+     "date": "2026-11-07",
+     "from": [
+      8.0,
+      18.0
+     ],
+     "to": [
+      1.0,
+      15.0
+     ],
+     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Yes 0.08 (bid 0.07 / ask 0.09, liquidity ~$1.7k, thin) via Gamma API Nov 7 ~08:50 Rome. New information since Oct 30: Google's next flagship after Argon is Gemini 4 Carbon (announced Oct 28, not labelled Pro, limited to cyber defenders via Fairwind), and the latest release is Gemini Omni 1.2 Flash (Nov 5); still no Pro-labelled model or Pro preview. Midpoint 8 on the anchor; half-width ~7 (23 days left), capped by distance to 0. Stale After 2026-11-14."
+    },
+    {
+     "date": "2026-11-17",
+     "from": [
+      1.0,
+      15.0
+     ],
+     "to": [
+      1.0,
+      9.0
+     ],
+     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0415 (bid 0.024 / ask 0.059, liquidity ~$1.6k, thin) read Nov 17 ~08:52 Rome. New information: Google launched Gemini 4 Hydrogen on Nov 12 (post updated Nov 16) as its fast everyday model alongside Carbon and Argon; it is not Pro-labelled, and the Gemini 4 lineup now has three named non-Pro models, which makes a separate 'Pro' label before Nov 30 less likely. Still no Pro model or public Pro preview. Midpoint 5 (~1 pt above the market for the Nov 30 intro-pricing refresh); half-width capped by distance to 0. Stale After → 2026-11-24."
+    },
+    {
+     "date": "2026-11-22",
+     "from": [
+      1.0,
+      9.0
+     ],
+     "to": [
+      1.0,
+      4.0
+     ],
+     "reason": "(confidence Low → Medium). Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0165 (bid 0.005 / ask 0.028, last 0.012, liquidity ~$3.8k, thin), read Nov 22 ~08:50 Rome. New question-specific information toward NO: Google launched Gemini 4 Neon on Nov 18 (Google blog, Nov 18) as the model between Carbon and Hydrogen, and it replaces Gemini 3.1 Pro and Argon in the Gemini app picker (9to5Google, Nov 18). The Gemini 4 family now has four named models (Argon, Carbon, Neon, Hydrogen) and none is labelled Pro, so a Pro-labelled release in the last 8 days looks very unlikely. Midpoint 2.5%, ~1 pt above the market; ~1-week half-width capped by distance to 0. Stale After → 2026-11-28."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.000625,
+   "resolvedOn": "2026-12-01"
+  },
+  {
+   "id": "37cc34ac5c",
+   "question": "By Nov 30, 2026, will the US government officially confirm a suspension of intelligence sharing with Ukraine or of PURL weapons purchases for Ukraine?",
+   "domain": "Geopolitics",
+   "status": "Resolved-No",
+   "confidence": "Low",
+   "probLow": 1.0,
+   "probHigh": 7.0,
+   "midpoint": 4.0,
+   "horizon": "2026-11-30",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-10-16",
+   "summary": "Washington has threatened to cut intelligence sharing and PURL weapons purchases if Kyiv keeps striking Russian energy. This asks whether the US officially confirms such a cut, not just anonymous reports, by end of November.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "Ukraine keeps striking Russian refineries after Zelensky ended the energy-strike pause (Oct 14); Trump escalates rhetoric ('disgrace', calls for a new Ukrainian leader); NATO says PURL deliveries halted; on-record US confirmation of withheld missile warnings."
+    },
+    {
+     "label": "Toward no",
+     "text": "a working energy ceasefire accepted by both sides; diesel/oil prices easing; US officials continuing to say intel is flowing; EU-brokered de-escalation."
+    }
+   ],
+   "resolution": "Resolves YES only on an on-the-record confirmation by the White House, Pentagon, State Department, ODNI or the President that intelligence sharing or PURL purchases for Ukraine are suspended/paused (full or a named category). Anonymous-source reports or Ukrainian claims alone do not count. Resolves NO otherwise by Nov 30, 2026.",
+   "market": null,
+   "sources": [
+    {
+     "publisher": "Al Jazeera",
+     "date": "Oct 19 2026",
+     "note": "Rubio: 'There has been no pause' in intelligence sharing; Zelensky: sharing was interrupted then 'deblocked'",
+     "url": "https://www.aljazeera.com/news/2026/10/19/rubio-says-there-was-no-us-pause-in-intelligence-sharing-with"
+    },
+    {
+     "publisher": "Ukrainian News Agency",
+     "date": "Oct 26 2026",
+     "note": "Zelensky (Oct 24 interview): US ballistic intel flow fully restored; 2 of 3 Oslo issues resolved; Kushner again urged no refinery strikes",
+     "url": "https://ukranews.com/en/news/1183395-the-provision-of-u-s-intelligence-on-ballistics-in-ukraine-has-been-fully-restored-zelenskyy"
+    },
+    {
+     "publisher": "CNN",
+     "date": "Oct 11 2026",
+     "note": "US warned it could suspend intel sharing and PURL purchases if Kyiv keeps hitting Russian energy; precedent: March 2025 suspension",
+     "url": "https://www.cnn.com/2026/10/11/politics/ukraine-us-weapons-intelligence"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Oct 16 2026",
+     "note": "Trump on record: 'it wasn't me… it's the same as it's always been'; restrictions cut connectivity above 160 kph",
+     "url": "https://www.cnbc.com/2026/10/16/trump-denies-musk-claim-he-ordered-starlink-restrictions-in-ukraine.html"
+    },
+    {
+     "publisher": "X News",
+     "date": "Dec 1 2026",
+     "note": "U.S. Army to disestablish Security Assistance Group-Ukraine (SAG-U) in Germany; no intel-sharing or PURL suspension announced",
+     "url": "https://x.com/i/news"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-16",
+     "from": null,
+     "to": [
+      25.0,
+      40.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-10-18",
+     "from": [
+      25.0,
+      40.0
+     ],
+     "to": [
+      20.0,
+      35.0
+     ],
+     "reason": "The Oct 16 Reuters/Defense News report (order to throttle Starshield came from inside the White House) shows the US is willing to curb support quietly, but (a) a Starshield throttle is not intel sharing or PURL, so it doesn't count under the resolution rules, (b) it rests on anonymous officials, which also doesn't count, and (c) the on-record line is denial: Trump on Oct 16 ('it wasn't me… same as it's always been') and earlier that intel is still being shared. The administration is choosing deniable curbs over announced suspensions, so on-record confirmation by Nov 30 looks a bit less likely, even as pressure on Kyiv rises."
+    },
+    {
+     "date": "2026-10-30",
+     "from": [
+      20.0,
+      35.0
+     ],
+     "to": [
+      10.0,
+      20.0
+     ],
+     "reason": "The on-record US line is now explicit denial plus restoration: Rubio (Oct 19) 'There has been no pause', and Zelensky said on Oct 24 that the US ballistic-missile warning flow is fully restored after the Oslo talks (Starlink speed limits also resolved; Patriots still short). An on-record confirmation of a suspension would now require a fresh rupture, e.g. renewed Ukrainian refinery strikes after Kushner again asked Kyiv to stop. 31 days left. Stale After moved to 2026-11-13. [Backfill run: the Oct 28–30 daily reviews did not run.]."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      10.0,
+      20.0
+     ],
+     "to": [
+      3.0,
+      17.0
+     ],
+     "reason": "Rule: judgment (no liquid market). Nine days left and still no on-record US confirmation of a suspension; the last on-record US line remains denial/restoration (Rubio Oct 19; Zelensky Oct 20/24 on restored early-warning intel). Poland's Nov 13 decision to stop funding its own PURL contributions (Tusk via Interfax-Ukraine) is a European funding move, not a US suspension, so it does not count. Midpoint 10% (down 5 for the shrinking window with no fresh rupture); half-width 7 for a ~1–1.5-week horizon. Stale After → 2026-11-27."
+    },
+    {
+     "date": "2026-11-28",
+     "from": [
+      3.0,
+      17.0
+     ],
+     "to": [
+      1.0,
+      7.0
+     ],
+     "reason": "Rule: judgment (no liquid market). Two days left and still no on-record US confirmation of a suspension of intelligence sharing or PURL purchases; the 27–28 Nov news scan (X news search on intelligence sharing / PURL) shows only peace-deal rhetoric (Putin claiming the EU blocks a US–Russia deal) and continued strikes, no US rupture. Midpoint 4% for the shrinking window; half-width capped by the distance to 0. Stale After stays 2026-11-30 (resolution)."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0016,
+   "resolvedOn": "2026-12-01"
+  },
+  {
+   "id": "489740bc45",
+   "question": "Will US spot AVAX ETFs (BAVA, VAVX, GAVA) reach cumulative net inflows of at least $36.6M since launch (SoSoValue) by Nov 30, 2026?",
+   "domain": "Crypto",
+   "status": "Resolved-No",
+   "confidence": "Medium",
+   "probLow": 1.0,
+   "probHigh": 4.0,
+   "midpoint": 2.5,
+   "horizon": "2026-11-30",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-10-18",
+   "summary": "US spot AVAX ETFs have drawn about $31.6M in cumulative net inflows since launch, with most days flat. This asks whether demand picks up enough to add another ~$5M by end of November.",
+   "triggers": [
+    {
+     "label": "Toward YES",
+     "text": "Schwab AVAX go-live or a confirmed date (broader retail attention); AVAX rallying back above $11; staking yield marketing (VAVX net staking yield 4.24%); more single-day prints like Oct 8."
+    },
+    {
+     "label": "Toward NO",
+     "text": "most sessions print $0 (every session Oct 9–16); largest recent outflow −$0.595M (Sep 16); Schwab direct trading could substitute for ETF demand; broad crypto ETF outflows and risk-off into Fed Dec 9."
+    }
+   ],
+   "resolution": "Resolves YES if SoSoValue's US spot AVAX ETF 'cumulative total net inflow' (or the same series as relayed by kryptoliczby.pl) is ≥ $36.6M for any trading day up to and including Nov 30, 2026 data; NO otherwise. If a new US spot AVAX ETF launches, its flows count. If SoSoValue stops publishing, sum issuer-reported daily flows.",
+   "market": null,
+   "sources": [
+    {
+     "publisher": "CryptoETF.today",
+     "date": null,
+     "note": "cumulative +$30.4M; Nov 13–20 all zero; 30-session net −$1.0M; avg entry $9.25 vs AVAX $6.32",
+     "url": "https://cryptoetf.today/en/avalanche-etf-flows"
+    },
+    {
+     "publisher": "TokenPost",
+     "date": "Nov 13 2026",
+     "note": "AVAX spot ETFs +$227,150 on Nov 12 (BAVA only), after four flat sessions; table shows cumulative $13.18M, net assets $45.97M",
+     "url": "https://www.tokenpost.com/news/investing/56252"
+    },
+    {
+     "publisher": "Charles Schwab press release",
+     "date": "Nov 9 2026",
+     "note": "AVAX/USD now available to buy and sell in Schwab Crypto",
+     "url": "https://pressroom.aboutschwab.com/press-releases/press-release/2026/Charles-Schwab-Makes-Solana-Avalanche-and-Chainlink-Available-to-Trade-Through-Schwab-Crypto-Accounts/default.aspx"
+    },
+    {
+     "publisher": "Kryptoliczby",
+     "date": "Oct 16 2026",
+     "note": "cumulative +$31.6M",
+     "url": "https://kryptoliczby.pl/etf-avalanche/"
+    },
+    {
+     "publisher": "CryptoETF.today",
+     "date": "Dec 1 2026",
+     "note": "Mon 30 Nov net flow 0, cumulative +$30.4M, net assets $35.8M",
+     "url": "https://cryptoetf.today/en/avalanche-etf-flows"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-18",
+     "from": null,
+     "to": [
+      35.0,
+      50.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-07",
+     "from": [
+      35.0,
+      50.0
+     ],
+     "to": [
+      2.0,
+      10.0
+     ],
+     "reason": "(confidence Low → Medium). Rule: judgment (no market). NEW INFORMATION: cumulative net inflow has gone down, not up. SoSoValue (via Kryptoliczby) shows +$30.4M cumulative on Nov 6 (vs +$31.6M on Oct 16); every session Oct 19–Nov 6 was $0 except two outflows, Nov 2 −$433k and Nov 5 −$841k (the largest outflow on record). Reaching $36.6M now needs about +$6.2M net in roughly 16 sessions (Nov 9–30 data), i.e. more than the whole of October and comparable only to the April launch period; the 30-session net is about +$1.5M. AVAX ~$8.36 sits below the ETF holders' average entry (~$9.26), and crypto ETFs are in risk-off outflows. Paths to YES: a Schwab AVAX go-live with spillover, or a single large creation like Apr 27 (+$8.7M). Midpoint 6; half-width 4, capped by distance to 0. Stale After 2026-11-16."
+    },
+    {
+     "date": "2026-11-14",
+     "from": [
+      2.0,
+      10.0
+     ],
+     "to": [
+      1.0,
+      7.0
+     ],
+     "reason": "(Medium). Rule: judgment (no market). NEW INFORMATION: cumulative net inflow is still +$30.4M as of Nov 13 (CryptoETF.today, 3 of 3 funds reported); the only inflow since Nov 5 was +$227k into BAVA on Nov 12, three days after Schwab Crypto opened AVAX trading (Nov 9), so the Schwab spillover path has not shown up. Reaching $36.6M needs ≈+$6.2M in about 11 sessions (Nov 16–30, Thanksgiving closed), i.e. ~4× the last 30-session net (+$1.5M). AVAX ~$8.01 is 13.7% under the ETF holders' average entry ($9.25). Note: TokenPost's Nov 13 table shows a lower SoSoValue cumulative figure ($13.18M), which would put YES even further away; the band uses the higher +$30.4M series. Midpoint 4%. Stale After → 2026-11-23."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      1.0,
+      7.0
+     ],
+     "to": [
+      1.0,
+      4.0
+     ],
+     "reason": "Rule: judgment (no market). New information: cumulative net inflow still +$30.4M through Nov 20 data (CryptoETF.today, published Nov 21 05:49 UTC; 3 of 3 funds, five straight zero-flow sessions); reaching $36.6M needs ≈+$6.2M in the 6 remaining sessions (Nov 23–25, 27, 30), versus a 30-session net of −$1.0M and a largest single inflow of +$230K in the last 30 sessions. AVAX closed $6.35 on Nov 20, ~32% under ETF holders' average entry ($9.25), in a risk-off tape. Midpoint 2.5%, capped near 0. Stale After → 2026-11-27."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.000625,
+   "resolvedOn": "2026-12-01"
+  },
+  {
+   "id": "62a4892693",
+   "question": "Will the US and Iran both announce acceptance of a diplomatic agreement on Strait of Hormuz shipping by Nov 30, 2026?",
+   "domain": "Geopolitics",
+   "status": "Resolved-No",
+   "confidence": "Low",
+   "probLow": 1.0,
+   "probHigh": 5.0,
+   "midpoint": 3.0,
+   "horizon": "2026-11-30",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-11-03",
+   "summary": "Tracks whether Washington and Tehran both formally accept a deal that reopens or eases shipping through the Strait of Hormuz before the end of November. On Nov 12 Trump said the US does not need a deal with Iran and shut down Vice President Vance's talks.",
+   "triggers": [
+    {
+     "label": "Toward YES",
+     "text": "a walk-back of Trump's Nov 12 'we don't need a deal' post, or Vance/Rubio being re-authorized to negotiate; the US lifts or pauses the naval blockade of Iranian ports; Qatar/Doha-mediated talks produce a joint statement; a senior US–Iran meeting (Vance, Witkoff or Rubio with Araghchi or Ghalibaf) is scheduled; Hormuz ship transits recover."
+    },
+    {
+     "label": "Toward NO",
+     "text": "Trump repeating that the US does not need a deal and has 'their Strait'; Vance talks remaining shut; renewed or wider US/Israeli strikes; IRGC attacks on tankers, mines or US aircraft; Tehran insisting the blockade must end first while Washington wants nuclear terms bundled; one side announcing a deal the other denies."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves YES if a diplomatic agreement between the United States and Iran over traffic in the Strait of Hormuz is announced by Nov 30, 2026, 11:59 PM ET, and both countries announce acceptance of the same agreement (joint or separate declarative statements). The agreement must set Iranian policies, obligations or commitments aimed at permitting, restoring or increasing shipping through the strait. Statements about ongoing or prospective talks do not count. If acceptance is ambiguous, the market can stay open up to 14 days for confirmation. Thesis invalidated if the US resumes major combat operations against Iran, or if talks are publicly suspended by either side.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "US-Iran Hormuz Agreement by November 30?",
+    "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
+    "yesPrice": 2.65,
+    "asOf": "2026-11-21T08:50:00+01:00",
+    "gapPts": 0.4,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 21 2026",
+     "note": "'US-Iran Hormuz Agreement by November 30?' Yes 0.0265 (bid 0.026 / ask 0.027, liquidity ~$40k), live",
+     "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30"
+    },
+    {
+     "publisher": "Pakistan Today",
+     "date": "Nov 20 2026",
+     "note": "Shehbaz: Pakistan pressing US and Iran to resume talks; Iran offers to reopen Hormuz within two days if the US eases sanctions, releases assets and ends the blockade; Washington yet to respond",
+     "url": "https://www.pakistantoday.com.pk/2026/11/20/pakistan-pressing-us-iran-to-resume-talks-to-end-middle-east-conflict-pm"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Nov 12 2026",
+     "note": "Trump posts \"We don't need a deal with Iran. Those days have long since passed\" and \"we've got their Strait!\", and directs Vance away from Iran talks",
+     "url": "https://www.cnbc.com/2026/11/12/trump-iran-deal-hormuz-strait.html"
+    },
+    {
+     "publisher": "The Washington Post",
+     "date": "Nov 12 2026",
+     "note": "Trump closes down Vance's Iran negotiations, preferring to leave the naval blockade in place",
+     "url": "https://www.washingtonpost.com/politics/2026/11/12/trump-shuts-down-vance-iran-negotiating-efforts-says-no-deal-needed/"
+    },
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 1 2026",
+     "note": "Yes 0.003 after end date, UMA resolution pending",
+     "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-11-03",
+     "from": null,
+     "to": [
+      17.0,
+      45.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-08",
+     "from": [
+      17.0,
+      45.0
+     ],
+     "to": [
+      8.0,
+      32.0
+     ],
+     "reason": "NEW INFORMATION: the US carried out new 'minor' strikes on Qeshm air defences on Nov 6–7 (Euronews, Al Jazeera); a Qatari two-day draft (US lifts blockade and releases part of frozen assets, Iran invites IAEA, Hormuz reopens on day two) is on the table but neither side has accepted it (Guardian, Nov 7), and Iran's security council says the strait stays shut until its seven conditions are met; Iran is studying the nuclear proposals. Rule: market anchor. Polymarket Yes 0.165 (bid 0.16 / ask 0.17, liquidity ~$125k), just above the 0.15 edge, so the 0.75 log-odds shading (0.23) is blended halfway toward the raw market: anchor ~0.20, midpoint 20%. Half-width 12 (horizon ~3 weeks). Stale After moved to 2026-11-13."
+    },
+    {
+     "date": "2026-11-09",
+     "from": [
+      8.0,
+      32.0
+     ],
+     "to": [
+      3.0,
+      27.0
+     ],
+     "reason": "NEW INFORMATION: on Nov 8 Rubio said talks 'haven't been very productive' because Iran's demands are 'outrageous and ridiculous' and he sees no breakthrough; Araghchi says mediators have been inactive since the midterms and need more time; Iran links further talks to sanctions relief, frozen assets and reparations while the US wants nuclear terms first (Iran International, Nov 8). Trump told CNN new strikes are 'highly unlikely' only if Iran signs a strong deal, and reportedly gave Vance 'a few days' to reach one; more tanker incidents in/near Hormuz (Reuters, Nov 8). Rule: market anchor. Polymarket Gamma Yes 0.135 (bid 0.13 / ask 0.14, liquidity ~$100k), below the 0.15 edge so used near as-is (~0.14); midpoint 15%. Half-width 12, capped near 0. Stale After stays 2026-11-13."
+    },
+    {
+     "date": "2026-11-13",
+     "from": [
+      3.0,
+      27.0
+     ],
+     "to": [
+      1.0,
+      17.0
+     ],
+     "reason": "NEW INFORMATION: on 12 Nov Trump posted \"We don't need a deal with Iran. Those days have long since passed. We've got their money, Hundreds of Billions of Dollars, and we've got their Strait!\" and directed Vice President Vance to stop Iran negotiations and focus on domestic crime and corruption (CNBC, Washington Post, NBC, 12 Nov). Rule: market anchor. Polymarket Gamma Yes 0.085 (bid 0.08 / ask 0.09, liquidity ~$138k, volume ~$909k) read Nov 13 ~08:52 Rome; market verified live (active, accepting orders, not closed, ends Dec 1 04:59 UTC = Nov 30 11:59 PM ET) and its rules still match this row; conditionId checked against Gamma. Price is below the 0.15 edge, so used as-is; midpoint 9%. Horizon ~17 days (~2.5 weeks); half-width would be ~12, but that would breach 0, so the band is 1–17 to stay centred on 9%. Midpoint is ~0.5 pts above the raw 8.5% mid (inside the 6-pt cap). The market has already moved about 5 pts since the 11 Nov review (then Yes 0.135); no extra downward judgment applied on top of the priced news. Stale After → 2026-11-18."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      1.0,
+      17.0
+     ],
+     "to": [
+      1.0,
+      5.0
+     ],
+     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0265 (bid 0.026 / ask 0.027, liquidity ~$40k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: Iran's latest proposal requires the US to end hostilities, lift oil sanctions, end the naval blockade and release frozen assets before Tehran reopens the strait, and Washington has not responded; Pakistan and Qatar are still trying to bring both sides back to the table (Pakistan Today, Nov 20). No agreement text exists with 9 days left. Midpoint 3% (≈0.5 pt above the market); half-width capped by distance to 0. Stale After → 2026-11-26."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0009,
+   "resolvedOn": "2026-12-01"
+  },
+  {
+   "id": "b8455bbcb9",
+   "question": "Will AVAX's CoinGecko USD price for Dec 1, 2026 (00:00 UTC daily data point) be between $8.00 and $12.00 inclusive?",
+   "domain": "Crypto",
+   "status": "Resolved-No",
+   "confidence": "Medium",
+   "probLow": 1.0,
+   "probHigh": 3.0,
+   "midpoint": 2.0,
+   "horizon": "2026-12-01",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-10-18",
+   "summary": "AVAX trades near $10. This asks whether it is still between $8 and $12 on Dec 1, a measure of whether the market stays range-bound or breaks out either way.",
+   "triggers": [
+    {
+     "label": "Toward YES (stays in range)",
+     "text": "quiet alt market, ETF flows near zero (most Oct sessions $0), no Schwab date before December."
+    },
+    {
+     "label": "Toward NO (breaks out)",
+     "text": "Schwab AVAX go-live (upside); BTC below $70k or above $95k; MSCI Nov 11 deletion list shocks crypto equities; US/Israel strikes on Iran after Nov 3 with an oil spike (downside)."
+    }
+   ],
+   "resolution": "Resolves on the CoinGecko AVAX (avalanche-2) USD daily price data point stamped 2026-12-01 00:00 UTC from the market_chart endpoint (equivalent to the Nov 30 UTC close). YES if $8.00 ≤ price ≤ $12.00; NO otherwise. If CoinGecko is unavailable, use CoinMarketCap's Nov 30 UTC close.",
+   "market": null,
+   "sources": [
+    {
+     "publisher": "Binance spot API 91×1d klines + ticker",
+     "date": "Nov 21 2026",
+     "note": "AVAX/USDT $6.271; σ90 4.56%/day; Nov 21 low $6.015",
+     "url": "https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=91"
+    },
+    {
+     "publisher": "CryptoETF.today",
+     "date": null,
+     "note": "AVAX close $6.35 (Nov 20); ETF holders' average entry $9.25",
+     "url": "https://cryptoetf.today/en/avalanche-etf-flows"
+    },
+    {
+     "publisher": "CoinGecko simple price API",
+     "date": "Nov 21 2026",
+     "note": "avalanche-2 $6.27",
+     "url": "https://api.coingecko.com/api/v3/simple/price?ids=avalanche-2&vs_currencies=usd"
+    },
+    {
+     "publisher": "CoinGecko API history",
+     "date": "Dec 1 2026",
+     "note": "AVAX usd 6.581 on 01-12-2026",
+     "url": "https://api.coingecko.com/api/v3/coins/avalanche-2/history?date=01-12-2026"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-18",
+     "from": null,
+     "to": [
+      48.0,
+      60.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-14",
+     "from": [
+      48.0,
+      60.0
+     ],
+     "to": [
+      38.0,
+      60.0
+     ],
+     "reason": "(Low). Rule: judgment/lognormal (no market). AVAX/USDT ~$8.013 sits right at the $8 floor; σ90 = 4.39%/day over ~16.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 49.2% (almost all of the miss is below $8). Midpoint 49%, half-width 11 (~2.5-week horizon). Move is the model's spot input after the Nov 13–14 crash, not momentum. Stale After → 2026-11-21."
+    },
+    {
+     "date": "2026-11-15",
+     "from": [
+      38.0,
+      60.0
+     ],
+     "to": [
+      16.0,
+      38.0
+     ],
+     "reason": "(Low). Rule: judgment/lognormal (no market). AVAX/USDT ~$7.133 (CoinGecko $7.14) is now 11% below the $8 floor after the Nov 14–15 liquidation leg (Binance low $6.743); σ90 = 4.65%/day over ~15.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 26.6%. Midpoint 27%, half-width 11 (~2-week horizon). Move is the model's spot input, not momentum. Stale After → 2026-11-18."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      16.0,
+      38.0
+     ],
+     "to": [
+      1.0,
+      9.0
+     ],
+     "reason": "(confidence Low → Medium). Rule: judgment/lognormal (no market). AVAX/USDT ~$6.27 (CoinGecko $6.27) read Nov 21 ~08:50 Rome is now 22% below the $8 floor after the Nov 20–21 crypto-wide liquidation leg (Binance low $6.015); σ90 = 4.56%/day over ~9.7 days to Dec 1 00:00 UTC → zero-drift P($8–12) = 4.3%. Midpoint 5% (≈1 pt over the model for fat tails); half-width capped by distance to 0. The move is the model's spot input, not momentum. Stale After → 2026-11-26."
+    },
+    {
+     "date": "2026-11-28",
+     "from": [
+      1.0,
+      9.0
+     ],
+     "to": [
+      1.0,
+      3.0
+     ],
+     "reason": "Rule: judgment/lognormal (no market). Binance AVAX/USDT spot $6.541 (daily klines read 28 Nov ~08:55 Rome, https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=91), σ90 = 4.51%/day over ~3.6 days to Dec 1 00:00 UTC → zero-drift P(≥$8) ≈ 0.9%; needs +22% in under 4 days. Midpoint 2% (≈1 pt over the model for fat tails), capped near 0. Spot is the model input, not momentum. Stale After → 2026-12-01 (resolution)."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0004,
+   "resolvedOn": "2026-12-01"
+  },
   {
    "id": "272c656e88",
    "question": "Will Chainlink (LINK) trade at or below $8 on Binance LINK/USDT (any 1-minute low) by Dec 31, 2026?",
