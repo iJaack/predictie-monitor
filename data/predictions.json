@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-01T08:47:19+01:00",
+ "generatedAt": "2026-12-02T08:57:24+01:00",
  "timezone": "Europe/Rome",
  "counts": {
   "active": 22,
@@ -257,8 +257,8 @@
    "probHigh": 97.0,
    "midpoint": 91.0,
    "horizon": "2026-12-17",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-30",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Most economists expect the ECB to hike in December with euro-area inflation near 4%. This tracks whether it delivers exactly a 25bp increase on Dec 16–17.",
    "triggers": [
@@ -305,6 +305,12 @@
      "date": "Oct 29 2026",
      "note": "ECB holds deposit rate at 2.5%; Council debated a hike",
      "url": "https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html"
+    },
+    {
+     "publisher": "Eurostat",
+     "date": "Dec 1 2026",
+     "note": "Euro area flash HICP November 2026: 3.7% (Oct 4.0%), core (ex energy, food, alcohol & tobacco) 2.4%",
+     "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
     }
    ],
    "history": [
@@ -356,8 +362,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "AVAX has slipped to around $8.40. This asks whether it rallies to at least $13 at any point before year end, which would take a gain of more than 50%.",
    "triggers": [
@@ -695,8 +701,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Bitcoin is near $77k after a weak October and the Binance hack. This asks whether it can still reach $100k before the year ends.",
    "triggers": [
@@ -800,8 +806,8 @@
    "probHigh": 45.0,
    "midpoint": 30.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-12-01",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-02",
    "created": "2026-11-21",
    "summary": "Bitcoin broke below $60,000 on Nov 20 and hit $55,130 on Nov 21. This asks whether it falls to $50,000 or lower on Binance before the end of 2026.",
    "triggers": [
@@ -956,8 +962,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Ether trades near $2,230 after the Binance hack, well below its October levels. This asks whether a December network upgrade or a turn in ETF flows lifts it to $3,000 before year end.",
    "triggers": [
@@ -1085,8 +1091,8 @@
    "probHigh": 3.0,
    "midpoint": 2.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Glamsterdam is Ethereum's next major upgrade, raising capacity roughly threefold. Its final public test, planned for Oct 26, was postponed with no new date, so this asks whether it can still reach mainnet in 2026.",
    "triggers": [
@@ -1125,6 +1131,12 @@
      "date": "Oct 22 2026",
      "note": "'Glamsterdam on Hoodi Postponed'",
      "url": "https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay"
+    },
+    {
+     "publisher": "Ethereum Foundation blog",
+     "date": "Dec 1 2026",
+     "note": "Glamsterdam Hoodi Testnet Reschedule: Hoodi at epoch 143,616 (Dec 15 2026 19:12:24 UTC); mainnet date not yet decided",
+     "url": "https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule"
     }
    ],
    "history": [
@@ -1200,8 +1212,8 @@
    "probHigh": 13.0,
    "midpoint": 7.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Hyperliquid's token trades around $84 after topping out near $98 in late October. This asks whether it reaches $100 before year end.",
    "triggers": [
@@ -1448,12 +1460,12 @@
    "domain": "Geopolitics",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 50.0,
-   "probHigh": 80.0,
-   "midpoint": 65.0,
+   "probLow": 55.0,
+   "probHigh": 85.0,
+   "midpoint": 70.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-12-01",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -1473,7 +1485,7 @@
     "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415",
     "yesPrice": 68.5,
     "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": -3.5,
+    "gapPts": 1.5,
     "insideBand": true
    },
    "sources": [
@@ -1500,6 +1512,12 @@
      "date": "Nov 8 2026",
      "note": "Katz: 'mission is not yet complete'; militaries prepared for renewed strikes",
      "url": "https://www.iranintl.com/en/202611084536"
+    },
+    {
+     "publisher": "Times of Israel",
+     "date": "Dec 1 2026",
+     "note": "Netanyahu backed off from striking Iran this week after failing to get US support; Trump said no attack before a new government",
+     "url": "https://www.timesofisrael.com/liveblog_entry/netanyahu-backed-off-from-striking-iran-this-week-after-failing-to-get-us-support-mideast-officials-say/"
     }
    ],
    "history": [
@@ -1559,6 +1577,18 @@
       80.0
      ],
      "reason": "(Low). Rule: market anchor. Polymarket Gamma 'Israel x Iran ceasefire continues through December 31?' Yes 0.735 (bid 0.73 / ask 0.74, 24h vol ~$71k) read Nov 26 ~08:58 Rome → shaded anchor ~0.68; old midpoint 0.60 sat ~8 pts under it, beyond the ~6-pt limit, so the midpoint moves to 0.65 (~3 pts under the anchor, keeping a tilt for the reported Israeli and US strike planning). No qualifying Israel↔Iran strike found Nov 22–26 (Israeli strikes reported were in Gaza; US envoy confirmed direct US–Iran talks Nov 26). Half-width 15 (horizon > 1 month). Stale After → 2026-12-01."
+    },
+    {
+     "date": "2026-12-02",
+     "from": [
+      50.0,
+      80.0
+     ],
+     "to": [
+      55.0,
+      85.0
+     ],
+     "reason": "Rule: market anchor (Gamma Yes 0.775, bid 0.77/ask 0.78, liquidity ~$105k, read 2 Dec) shaded → ~0.72; midpoint 70% is ~2 pts under. The earlier cited tilt (Netanyahu pressing for a strike) is partly offset by new question-specific information: AP/Times of Israel (1 Dec) report Netanyahu backed off a strike this week after the Trump administration discouraged it, and Trump said Israel should not attack before a new government is in place. Residual tilt kept for Netanyahu's continued push. No qualifying Israel↔Iran strike found through 2 Dec (an Ilke report surfacing in search describes the June 2026 breach, not a new strike). Stale After → 2026-12-07."
     }
    ],
    "outcome": null,
@@ -1674,8 +1704,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-12-01",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -1836,8 +1866,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-09",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "Uniswap's token now benefits from protocol fees that fund token burns, and briefly hit $10.94 in September. This asks whether it reaches $11 this year after falling back to about $7.",
    "triggers": [
@@ -2085,8 +2115,8 @@
    "probHigh": 2.0,
    "midpoint": 1.5,
    "horizon": "2027-01-29",
-   "staleAfter": "2026-12-04",
-   "lastReviewed": "2026-11-30",
+   "staleAfter": "2026-12-23",
+   "lastReviewed": "2026-12-02",
    "created": "2026-10-18",
    "summary": "This asks whether the US meets a technical recession test in 2026: two straight quarters of negative GDP or an official NBER call. Current growth tracking is strongly positive.",
    "triggers": [
@@ -2158,6 +2188,127 @@
   }
  ],
  "resolved": [
+  {
+   "id": "37cc34ac5c",
+   "question": "By Nov 30, 2026, will the US government officially confirm a suspension of intelligence sharing with Ukraine or of PURL weapons purchases for Ukraine?",
+   "domain": "Geopolitics",
+   "status": "Resolved-No",
+   "confidence": "Low",
+   "probLow": 1.0,
+   "probHigh": 7.0,
+   "midpoint": 4.0,
+   "horizon": "2026-11-30",
+   "staleAfter": "2026-12-01",
+   "lastReviewed": "2026-12-01",
+   "created": "2026-10-16",
+   "summary": "Washington has threatened to cut intelligence sharing and PURL weapons purchases if Kyiv keeps striking Russian energy. This asks whether the US officially confirms such a cut, not just anonymous reports, by end of November.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "Ukraine keeps striking Russian refineries after Zelensky ended the energy-strike pause (Oct 14); Trump escalates rhetoric ('disgrace', calls for a new Ukrainian leader); NATO says PURL deliveries halted; on-record US confirmation of withheld missile warnings."
+    },
+    {
+     "label": "Toward no",
+     "text": "a working energy ceasefire accepted by both sides; diesel/oil prices easing; US officials continuing to say intel is flowing; EU-brokered de-escalation."
+    }
+   ],
+   "resolution": "Resolves YES only on an on-the-record confirmation by the White House, Pentagon, State Department, ODNI or the President that intelligence sharing or PURL purchases for Ukraine are suspended/paused (full or a named category). Anonymous-source reports or Ukrainian claims alone do not count. Resolves NO otherwise by Nov 30, 2026.",
+   "market": null,
+   "sources": [
+    {
+     "publisher": "Al Jazeera",
+     "date": "Oct 19 2026",
+     "note": "Rubio: 'There has been no pause' in intelligence sharing; Zelensky: sharing was interrupted then 'deblocked'",
+     "url": "https://www.aljazeera.com/news/2026/10/19/rubio-says-there-was-no-us-pause-in-intelligence-sharing-with"
+    },
+    {
+     "publisher": "Ukrainian News Agency",
+     "date": "Oct 26 2026",
+     "note": "Zelensky (Oct 24 interview): US ballistic intel flow fully restored; 2 of 3 Oslo issues resolved; Kushner again urged no refinery strikes",
+     "url": "https://ukranews.com/en/news/1183395-the-provision-of-u-s-intelligence-on-ballistics-in-ukraine-has-been-fully-restored-zelenskyy"
+    },
+    {
+     "publisher": "CNN",
+     "date": "Oct 11 2026",
+     "note": "US warned it could suspend intel sharing and PURL purchases if Kyiv keeps hitting Russian energy; precedent: March 2025 suspension",
+     "url": "https://www.cnn.com/2026/10/11/politics/ukraine-us-weapons-intelligence"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Oct 16 2026",
+     "note": "Trump on record: 'it wasn't me… it's the same as it's always been'; restrictions cut connectivity above 160 kph",
+     "url": "https://www.cnbc.com/2026/10/16/trump-denies-musk-claim-he-ordered-starlink-restrictions-in-ukraine.html"
+    },
+    {
+     "publisher": "X News",
+     "date": "Dec 1 2026",
+     "note": "U.S. Army to disestablish Security Assistance Group-Ukraine (SAG-U) in Germany; no intel-sharing or PURL suspension announced",
+     "url": "https://x.com/i/news"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-16",
+     "from": null,
+     "to": [
+      25.0,
+      40.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-10-18",
+     "from": [
+      25.0,
+      40.0
+     ],
+     "to": [
+      20.0,
+      35.0
+     ],
+     "reason": "The Oct 16 Reuters/Defense News report (order to throttle Starshield came from inside the White House) shows the US is willing to curb support quietly, but (a) a Starshield throttle is not intel sharing or PURL, so it doesn't count under the resolution rules, (b) it rests on anonymous officials, which also doesn't count, and (c) the on-record line is denial: Trump on Oct 16 ('it wasn't me… same as it's always been') and earlier that intel is still being shared. The administration is choosing deniable curbs over announced suspensions, so on-record confirmation by Nov 30 looks a bit less likely, even as pressure on Kyiv rises."
+    },
+    {
+     "date": "2026-10-30",
+     "from": [
+      20.0,
+      35.0
+     ],
+     "to": [
+      10.0,
+      20.0
+     ],
+     "reason": "The on-record US line is now explicit denial plus restoration: Rubio (Oct 19) 'There has been no pause', and Zelensky said on Oct 24 that the US ballistic-missile warning flow is fully restored after the Oslo talks (Starlink speed limits also resolved; Patriots still short). An on-record confirmation of a suspension would now require a fresh rupture, e.g. renewed Ukrainian refinery strikes after Kushner again asked Kyiv to stop. 31 days left. Stale After moved to 2026-11-13. [Backfill run: the Oct 28–30 daily reviews did not run.]."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      10.0,
+      20.0
+     ],
+     "to": [
+      3.0,
+      17.0
+     ],
+     "reason": "Rule: judgment (no liquid market). Nine days left and still no on-record US confirmation of a suspension; the last on-record US line remains denial/restoration (Rubio Oct 19; Zelensky Oct 20/24 on restored early-warning intel). Poland's Nov 13 decision to stop funding its own PURL contributions (Tusk via Interfax-Ukraine) is a European funding move, not a US suspension, so it does not count. Midpoint 10% (down 5 for the shrinking window with no fresh rupture); half-width 7 for a ~1–1.5-week horizon. Stale After → 2026-11-27."
+    },
+    {
+     "date": "2026-11-28",
+     "from": [
+      3.0,
+      17.0
+     ],
+     "to": [
+      1.0,
+      7.0
+     ],
+     "reason": "Rule: judgment (no liquid market). Two days left and still no on-record US confirmation of a suspension of intelligence sharing or PURL purchases; the 27–28 Nov news scan (X news search on intelligence sharing / PURL) shows only peace-deal rhetoric (Putin claiming the EU blocks a US–Russia deal) and continued strikes, no US rupture. Midpoint 4% for the shrinking window; half-width capped by the distance to 0. Stale After stays 2026-11-30 (resolution)."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0016,
+   "resolvedOn": "2026-12-01"
+  },
   {
    "id": "488c42e11a",
    "question": "Will Google publicly release its next Gemini 'Pro' model by Nov 30, 2026?",
@@ -2285,127 +2436,6 @@
    ],
    "outcome": "No",
    "brier": 0.000625,
-   "resolvedOn": "2026-12-01"
-  },
-  {
-   "id": "37cc34ac5c",
-   "question": "By Nov 30, 2026, will the US government officially confirm a suspension of intelligence sharing with Ukraine or of PURL weapons purchases for Ukraine?",
-   "domain": "Geopolitics",
-   "status": "Resolved-No",
-   "confidence": "Low",
-   "probLow": 1.0,
-   "probHigh": 7.0,
-   "midpoint": 4.0,
-   "horizon": "2026-11-30",
-   "staleAfter": "2026-12-01",
-   "lastReviewed": "2026-12-01",
-   "created": "2026-10-16",
-   "summary": "Washington has threatened to cut intelligence sharing and PURL weapons purchases if Kyiv keeps striking Russian energy. This asks whether the US officially confirms such a cut, not just anonymous reports, by end of November.",
-   "triggers": [
-    {
-     "label": "Toward yes",
-     "text": "Ukraine keeps striking Russian refineries after Zelensky ended the energy-strike pause (Oct 14); Trump escalates rhetoric ('disgrace', calls for a new Ukrainian leader); NATO says PURL deliveries halted; on-record US confirmation of withheld missile warnings."
-    },
-    {
-     "label": "Toward no",
-     "text": "a working energy ceasefire accepted by both sides; diesel/oil prices easing; US officials continuing to say intel is flowing; EU-brokered de-escalation."
-    }
-   ],
-   "resolution": "Resolves YES only on an on-the-record confirmation by the White House, Pentagon, State Department, ODNI or the President that intelligence sharing or PURL purchases for Ukraine are suspended/paused (full or a named category). Anonymous-source reports or Ukrainian claims alone do not count. Resolves NO otherwise by Nov 30, 2026.",
-   "market": null,
-   "sources": [
-    {
-     "publisher": "Al Jazeera",
-     "date": "Oct 19 2026",
-     "note": "Rubio: 'There has been no pause' in intelligence sharing; Zelensky: sharing was interrupted then 'deblocked'",
-     "url": "https://www.aljazeera.com/news/2026/10/19/rubio-says-there-was-no-us-pause-in-intelligence-sharing-with"
-    },
-    {
-     "publisher": "Ukrainian News Agency",
-     "date": "Oct 26 2026",
-     "note": "Zelensky (Oct 24 interview): US ballistic intel flow fully restored; 2 of 3 Oslo issues resolved; Kushner again urged no refinery strikes",
-     "url": "https://ukranews.com/en/news/1183395-the-provision-of-u-s-intelligence-on-ballistics-in-ukraine-has-been-fully-restored-zelenskyy"
-    },
-    {
-     "publisher": "CNN",
-     "date": "Oct 11 2026",
-     "note": "US warned it could suspend intel sharing and PURL purchases if Kyiv keeps hitting Russian energy; precedent: March 2025 suspension",
-     "url": "https://www.cnn.com/2026/10/11/politics/ukraine-us-weapons-intelligence"
-    },
-    {
-     "publisher": "CNBC",
-     "date": "Oct 16 2026",
-     "note": "Trump on record: 'it wasn't me… it's the same as it's always been'; restrictions cut connectivity above 160 kph",
-     "url": "https://www.cnbc.com/2026/10/16/trump-denies-musk-claim-he-ordered-starlink-restrictions-in-ukraine.html"
-    },
-    {
-     "publisher": "X News",
-     "date": "Dec 1 2026",
-     "note": "U.S. Army to disestablish Security Assistance Group-Ukraine (SAG-U) in Germany; no intel-sharing or PURL suspension announced",
-     "url": "https://x.com/i/news"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-16",
-     "from": null,
-     "to": [
-      25.0,
-      40.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-10-18",
-     "from": [
-      25.0,
-      40.0
-     ],
-     "to": [
-      20.0,
-      35.0
-     ],
-     "reason": "The Oct 16 Reuters/Defense News report (order to throttle Starshield came from inside the White House) shows the US is willing to curb support quietly, but (a) a Starshield throttle is not intel sharing or PURL, so it doesn't count under the resolution rules, (b) it rests on anonymous officials, which also doesn't count, and (c) the on-record line is denial: Trump on Oct 16 ('it wasn't me… same as it's always been') and earlier that intel is still being shared. The administration is choosing deniable curbs over announced suspensions, so on-record confirmation by Nov 30 looks a bit less likely, even as pressure on Kyiv rises."
-    },
-    {
-     "date": "2026-10-30",
-     "from": [
-      20.0,
-      35.0
-     ],
-     "to": [
-      10.0,
-      20.0
-     ],
-     "reason": "The on-record US line is now explicit denial plus restoration: Rubio (Oct 19) 'There has been no pause', and Zelensky said on Oct 24 that the US ballistic-missile warning flow is fully restored after the Oslo talks (Starlink speed limits also resolved; Patriots still short). An on-record confirmation of a suspension would now require a fresh rupture, e.g. renewed Ukrainian refinery strikes after Kushner again asked Kyiv to stop. 31 days left. Stale After moved to 2026-11-13. [Backfill run: the Oct 28–30 daily reviews did not run.]."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      10.0,
-      20.0
-     ],
-     "to": [
-      3.0,
-      17.0
-     ],
-     "reason": "Rule: judgment (no liquid market). Nine days left and still no on-record US confirmation of a suspension; the last on-record US line remains denial/restoration (Rubio Oct 19; Zelensky Oct 20/24 on restored early-warning intel). Poland's Nov 13 decision to stop funding its own PURL contributions (Tusk via Interfax-Ukraine) is a European funding move, not a US suspension, so it does not count. Midpoint 10% (down 5 for the shrinking window with no fresh rupture); half-width 7 for a ~1–1.5-week horizon. Stale After → 2026-11-27."
-    },
-    {
-     "date": "2026-11-28",
-     "from": [
-      3.0,
-      17.0
-     ],
-     "to": [
-      1.0,
-      7.0
-     ],
-     "reason": "Rule: judgment (no liquid market). Two days left and still no on-record US confirmation of a suspension of intelligence sharing or PURL purchases; the 27–28 Nov news scan (X news search on intelligence sharing / PURL) shows only peace-deal rhetoric (Putin claiming the EU blocks a US–Russia deal) and continued strikes, no US rupture. Midpoint 4% for the shrinking window; half-width capped by the distance to 0. Stale After stays 2026-11-30 (resolution)."
-    }
-   ],
-   "outcome": "No",
-   "brier": 0.0016,
    "resolvedOn": "2026-12-01"
   },
   {
