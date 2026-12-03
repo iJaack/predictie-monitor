@@ -6,6 +6,17 @@ const { history, data, steps } = require('../assets/forecast-figure.js');
 const fixture = require('./fixtures/synthetic/predictions.json');
 const TODAY = '2026-11-17';
 
+test('US-3 band names preserve missing values, signed gaps, ties and no market', () => {
+  const { bandLabel } = require('../assets/forecast-figure.js');
+  const p = { probLow: 38, probHigh: 52, midpoint: 45, confidence: 'Low', market: { yesPrice: 31, gapPts: 14 } };
+  assert.equal(bandLabel(p), 'Band 38 to 52 percent, midpoint 45, confidence low, market 31, 14 points above the market');
+  assert.match(bandLabel({ ...p, market: { yesPrice: 59, gapPts: -14 } }), /14 points below the market/);
+  assert.match(bandLabel({ ...p, market: { yesPrice: 45, gapPts: 0 } }), /level with the market/);
+  assert.match(bandLabel({ ...p, market: { yesPrice: 0, gapPts: null } }), /market 0, gap unavailable/);
+  assert.equal(bandLabel({ probLow: null, probHigh: null, midpoint: null }), 'Interval unavailable, midpoint unavailable, confidence unavailable, no liquid market');
+  assert.match(bandLabel({ ...p, midpoint: NaN, market: { yesPrice: NaN } }), /midpoint unavailable, confidence low, no liquid market/);
+});
+
 test('site template keeps the summary figure and detail band without mounting a second figure', () => {
   const app = fs.readFileSync('assets/app.js', 'utf8');
   const html = fs.readFileSync('index.html', 'utf8');

@@ -35,6 +35,21 @@
     return { series, dates, revisions: revisions.length };
   }
 
+  function bandLabel(p) {
+    const band = interval([p.probLow, p.probHigh]);
+    const mid = numeric(p.midpoint) ? `midpoint ${p.midpoint}` : "midpoint unavailable";
+    const confidence = `confidence ${String(p.confidence || "unavailable").toLowerCase()}`;
+    const market = p.market;
+    let comparison = "no liquid market";
+    if (numeric(market?.yesPrice)) {
+      const gap = market.gapPts;
+      comparison = `market ${market.yesPrice}, ${numeric(gap)
+        ? gap === 0 ? "level with the market" : `${Math.abs(gap)} points ${gap > 0 ? "above" : "below"} the market`
+        : "gap unavailable"}`;
+    }
+    return [band ? `Band ${p.probLow} to ${p.probHigh} percent` : "Interval unavailable", mid, confidence, comparison].join(", ");
+  }
+
   function data(p, today) {
     const h = history(p, today);
     const band = interval([p.probLow, p.probHigh]) ? [p.probLow, p.probHigh] : null;
@@ -45,9 +60,9 @@
       .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : null;
     const window = `full history, ${h.revisions} ${h.revisions === 1 ? "revision" : "revisions"}${since ? `, since ${since}` : ""}`;
     const alt = [points.length ? `${trend}, history minimum ${Math.min(...points)} and maximum ${Math.max(...points)} percent` : "history unavailable",
-      band ? `interval from ${band[0]} to ${band[1]} percent` : "interval unavailable", window].join(", ");
+      band ? `interval from ${band[0]} to ${band[1]} percent` : "interval unavailable", bandLabel(p), window].join(", ");
     return { label: p.question, value: p.midpoint, formatter: (n) => String(Math.round(n * 10) / 10),
-      unit: "%", series: h.series, band, mode: "predictie", threshold: 1, reserveChars: 4, window, alt };
+      unit: "%", series: h.series, band, mode: "predictie", threshold: 1, reserveChars: 4, window, alt, confidence: p.confidence };
   }
 
   // Preserve gaps (each M starts a new segment). Horizontal until the change
@@ -83,6 +98,11 @@
         svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
         svg.appendChild(band);
       }
+      const bandMark = svg.querySelector(".jk-figure-band");
+      if (bandMark) {
+        const weight = { Low: 24, Medium: 56, High: 100 }[next.confidence] ?? 24;
+        bandMark.setAttribute("style", `fill:color-mix(in srgb, var(--pd-band-0) ${weight}%, var(--jk-bg));stroke:var(--jk-ink);stroke-width:1px;vector-effect:non-scaling-stroke`);
+      }
       const line = svg.querySelector(".jk-figure-line");
       if (line) {
         const original = line.getAttribute("d"), stepped = steps(original);
@@ -103,7 +123,7 @@
       destroy() { observer.disconnect(); figure.destroy(); }
     };
   }
-  const api = { history, data, steps, init };
+  const api = { history, data, steps, init, bandLabel };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.PredictieFigure = api;
 })(typeof window === "object" ? window : globalThis);

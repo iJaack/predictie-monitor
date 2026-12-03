@@ -1,6 +1,6 @@
 # Pattern 21 acceptance tests
 
-These tests intentionally fail against the unchanged pre-Pattern-21 runtime. They are a tests-first handoff, not a production-ready green feature.
+These tests were delivered tests-first and now verify the Pattern 21 runtime. The original verified-base RED is retained in the private implementation evidence.
 
 ## Run
 
@@ -28,7 +28,7 @@ Story IDs map to the approved Pattern 21 v1.1 spec: probability positions and ed
 
 Tests observe rendered behavior and computed values rather than searching implementation source. Existing site classes locate existing surfaces. The new Brier ruler locator accepts an image-role or SVG accessible name containing “Brier”, with a circle or named HTML point (`data-brier-point`, `brier-point`, `brier-dot`) and a line or named coin reference (`data-brier-coin`, `brier-coin`, `brier-reference`). These are locator alternatives, not a prescribed implementation. If equivalent accessible markup uses other primitives, update that locator without weakening numeric/position assertions. The ruler's upper endpoint is not fixed, only the approved zero, 0.25 reference and beyond-coin relationships are asserted.
 
-Low confidence is 24%, Medium 56%, High 100% of `--pd-band-0`. Ombra Low 32% is accepted as the approved contrast contingency, but this test does not authorize choosing it without the separate contrast evidence. Numerical OKLCH/contrast feasibility belongs to the accessibility lane.
+Low confidence is an opaque sRGB mix of 24% `--pd-band-0` against `--jk-bg`, Medium 56%, High 100%. The same paint and 1px ink outline are verified on the detail and closed-row bands. Opaque page mixing is required to avoid the detail track changing the fill. The coordinator approved literal 24/56/100 weights, so tests do not silently accept the conditional 32% Ombra fallback. Numerical OKLCH/contrast feasibility belongs to the accessibility lane.
 
 Probability edge tests retain the baseline 0.8 percentage-point minimum visible band width, even at 100%. They do not silently change existing probability behavior. Full-history sparkline scaling remains owned by the existing figure suite, not redefined as a fixed 0–100 domain here. These acceptance tests target the 0–100 detail probability band.
 
@@ -38,4 +38,6 @@ Use `tests/fixtures/synthetic/pattern21.json`, never `data/predictions.json`. It
 
 The acceptance server never reads production JSON. `/data/predictions.json` is fulfilled directly from the synthetic fixture before any file read. Only index, assets and vendor paths are otherwise allowed, and external browser requests are blocked. For independent screenshot QA, use the same fail-closed serving pattern or an isolated site copy that contains index/assets/vendor and this fixture at data/predictions.json, with no production data copied. A browser route alone against an unrestricted production-data server is not the recommended fallback. Capture both themes at the three required sizes, opening synthetic rows for details. Keep captures outside the checkout.
 
-The negative widest-gap test temporarily fulfills the same synthetic response with the negative example changed to a −20 gap and 65 market price. It does not modify the fixture file or any production object. Other assertions use the original captured snapshot.
+The negative widest-gap test temporarily fulfills the same synthetic response with the negative example changed to a −20 gap and 65 market price, then restores the original response before later checks and captures. It does not modify the fixture file or any production object. Other assertions use the original captured snapshot.
+
+Optional developer captures: set `PATTERN21_SCREENSHOTS=1` together with an existing external `PATTERN21_EVIDENCE_DIR`. This writes open, closed, resolved and help captures for each viewport/theme. Native Enter/Space summary toggling and summary question naming are checked in every scenario. These developer captures do not replace independent QA of the exact candidate.

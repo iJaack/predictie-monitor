@@ -219,7 +219,7 @@ details[open] > .fc-line .chev{transform:rotate(45deg) translateY(-2px)}
 .band{display:block;width:100%;max-width:100%;min-width:0}
 .band-track{position:relative;height:28px;margin:0 2px}
 .band-track::before{content:"";position:absolute;left:0;right:0;top:10px;height:8px;border-radius:999px;background:var(--jk-hair)}
-.band-range{position:absolute;top:8px;height:12px;border-radius:6px;background:var(--pd-band-0);box-shadow:0 0 0 1px var(--jk-ink)}
+.band-range{position:absolute;top:8px;height:12px;border-radius:6px;background:color-mix(in srgb,var(--pd-band-0) var(--pd-confidence,100%),var(--jk-bg));box-shadow:0 0 0 1px var(--jk-ink)}
 .band-mid{position:absolute;top:2px;width:2px;height:24px;margin-left:-1px;border-radius:1px;background:var(--jk-ink)}
 .band-mkt{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;background:var(--jk-bg);border:1.6px solid var(--jk-ink);transform:rotate(45deg)}
 .band-scale{display:flex;justify-content:space-between;margin:0 2px;font-size:12px;line-height:1.2;color:var(--jk-t2)}
@@ -228,10 +228,12 @@ details[open] > .fc-line .chev{transform:rotate(45deg) translateY(-2px)}
 .meta .due{color:var(--jk-amb);font-weight:650}
 .meta a,.srcs a,.jk-end a{text-decoration:underline;text-underline-offset:2px}
 .conf{display:inline-flex;align-items:center;gap:5px;color:var(--jk-ink)}
-.conf i{display:inline-block;width:6px;height:10px;border-radius:2px;background:var(--jk-hair)}
-.conf i.on{background:var(--jk-accent)}
-.c-out.ok{color:var(--jk-ok);font-weight:650}
-.c-out.fail{color:var(--jk-fail);font-weight:650}
+.c-out{color:var(--jk-ink);font-weight:650}
+.rows-res .c-brier{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:68px}
+.brier-ruler{display:block;width:68px;height:24px;overflow:visible;color:var(--jk-ink)}
+.brier-ruler path,.brier-ruler line{stroke:currentColor;stroke-width:1;fill:none}
+.brier-ruler circle{fill:currentColor}
+.brier-ruler text{fill:currentColor;font:9px var(--pd-mono)}
 
 .fc-body details{border-top:1px solid var(--jk-hair)}
 .fc-body summary{

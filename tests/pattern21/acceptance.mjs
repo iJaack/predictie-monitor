@@ -85,7 +85,7 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
         });
         const help = document.querySelector('[aria-labelledby="how-t"]') || document.getElementById('how-t')?.parentElement;
         const mark = document.querySelector('#nGap .jk-mark');
-        return { rows,resolved,help:help?.textContent, ink:probe('var(--jk-ink)'),base:probe('var(--pd-band-0)'),baseRgba:rgba(probe('var(--pd-band-0)')),ok:probe('var(--jk-ok)'),fail:probe('var(--jk-fail)'),
+        return { grid:rect(document.querySelector('#grid')),rows,resolved,help:help?.textContent, ink:probe('var(--jk-ink)'),base:probe('var(--pd-band-0)'),baseRgba:rgba(probe('var(--pd-band-0)')),bgRgba:rgba(probe('var(--jk-bg)')),ok:probe('var(--jk-ok)'),fail:probe('var(--jk-fail)'),
           mark:mark && {text:mark.textContent,color:style(mark).backgroundColor}, chips:document.querySelector('#domFilter')?.textContent || document.querySelector('[aria-label="Domain"]')?.textContent,
           chart:!!document.querySelector('#domainChart svg,#domainChart,.chartbox svg'),overflow:document.documentElement.scrollWidth > innerWidth,
           theme:document.documentElement.dataset.theme };
@@ -103,9 +103,10 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
       });
       for (const [i,alpha] of [[0,.24],[1,.56],[2,1]]) await t.test(`US-2 fill: ${fixture.predictions[i].confidence} value and persistent 1px ink outline`, () => {
         const r=row(i); assert.ok(r.rgba, 'band has a computed fill');
-        assert.ok(r.rgba.slice(0,3).every((v,k)=>Math.abs(v-view.baseRgba[k])<=2),'band uses --pd-band-0, never domain hue');
-        const actual=r.rgba[3]*Number(r.opacity);
-        assert.ok(Math.abs(actual-alpha)<.015 || (theme==='dark' && i===0 && Math.abs(actual-.32)<.015), `${fixture.predictions[i].confidence}: expected ${alpha}, got ${actual}`);
+        // Approved handoff requires opaque sRGB mixing against page ground, not alpha paint.
+        const expected = view.baseRgba.slice(0,3).map((v,k) => alpha*v+(1-alpha)*view.bgRgba[k]);
+        assert.ok(r.rgba.slice(0,3).every((v,k)=>Math.abs(v-expected[k])<=2),'opaque --pd-band-0 sRGB mix against --jk-bg at approved weight');
+        assert.equal(r.rgba[3],1,'fill is opaque so the track cannot alter confidence value');
         assert.equal(Number(r.opacity),1,'outline must not be faded with the whole band');
         assert.ok((r.outline.border==='1px' && r.outline.borderColor===view.ink) || (r.outline.shadow.includes(view.ink) && /\b1px\b/.test(r.outline.shadow)), '1px ink outline');
       });
@@ -135,6 +136,8 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
         await page.reload();await page.locator('#nGap .jk-mark.neg').waitFor({state:'attached'});
         assert.equal(await page.locator('#nGap .jk-mark').evaluate(el=>getComputedStyle(el).backgroundColor),view.fail);
         assert.match(await page.locator('#cmpGap').textContent(),/below the market/);
+        await page.unroute('**/data/predictions.json');
+        await page.reload();await page.locator('#f-synthetic-p21-0').waitFor();
         await page.evaluate(()=>document.querySelectorAll('details.fc').forEach(el=>{el.open=true;}));
       });
       for (const outcome of ['YES','NO']) await t.test(`US-5 outcome: ${outcome} is ink, not success/failure color`, () => {
@@ -171,12 +174,47 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
       await t.test('US-8 market help remains unchanged', () => {
         assert.ok(view.help?.includes('Where a liquid market exists, its YES price is a diamond. The gap is my midpoint minus that price.'));
       });
+      if (process.env.PATTERN21_SCREENSHOTS === '1') {
+        const dir = process.env.PATTERN21_EVIDENCE_DIR;
+        await page.locator('#f-synthetic-p21-0').scrollIntoViewIfNeeded();
+        await page.screenshot({path:path.join(dir,`viewport-open-${theme}-${width}.png`)});
+        await page.locator('#grid').screenshot({path:path.join(dir,`open-${theme}-${width}.png`)});
+        await page.locator('#resolved').screenshot({path:path.join(dir,`resolved-${theme}-${width}.png`)});
+        await page.locator('[aria-labelledby="how-t"]').scrollIntoViewIfNeeded();
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        await page.locator('[aria-labelledby="how-t"]').screenshot({path:path.join(dir,`help-${theme}-${width}.png`)});
+      }
       await t.test('US-9 responsive: open and closed rows fit, mobile figure below question', async () => {
         assert.deepEqual(errors,[],'no browser runtime errors'); assert.equal(view.theme,theme); assert.equal(view.overflow,false);
         for(const r of view.rows){if(width===466)assert.ok(r.figure.y>=r.question.bottom-1,'figure below question');}
         await page.evaluate(()=>document.querySelectorAll('details.fc').forEach(el=>{el.open=false;}));
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       });
+      await t.test('US-2/3 closed bands retain opaque fill, ink outline and semantic names', async () => {
+        for(let i=0;i<4;i++) {
+          const el=page.locator(`#f-synthetic-p21-${i} [data-forecast-figure="list"]`);
+          const mark=el.locator('.jk-figure-band');
+          const actual=await mark.evaluate(el=>({fill:getComputedStyle(el).fill,stroke:getComputedStyle(el).stroke,width:getComputedStyle(el).strokeWidth}));
+          const detail=view.rows.find(r=>r.id===`synthetic-p21-${i}`);
+          assert.equal(actual.fill,detail.fill);
+          assert.equal(actual.stroke,view.ink);assert.equal(actual.width,'1px');
+          const alt=await el.locator('.jk-figure-alt').textContent();
+          assert.ok(alt.includes(detail.label),JSON.stringify({alt,label:detail.label}));
+        }
+      });
+      await t.test('US-9 native summary keyboard opens and closes without losing question', async () => {
+        const summary=page.locator('#f-synthetic-p21-0 > summary');
+        await summary.focus();await page.keyboard.press('Enter');
+        assert.equal(await summary.evaluate(el=>el.parentElement.open),true);
+        await page.keyboard.press('Space');
+        assert.equal(await summary.evaluate(el=>el.parentElement.open),false);
+        assert.ok((await summary.ariaSnapshot()).includes(fixture.predictions[0].question));
+      });
+      if (process.env.PATTERN21_SCREENSHOTS === '1') {
+        await page.locator('#grid').screenshot({path:path.join(process.env.PATTERN21_EVIDENCE_DIR,`closed-${theme}-${width}.png`)});
+        await page.locator('#f-synthetic-p21-0').scrollIntoViewIfNeeded();
+        await page.screenshot({path:path.join(process.env.PATTERN21_EVIDENCE_DIR,`viewport-closed-${theme}-${width}.png`)});
+      }
     } finally { await page.close(); }
   });
 }

@@ -44,7 +44,7 @@ function load({ reduced = false, rm = false, duration = '200ms', ease = 'cubic-b
   };
   const window = { addEventListener() {} };
   vm.runInNewContext(source, {
-    document, window, addEventListener() {}, matchMedia: () => media,
+    document, window, PredictieFigure: require('../assets/forecast-figure.js'), addEventListener() {}, matchMedia: () => media,
     MutationObserver: class {
       constructor(callback) { this.callback = callback; }
       observe(target, options) { assert.equal(target, root); assert.deepEqual([...options.attributeFilter], ['class']); observers.push(this); }
