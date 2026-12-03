@@ -1,0 +1,41 @@
+# Pattern 21 acceptance tests
+
+These tests intentionally fail against the unchanged pre-Pattern-21 runtime. They are a tests-first handoff, not a production-ready green feature.
+
+## Run
+
+The existing tests and fixture guards require only Node built-ins:
+
+```sh
+node --test tests/*.test.cjs
+python3 -m unittest discover -s tests -p '*_test.py'
+```
+
+Real-browser acceptance uses an already installed Playwright and its Chromium. No project dependency or lockfile is added to this no-build static site:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node --test tests/pattern21/acceptance.mjs
+```
+
+If Playwright is normally resolvable, omit `PLAYWRIGHT_MODULE`. Optional `PATTERN21_EVIDENCE_DIR` names an existing external directory for synthetic-only computed-style/geometry JSON. No logs, screenshots or measurements are written to the checkout by default. A missing Playwright installation is a setup failure, not an expected acceptance failure.
+
+The six scenarios are Light/Ombra at 466×678, 669×951 and 1280×800. Browser time is fixed to 3 December 2026 at 12:00 UTC and reduced motion is enabled. Both closed and open states are checked. The Node runner reports failed parent scenarios as well as their failed assertion subtests, so distinguish leaf counts from total failures.
+
+## Behavioral contracts
+
+Story IDs map to the approved Pattern 21 v1.1 spec: probability positions and edge widths (US-1), confidence fill/outline/word without three-bar glyph (US-2), band alternatives for positive/negative/tie/no-market (US-3), unchanged market gap colors and signs including both widest-gap signs (US-4), neutral YES/NO outcomes (US-5), tabular Brier numbers and zero/coin/over-coin geometry (US-6), domain separation (US-7), teaching copy (US-8), responsive closed/open rows (US-9).
+
+Tests observe rendered behavior and computed values rather than searching implementation source. Existing site classes locate existing surfaces. The new Brier ruler locator accepts an image-role or SVG accessible name containing “Brier”, with a circle or named HTML point (`data-brier-point`, `brier-point`, `brier-dot`) and a line or named coin reference (`data-brier-coin`, `brier-coin`, `brier-reference`). These are locator alternatives, not a prescribed implementation. If equivalent accessible markup uses other primitives, update that locator without weakening numeric/position assertions. The ruler's upper endpoint is not fixed, only the approved zero, 0.25 reference and beyond-coin relationships are asserted.
+
+Low confidence is 24%, Medium 56%, High 100% of `--pd-band-0`. Ombra Low 32% is accepted as the approved contrast contingency, but this test does not authorize choosing it without the separate contrast evidence. Numerical OKLCH/contrast feasibility belongs to the accessibility lane.
+
+Probability edge tests retain the baseline 0.8 percentage-point minimum visible band width, even at 100%. They do not silently change existing probability behavior. Full-history sparkline scaling remains owned by the existing figure suite, not redefined as a fixed 0–100 domain here. These acceptance tests target the 0–100 detail probability band.
+
+## Synthetic fixture reuse for screenshot QA
+
+Use `tests/fixtures/synthetic/pattern21.json`, never `data/predictions.json`. It has nine active examples and five resolved examples, all explicitly fictional and only example.com source/market URLs. IDs `synthetic-p21-0/1/2` isolate Low/Medium/High at the same 38–52 band and 45 midpoint. They exercise +14/−14/zero market gaps. `synthetic-p21-3` has no market and shares Low with a different domain. All five domains are represented. `synthetic-edge-0/1/2` exercise zero/full/whole-width positions. Resolved IDs 0–4 exercise Brier 0/.125/.25/.5/missing and both outcomes.
+
+The acceptance server never reads production JSON. `/data/predictions.json` is fulfilled directly from the synthetic fixture before any file read. Only index, assets and vendor paths are otherwise allowed, and external browser requests are blocked. For independent screenshot QA, use the same fail-closed serving pattern or an isolated site copy that contains index/assets/vendor and this fixture at data/predictions.json, with no production data copied. A browser route alone against an unrestricted production-data server is not the recommended fallback. Capture both themes at the three required sizes, opening synthetic rows for details. Keep captures outside the checkout.
+
+The negative widest-gap test temporarily fulfills the same synthetic response with the negative example changed to a −20 gap and 65 market price. It does not modify the fixture file or any production object. Other assertions use the original captured snapshot.
