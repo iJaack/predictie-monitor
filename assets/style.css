@@ -273,12 +273,25 @@ html[data-theme="dark"] .jk-figure{--jk-figure-band:rgba(233,228,218,.08)}
 .fc-line{grid-template-columns:76px minmax(0,1fr) auto}
 .fc-line>.m,.fc-line>.c{display:none}
 .fc-line>.pd-row-figure{overflow:visible;white-space:normal}
-.pd-row-figure.jk-figure{flex-wrap:nowrap;align-items:center;gap:var(--jk-s2)}
+.pd-row-figure.jk-figure{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:var(--jk-s2);row-gap:0}
 .pd-row-figure .jk-figure-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.pd-row-figure .jk-figure-history{margin-left:0}
+.pd-row-figure .jk-figure-reading{grid-column:1;grid-row:1}
+.pd-row-figure .jk-figure-history{grid-column:2;grid-row:1;margin-left:0}
+/* Move only the current interval to its readable surface. Keep the historical
+   path, terminal dot, scale and numerical mapping in the original spark. */
+.pd-row-figure .jk-figure-band{display:none}
+.pd-summary-track{display:block;grid-column:1/-1;grid-row:2;min-width:0;height:40px}
+.pd-summary-track::before{top:16px}
+.pd-summary-track .band-range{height:24px}
+.pd-summary-track .band-mid{height:36px}
+.pd-summary-track .band-mkt{top:15px}
 @media (min-width:960px){
   .fc-line{grid-template-columns:76px 92px minmax(0,1fr) 84px auto;column-gap:var(--jk-s3)}
   .fc-line>.m,.fc-line>.c{display:block}
+  /* The retired confidence cell belongs to the question, not an empty gap.
+     Preserve the existing five tracks and the final right-aligned figure. */
+  .fc-line>.q{grid-column:3/5}
+  .fc-line>.pd-row-figure{grid-column:5}
 }
 @media (min-width:1280px){
   /* v2.2.0 has no lg token; lede is the next step above body. */
@@ -287,7 +300,8 @@ html[data-theme="dark"] .jk-figure{--jk-figure-band:rgba(233,228,218,.08)}
 }
 @media (max-width:599px){
   .fc-line{grid-template-columns:76px minmax(0,1fr);row-gap:var(--jk-s1)}
-  .fc-line>.pd-row-figure{grid-column:2;justify-content:space-between}
+  .fc-line>.pd-row-figure{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;max-width:none}
+  .pd-row-figure .jk-figure-reading{padding-left:calc(76px + var(--jk-s4))}
 }
 
 /* 400–819px chapters (folded portrait through the inner portrait): the two

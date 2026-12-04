@@ -42,6 +42,34 @@ after(async () => {
   if (server) await new Promise(resolve => server.close(resolve));
 });
 
+// Measure rendered PNG pixels, not the declared fill. Thin antialiased marks can
+// have correct computed colors without leaving any visible confidence interior.
+function lightness(rgb) {
+  const [r,g,b] = rgb.map(v => v/255 <= .04045 ? v/255/12.92 : ((v/255+.055)/1.055)**2.4);
+  const l = (.4122214708*r+.5363325363*g+.0514459929*b)**(1/3);
+  const m = (.2119034982*r+.6806995451*g+.1073969566*b)**(1/3);
+  const s = (.0883024619*r+.2817188376*g+.6299787005*b)**(1/3);
+  return .2104542553*l+.793617785*m-.0040720468*s;
+}
+
+async function paintedBand(page, selector) {
+  const geometry = await page.locator(selector).evaluate(el => {
+    const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};
+  });
+  const png = await page.screenshot();
+  const pixels = await page.evaluate(async ({png,geometry}) => {
+    const image=new Image();image.src=`data:image/png;base64,${png}`;await image.decode();
+    const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+    // Sample just inside the upper fill, clear of the centered market diamond
+    // and midpoint, but away from the rounded outer contour.
+    const x=Math.round(geometry.x+geometry.width*.25),y=Math.round(geometry.y+3);
+    const patch=[...ctx.getImageData(x-1,y-1,3,3).data];
+    return {sample:[x,y],rgb:patch.slice(16,19),uniform:patch.every((v,i)=>v===patch[i%4+16])};
+  },{png:png.toString('base64'),geometry});
+  return {geometry,...pixels,L:lightness(pixels.rgb),png};
+}
+
 for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],[669,951],[1280,800]]) {
   test(`${theme} ${width}x${height}`, async t => {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -51,7 +79,7 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
     await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
     await page.clock.install({ time: new Date('2026-12-03T12:00:00Z') });
     try {
-      await page.goto(`${origin}/?theme=${theme}`);
+      await page.goto(`${origin}/?theme=${theme}`, {waitUntil:'domcontentloaded'});
       await page.locator('#f-synthetic-p21-0').waitFor();
       await page.evaluate(() => { document.querySelectorAll('details.fc').forEach(el => { el.open = true; }); });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -64,8 +92,8 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
         const rect = el => { const r = el.getBoundingClientRect(); return { x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom }; };
         const probe = value => { const el = document.createElement('span'); el.style.color = value; document.body.append(el); const c = style(el).color; el.remove(); return c; };
         const rows = [...document.querySelectorAll('details.fc')].map(el => {
-          const band = el.querySelector('.band'); const range = el.querySelector('.band-range');
-          const mid = el.querySelector('.band-mid'); const track = el.querySelector('.band-track');
+          const band = el.querySelector('.fc-body .band'); const range = band.querySelector('.band-range');
+          const mid = band.querySelector('.band-mid'); const track = band.querySelector('.band-track');
           const gap = el.querySelector('.gap'); const domain = el.querySelector('.fc-line .m');
           return { id:el.id.slice(2),label:band?.getAttribute('aria-label'),fill:range && style(range).backgroundColor,
             rgba:range && rgba(style(range).backgroundColor),opacity:range && style(range).opacity,outline:range && { border:style(range).borderTopWidth,borderColor:style(range).borderTopColor,shadow:style(range).boxShadow },
@@ -133,11 +161,11 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
         negative.predictions[1].market.gapPts=-20;
         negative.predictions[1].market.yesPrice=65;
         await page.route('**/data/predictions.json', route=>route.fulfill({json:negative}));
-        await page.reload();await page.locator('#nGap .jk-mark.neg').waitFor({state:'attached'});
+        await page.reload({waitUntil:'domcontentloaded'});await page.locator('#nGap .jk-mark.neg').waitFor({state:'attached'});
         assert.equal(await page.locator('#nGap .jk-mark').evaluate(el=>getComputedStyle(el).backgroundColor),view.fail);
         assert.match(await page.locator('#cmpGap').textContent(),/below the market/);
         await page.unroute('**/data/predictions.json');
-        await page.reload();await page.locator('#f-synthetic-p21-0').waitFor();
+        await page.reload({waitUntil:'domcontentloaded'});await page.locator('#f-synthetic-p21-0').waitFor();
         await page.evaluate(()=>document.querySelectorAll('details.fc').forEach(el=>{el.open=true;}));
       });
       for (const outcome of ['YES','NO']) await t.test(`US-5 outcome: ${outcome} is ink, not success/failure color`, () => {
@@ -193,15 +221,80 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
       await t.test('US-2/3 closed bands retain opaque fill, ink outline and semantic names', async () => {
         for(let i=0;i<4;i++) {
           const el=page.locator(`#f-synthetic-p21-${i} [data-forecast-figure="list"]`);
-          const mark=el.locator('.jk-figure-band');
-          const actual=await mark.evaluate(el=>({fill:getComputedStyle(el).fill,stroke:getComputedStyle(el).stroke,width:getComputedStyle(el).strokeWidth}));
+          const mark=el.locator('.pd-summary-track .band-range');
+          const actual=await mark.evaluate(el=>({fill:getComputedStyle(el).backgroundColor,shadow:getComputedStyle(el).boxShadow}));
           const detail=view.rows.find(r=>r.id===`synthetic-p21-${i}`);
           assert.equal(actual.fill,detail.fill);
-          assert.equal(actual.stroke,view.ink);assert.equal(actual.width,'1px');
+          assert.ok(actual.shadow.includes(view.ink) && /\b1px\b/.test(actual.shadow),'1px opaque ink contour');
           const alt=await el.locator('.jk-figure-alt').textContent();
           assert.ok(alt.includes(detail.label),JSON.stringify({alt,label:detail.label}));
         }
       });
+      for (const state of ['closed','open']) {
+        await page.evaluate(open=>document.querySelectorAll('details.fc').forEach(el=>{el.open=open;}),state==='open');
+        await t.test(`US-9 ${state}: reading, history and band stay inside each summary`, async () => {
+          const geometry=await page.locator('details.fc > summary').evaluateAll(rows=>rows.map(el=>{
+            const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+            return {row:rect(el),figure:rect(el.querySelector('.pd-row-figure')),question:rect(el.querySelector('.q')),columns:getComputedStyle(el).gridTemplateColumns,
+              history:rect(el.querySelector('.jk-figure-history')),track:rect(el.querySelector('.pd-summary-track')),
+              marks:[...el.querySelectorAll('.jk-figure-reading,.jk-figure-history,.jk-figure-spark,.pd-summary-track,.pd-summary-track .band-range,.pd-summary-track .band-mid,.pd-summary-track .band-mkt')].map(rect)};
+          }));
+          if(process.env.PATTERN21_EVIDENCE_DIR) await writeFile(path.join(process.env.PATTERN21_EVIDENCE_DIR,`containment-${theme}-${width}-${state}.json`),JSON.stringify(geometry,null,2));
+          for(const {row,figure,marks,history,track} of geometry) {
+            assert.ok(Math.abs(figure.right-row.right)<=1,'figure occupies the intended right-aligned final column');
+            assert.ok(history.bottom<=track.y+1,'history stays outside the confidence strip');
+            for(const r of [figure,...marks]) {
+              assert.ok(r.x>=row.x-1 && r.right<=row.right+1,`row-local spill ${r.right-row.right}px`);
+              assert.ok(r.y>=row.y-1 && r.bottom<=row.bottom+1,'summary contains marks vertically');
+            }
+          }
+        });
+        await t.test(`US-1/9 ${state}: summary probability track uses 0–100 and full narrow row`, async () => {
+          for(const prediction of fixture.predictions) {
+            const actual=await page.locator(`#f-${prediction.id} > summary`).evaluate(el=>{
+              const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width};};
+              const track=el.querySelector('.pd-summary-track');
+              return track && {track:rect(track),range:rect(track.querySelector('.band-range')),mid:rect(track.querySelector('.band-mid')),row:rect(el),question:rect(el.querySelector('.q'))};
+            });
+            assert.ok(actual,'summary has a readable probability band surface');
+            const expectedWidth=Math.max(.8,prediction.probHigh-prediction.probLow);
+            assert.ok(Math.abs((actual.range.x-actual.track.x)/actual.track.width*100-Math.min(prediction.probLow,100-expectedWidth))<1);
+            assert.ok(Math.abs(actual.range.width/actual.track.width*100-expectedWidth)<1,'interval remains proportional, not stretched');
+            assert.ok(Math.abs((actual.mid.x+actual.mid.width/2-actual.track.x)/actual.track.width*100-prediction.midpoint)<1);
+            if(width===466) {
+              assert.ok(actual.track.y>=actual.question.bottom,'full-row track below question');
+              assert.ok(actual.track.x<=actual.row.x+3 && actual.track.right>=actual.row.right-3,'track spans available summary width');
+            }
+          }
+        });
+        for(const surface of ['summary','detail']) {
+          if(state==='closed' && surface==='detail') continue;
+          await t.test(`US-2 ${state} ${surface}: actual uniform 3x3 paint and adjacent delta L >= 0.12`, async () => {
+            const samples=[];
+            for(let i=0;i<4;i++) {
+              const id=`#f-synthetic-p21-${i}`;
+              await page.locator(id).evaluate(el=>window.scrollTo(0,scrollY+el.getBoundingClientRect().top-190));
+              await page.waitForTimeout(200); // Allow content-visibility/scroll reveal to materialize paint.
+              const summaryRange=`${id} > summary .pd-summary-track .band-range`;
+              const selector=surface==='detail' ? `${id} .fc-body .band-range` : await page.locator(summaryRange).count() ? summaryRange : `${id} > summary .jk-figure-band`;
+              const sample=await paintedBand(page,selector);
+              const {png,...measurement}=sample;samples.push(measurement);
+              if(process.env.PATTERN21_EVIDENCE_DIR) {
+                if(process.env.PATTERN21_SCREENSHOTS==='1') await writeFile(path.join(process.env.PATTERN21_EVIDENCE_DIR,`paint-${theme}-${width}-${state}-${surface}-${i}.png`),png);
+              }
+            }
+            const deltas=[Math.abs(samples[0].L-samples[1].L),Math.abs(samples[1].L-samples[2].L)];
+            if(process.env.PATTERN21_EVIDENCE_DIR) await writeFile(path.join(process.env.PATTERN21_EVIDENCE_DIR,`paint-${theme}-${width}-${state}-${surface}.json`),JSON.stringify({samples,deltas},null,2));
+            for(let i=0;i<samples.length;i++) {
+              assert.ok(samples[i].geometry.height>=10,'band leaves visible interior beyond 1px contour');
+              assert.ok(samples[i].uniform,'actual screenshot contains a uniform 3x3 interior');
+              assert.ok(samples[i].rgb.every((v,k)=>Math.abs(v-row(i).rgba[k])<=1),'actual painted interior matches approved opaque fill');
+            }
+            assert.ok(deltas.every(d=>d>=.12),`rendered adjacent delta L ${deltas}`);
+          });
+        }
+      }
+      await page.evaluate(()=>document.querySelectorAll('details.fc').forEach(el=>{el.open=false;}));
       await t.test('US-9 native summary keyboard opens and closes without losing question', async () => {
         const summary=page.locator('#f-synthetic-p21-0 > summary');
         await summary.focus();await page.keyboard.press('Enter');

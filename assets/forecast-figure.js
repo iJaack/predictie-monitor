@@ -75,6 +75,37 @@
     let next = data(p, today);
     const figure = root.JaackFigure.init(el, next);
     const svg = el.querySelector(".jk-figure-spark");
+    // History retains its time/probability mapping. The current probability
+    // interval belongs on the same readable 0–100 track as the detail band,
+    // not in a two-pixel history rectangle whose contour consumes its fill.
+    const summaryTrack = el.dataset.forecastFigure === "list" ? document.createElement("span") : null;
+    if (summaryTrack) {
+      summaryTrack.setAttribute("class", "pd-summary-track band-track");
+      summaryTrack.setAttribute("aria-hidden", "true"); // Exposed once by .jk-figure-alt.
+      el.appendChild(summaryTrack);
+    }
+    function updateSummaryTrack(p) {
+      if (!summaryTrack) return;
+      summaryTrack.textContent = "";
+      const weight = { Low: 24, Medium: 56, High: 100 }[p.confidence] ?? 24;
+      summaryTrack.setAttribute("style", `--pd-confidence:${weight}%`);
+      function mark(className, left, width) {
+        const node = document.createElement("span");
+        node.setAttribute("class", className);
+        node.setAttribute("style", `left:${left}%;${width == null ? "" : `width:${width}%`}`);
+        summaryTrack.appendChild(node);
+      }
+      if (next.band) {
+        const lo = Math.max(0, Math.min(100, next.band[0]));
+        const hi = Math.max(0, Math.min(100, next.band[1]));
+        const width = Math.max(hi - lo, .8);
+        // Keep the existing minimum visible width inside the terminal edge.
+        mark("band-range", Math.min(lo, 100 - width), width);
+      }
+      if (numeric(p.midpoint)) mark("band-mid", Math.max(0, Math.min(100, p.midpoint)));
+      if (numeric(p.market?.yesPrice)) mark("band-mkt", Math.max(0, Math.min(100, p.market.yesPrice)));
+    }
+    updateSummaryTrack(p);
     // Native summaries already expose their full question in .q.
     if (el.dataset.forecastFigure === "list") el.querySelector(".jk-figure-label").setAttribute("aria-hidden", "true");
     function sync() {
@@ -119,7 +150,7 @@
     observer.observe(svg, { childList: true });
     sync();
     return {
-      update(patch, day) { next = data(patch, day); figure.update(next); sync(); },
+      update(patch, day) { next = data(patch, day); updateSummaryTrack(patch); figure.update(next); sync(); },
       destroy() { observer.disconnect(); figure.destroy(); }
     };
   }

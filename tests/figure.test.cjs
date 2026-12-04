@@ -80,10 +80,35 @@ function load({ reduced = false, rm = false } = {}) {
   vm.runInContext(fs.readFileSync('assets/forecast-figure.js', 'utf8'), context);
   const flush = () => observers.filter((o) => o.target?.tagName === 'svg').forEach((o) => o.fn());
   return { group, label, frames, timers, reads, observers, resizes, root, media, flush,
-    add(p) { const host = group.appendChild(new Element()); const figure = window.PredictieFigure.init(host, p, TODAY); flush(); return { host, figure }; },
+    add(p, view) { const host = group.appendChild(new Element()); if (view) host.dataset.forecastFigure = view; const figure = window.PredictieFigure.init(host, p, TODAY); flush(); return { host, figure }; },
     advance(time) { now = time; const pending = [...frames.values()]; frames.clear(); pending.forEach((fn) => fn(time)); }
   };
 }
+
+test('US-2/9 summary interval owns a separate track without remapping historical data', () => {
+  const ui=load();
+  const p={question:'Synthetic summary',created:'2026-11-15',probLow:38,probHigh:52,midpoint:45,confidence:'Low',market:{yesPrice:31,gapPts:14}};
+  const {host,figure}=ui.add(p,'list');
+  const track=host.querySelector('.pd-summary-track');
+  assert.ok(track);assert.equal(track.getAttribute('aria-hidden'),'true');
+  assert.equal(track.getAttribute('style'),'--pd-confidence:24%');
+  assert.equal(track.querySelector('.band-range').getAttribute('style'),'left:38%;width:14%');
+  assert.equal(track.querySelector('.band-mid').getAttribute('style'),'left:45%;');
+  assert.equal(track.querySelector('.band-mkt').getAttribute('style'),'left:31%;');
+  const path=host.querySelector('.jk-figure-line').getAttribute('d');
+  ui.resizes.forEach(fn=>fn());ui.flush();
+  assert.equal(host.querySelector('.pd-summary-track'),track);
+  assert.equal(host.querySelector('.jk-figure-line').getAttribute('d'),path);
+  figure.update({...p,probLow:100,probHigh:100,midpoint:100,confidence:'High',market:null},TODAY);
+  assert.equal(track.getAttribute('style'),'--pd-confidence:100%');
+  assert.equal(track.querySelector('.band-range').getAttribute('style'),'left:99.2%;width:0.8%');
+  assert.equal(track.querySelector('.band-mkt'),null);
+  figure.update({...p,probLow:null,probHigh:null,midpoint:null,market:null},TODAY);
+  assert.equal(track.querySelector('.band-range'),null);
+  assert.equal(track.querySelector('.band-mid'),null);
+  assert.equal(track.querySelector('.band-mkt'),null);
+  figure.destroy();assert.equal(host._jkFigure,undefined);
+});
 
 test('daily UTC carry-forward uses published revisions, last same-day revision, and terminal snapshot', () => {
   const p = { created: '2026-11-12', midpoint: 62, history: [
