@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-03T08:53:03+01:00",
+ "generatedAt": "2026-12-04T08:50:03+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 22,
+  "active": 23,
   "resolved": 32,
   "byDomain": {
    "Macro": 4,
-   "Crypto": 14,
+   "Crypto": 15,
    "Geopolitics": 4
   }
  },
@@ -22,8 +22,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-09",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-04",
    "created": "2026-11-11",
    "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
    "triggers": [
@@ -103,8 +103,8 @@
    "probHigh": 99.0,
    "midpoint": 94.0,
    "horizon": "2026-12-09",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-16",
    "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
    "triggers": [
@@ -491,8 +491,8 @@
    "probHigh": 20.0,
    "midpoint": 10.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "Aave is the largest crypto lending app. It held about $15.5B after a sharp drop on Oct 30, and this asks whether a crash cuts that below $10B on any day this year.",
    "triggers": [
@@ -590,8 +590,8 @@
    "probHigh": 2.0,
    "midpoint": 1.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "BNB trades near $700 after the Binance hack. This asks whether it can rally more than 40% to $1,000 by year end.",
    "triggers": [
@@ -797,17 +797,92 @@
    "resolvedOn": null
   },
   {
+   "id": "45335c4534",
+   "question": "Will Bitcoin trade at or below $45,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
+   "domain": "Crypto",
+   "status": "Active",
+   "confidence": "Low",
+   "probLow": 25.0,
+   "probHigh": 55.0,
+   "midpoint": 40.0,
+   "horizon": "2026-12-31",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-04",
+   "created": "2026-12-04",
+   "summary": "After Bitcoin's sharp 3 December sell-off on post-quantum cryptography fears took it to about $51,000, this tracks whether the slide extends to $45,000 on Binance before the end of 2026.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "a break of $50k (the next liquid level, now ~2% below spot), more AI/post-quantum disclosures naming ECDSA/secp256k1 or a credible practical attack claim, further ETF outflows and liquidation waves (>$2.56B on 3 Dec), a hawkish Dec 9 FOMC (hike plus higher dots), weak Nasdaq/AI equities."
+    },
+    {
+     "label": "Toward no",
+     "text": "officials and researchers confirming no practical threat to Bitcoin's elliptic-curve signatures (NSA/CISA said no immediate, widespread threat), a concrete Bitcoin post-quantum migration plan gaining traction, liquidations exhausted and BTC reclaiming $55k–$58k, softer jobs/CPI data."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $45,000; only the Binance BTC/USDT pair counts. Otherwise NO. Window low so far $50,855 (Dec 3, 2026). Re-score if BTC reclaims $58k or touches $47k.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+    "yesPrice": 44.45,
+    "asOf": "2026-12-04T08:55:00+01:00",
+    "gapPts": -4.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 4 2026",
+     "note": "'Will Bitcoin dip to $45,000 by December 31, 2026?' Yes 0.4445 (bid 0.438 / ask 0.451, liquidity ~$112k), live",
+     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573"
+    },
+    {
+     "publisher": "Binance BTCUSDT 1d/1h klines + ticker",
+     "date": "Dec 4 2026",
+     "note": "spot $51,116, σ90 2.30%/day; window low $50,855 (Dec 3, ~13:00 Rome)",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 3 2026",
+     "note": "BTC briefly below $51k after NSA post-quantum warning; >$2.56B liquidations",
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-plunges-below-51k-as-us-quantum-security-warning-rattles-crypto-202612031837"
+    },
+    {
+     "publisher": "CoinDesk",
+     "date": "Dec 3 2026",
+     "note": "BTC at lowest since Aug 2024 as NSA/Cloudflare warnings stoke cryptography fears",
+     "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-04",
+     "from": null,
+     "to": [
+      25.0,
+      55.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": null,
+   "brier": null,
+   "resolvedOn": null
+  },
+  {
    "id": "7ce60dadda",
    "question": "Will Bitcoin trade at or below $50,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
    "domain": "Crypto",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 15.0,
-   "probHigh": 45.0,
-   "midpoint": 30.0,
+   "probLow": 63.0,
+   "probHigh": 93.0,
+   "midpoint": 78.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-07",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-05",
+   "lastReviewed": "2026-12-04",
    "created": "2026-11-21",
    "summary": "Bitcoin broke below $60,000 on Nov 20 and hit $55,130 on Nov 21. This asks whether it falls to $50,000 or lower on Binance before the end of 2026.",
    "triggers": [
@@ -820,40 +895,40 @@
      "text": "liquidations and sellers exhausted (Fear & Greed at 9, extreme fear), ETF flows turning positive, AI/tech stocks stabilizing, softer Nov jobs/CPI data, BTC reclaiming $60k–$62k."
     }
    ],
-   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $50,000; only the Binance BTC/USDT pair counts. Otherwise NO. Lowest Binance print in the window so far is $55,130 (Nov 21, 2026). Re-score if BTC closes below $53k or above $66k.",
+   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $50,000; only the Binance BTC/USDT pair counts. Otherwise NO. Lowest Binance print in the window so far is $50,855 (Dec 3, 2026). Re-score if BTC reclaims $58k or the post-quantum scare is credibly defused.",
    "market": {
     "venue": "Polymarket",
     "name": "Will Bitcoin dip to $50,000 by December 31, 2026?",
     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
-    "yesPrice": 43.0,
-    "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": -13.0,
+    "yesPrice": 82.8,
+    "asOf": "2026-12-04T08:55:00+01:00",
+    "gapPts": -4.8,
     "insideBand": true
    },
    "sources": [
     {
      "publisher": "Polymarket Gamma API",
-     "date": "Nov 21 2026",
-     "note": "'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.43 (bid 0.425 / ask 0.434, liquidity ~$115k), live; resolves on any Binance BTC/USDT 1m Low ≤ $50,000 from Nov 24 2025 to Dec 31 2026 23:59 ET",
+     "date": "Dec 4 2026",
+     "note": "'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.828 (bid 0.831 / ask 0.834, liquidity ~$98k), live",
      "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111"
     },
     {
-     "publisher": "Binance BTCUSDT 91×1d klines + ticker",
-     "date": "Nov 21 2026",
-     "note": "spot $57,863, σ90 2.08%/day; low since Nov 24 2025 $55,130 (Nov 21)",
-     "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=91"
+     "publisher": "Binance BTCUSDT 1d/1h klines + ticker",
+     "date": "Dec 4 2026",
+     "note": "spot $51,116, σ90 2.30%/day; window low $50,855 (Dec 3, ~13:00 Rome)",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 3 2026",
+     "note": "BTC briefly below $51k after NSA post-quantum warning; >$2.56B liquidations",
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-plunges-below-51k-as-us-quantum-security-warning-rattles-crypto-202612031837"
     },
     {
      "publisher": "CoinDesk",
-     "date": "Nov 20 2026",
-     "note": "BTC below $59,000, erasing the Aug–Sep rebound, near the $57,700 summer low; ~$1.5B liquidations; Delphi warns Fed hikes could deepen the selloff",
-     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
-    },
-    {
-     "publisher": "Cointelegraph",
-     "date": "Nov 20 2026",
-     "note": "BTC below $60k for the first time since July; Nasdaq −5.28%; IBIT −$541.1M on Nov 19 (Farside); CoinShares sees $60k–$90k range, temporary break",
-     "url": "https://cointelegraph.com/markets/bitcoin-falls-below-60k-for-first-time-since-july-amid-broader-market-selloff"
+     "date": "Dec 3 2026",
+     "note": "BTC at lowest since Aug 2024 as NSA/Cloudflare warnings stoke cryptography fears",
+     "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
     }
    ],
    "history": [
@@ -893,8 +968,8 @@
    "probHigh": 3.0,
    "midpoint": 2.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "Ethena's USDe is a synthetic dollar backed by hedged crypto positions. This asks whether it loses its $1 peg badly, below $0.98 for a full day, before year end.",
    "triggers": [
@@ -1365,8 +1440,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "Tanker traffic through the Strait of Hormuz has collapsed after repeated attacks on shipping. This asks whether transits recover to near-normal levels by year end.",
    "triggers": [
@@ -1605,8 +1680,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "Mojtaba Khamenei became Iran's de facto leader in March but has rarely been seen since. This asks whether he is removed, incapacitated or replaced by year end, a risk concentrated around possible renewed strikes after the US midterms.",
    "triggers": [
@@ -1779,8 +1854,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "Tether's supply has stalled around $183–190B since spring, a sign of little new money entering crypto. This asks whether it jumps to $200B by year end.",
    "triggers": [
@@ -1971,8 +2046,8 @@
    "probHigh": 11.0,
    "midpoint": 6.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "This asks whether a general Russia–Ukraine ceasefire takes effect by year end and holds for at least ten days. Fighting and long-range strikes are currently intensifying.",
    "triggers": [
@@ -2040,8 +2115,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-04",
    "created": "2026-10-18",
    "summary": "The Clarity Act would set the main US market-structure rules for crypto. It stalled in the Senate in September; this asks whether it still becomes law in 2026.",
    "triggers": [
