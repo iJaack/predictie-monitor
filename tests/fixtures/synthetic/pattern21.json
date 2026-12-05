@@ -1,0 +1,623 @@
+{
+  "note": "Synthetic Pattern 21 fixture. Fictional data only, no production objects.",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T09:00:00+01:00",
+  "timezone": "Europe/Rome",
+  "counts": {
+    "active": 9,
+    "resolved": 5,
+    "byDomain": {
+      "Geopolitics": 3,
+      "Macro": 2,
+      "Crypto": 2,
+      "Enterprise": 1,
+      "AI": 1
+    }
+  },
+  "predictions": [
+    {
+      "id": "synthetic-p21-0",
+      "question": "Synthetic observatory 1: will the sample threshold hold?",
+      "domain": "Geopolitics",
+      "status": "Active",
+      "confidence": "Low",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 31,
+        "gapPts": 14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-p21-1",
+      "question": "Synthetic observatory 2: will the sample threshold hold?",
+      "domain": "Macro",
+      "status": "Active",
+      "confidence": "Medium",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 59,
+        "gapPts": -14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-p21-2",
+      "question": "Synthetic observatory 3: will the sample threshold hold?",
+      "domain": "Crypto",
+      "status": "Active",
+      "confidence": "High",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 45,
+        "gapPts": 0,
+        "insideBand": true,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-p21-3",
+      "question": "Synthetic observatory 4: will the sample threshold hold?",
+      "domain": "Enterprise",
+      "status": "Active",
+      "confidence": "Low",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": null,
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-p21-4",
+      "question": "Synthetic observatory 5: will the sample threshold hold?",
+      "domain": "AI",
+      "status": "Active",
+      "confidence": "Medium",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 31,
+        "gapPts": 14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-p21-5",
+      "question": "Synthetic observatory 6: will the sample threshold hold?",
+      "domain": "Geopolitics",
+      "status": "Active",
+      "confidence": "High",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 59,
+        "gapPts": -14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-edge-0",
+      "question": "Synthetic edge 0: position only",
+      "domain": "Geopolitics",
+      "status": "Active",
+      "confidence": "Low",
+      "probLow": 0,
+      "probHigh": 0,
+      "midpoint": 0,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [],
+      "market": null,
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-edge-1",
+      "question": "Synthetic edge 1: position only",
+      "domain": "Macro",
+      "status": "Active",
+      "confidence": "Medium",
+      "probLow": 100,
+      "probHigh": 100,
+      "midpoint": 100,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [],
+      "market": null,
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "synthetic-edge-2",
+      "question": "Synthetic edge 2: position only",
+      "domain": "Crypto",
+      "status": "Active",
+      "confidence": "High",
+      "probLow": 0,
+      "probHigh": 100,
+      "midpoint": 50,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [],
+      "market": null,
+      "outcome": null,
+      "brier": null,
+      "resolvedOn": null
+    }
+  ],
+  "resolved": [
+    {
+      "id": "synthetic-resolved-0",
+      "question": "Synthetic resolved 0: scoring example",
+      "domain": "Geopolitics",
+      "status": "Resolved-Yes",
+      "confidence": "Low",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 31,
+        "gapPts": 14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": "Yes",
+      "brier": 0,
+      "resolvedOn": "2026-12-02"
+    },
+    {
+      "id": "synthetic-resolved-1",
+      "question": "Synthetic resolved 1: scoring example",
+      "domain": "Macro",
+      "status": "Resolved-No",
+      "confidence": "Medium",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 59,
+        "gapPts": -14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": "No",
+      "brier": 0.125,
+      "resolvedOn": "2026-12-02"
+    },
+    {
+      "id": "synthetic-resolved-2",
+      "question": "Synthetic resolved 2: scoring example",
+      "domain": "Crypto",
+      "status": "Resolved-Yes",
+      "confidence": "High",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 45,
+        "gapPts": 0,
+        "insideBand": true,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": "Yes",
+      "brier": 0.25,
+      "resolvedOn": "2026-12-02"
+    },
+    {
+      "id": "synthetic-resolved-3",
+      "question": "Synthetic resolved 3: scoring example",
+      "domain": "Enterprise",
+      "status": "Resolved-No",
+      "confidence": "Low",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": null,
+      "outcome": "No",
+      "brier": 0.5,
+      "resolvedOn": "2026-12-02"
+    },
+    {
+      "id": "synthetic-resolved-4",
+      "question": "Synthetic resolved 4: scoring example",
+      "domain": "AI",
+      "status": "Resolved-Yes",
+      "confidence": "Medium",
+      "probLow": 38,
+      "probHigh": 52,
+      "midpoint": 45,
+      "horizon": "2026-12-31",
+      "staleAfter": "2026-12-10",
+      "lastReviewed": "2026-12-03",
+      "created": "2026-12-01",
+      "summary": "Fictional calibration example. No real forecast or market.",
+      "triggers": [],
+      "resolution": "Synthetic threshold only.",
+      "sources": [
+        {
+          "publisher": "Synthetic reference",
+          "date": null,
+          "note": "Fictional",
+          "url": "https://example.com/pattern21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "to": [
+            38,
+            52
+          ],
+          "reason": "Synthetic opening.",
+          "from": null
+        }
+      ],
+      "market": {
+        "venue": "Synthetic market",
+        "name": "Fictional sample",
+        "url": "https://example.com/market",
+        "yesPrice": 31,
+        "gapPts": 14,
+        "insideBand": false,
+        "asOf": "2026-12-03T08:00:00+01:00"
+      },
+      "outcome": "Yes",
+      "brier": null,
+      "resolvedOn": "2026-12-02"
+    }
+  ]
+}
