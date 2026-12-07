@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-06T08:54:30+01:00",
+ "generatedAt": "2026-12-07T08:51:42+01:00",
  "timezone": "Europe/Rome",
  "counts": {
   "active": 22,
@@ -23,7 +23,7 @@
    "midpoint": 3.0,
    "horizon": "2026-12-09",
    "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-05",
+   "lastReviewed": "2026-12-07",
    "created": "2026-11-11",
    "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
    "triggers": [
@@ -104,7 +104,7 @@
    "midpoint": 94.0,
    "horizon": "2026-12-09",
    "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-05",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-16",
    "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
    "triggers": [
@@ -362,8 +362,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-18",
    "summary": "AVAX has slipped to around $8.40. This asks whether it rallies to at least $13 at any point before year end, which would take a gain of more than 50%.",
    "triggers": [
@@ -701,8 +701,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-18",
    "summary": "Bitcoin is near $77k after a weak October and the Binance hack. This asks whether it can still reach $100k before the year ends.",
    "triggers": [
@@ -802,12 +802,12 @@
    "domain": "Crypto",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 40.0,
-   "probHigh": 70.0,
-   "midpoint": 55.0,
+   "probLow": 23.0,
+   "probHigh": 53.0,
+   "midpoint": 38.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-05",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-07",
    "created": "2026-12-05",
    "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
@@ -825,35 +825,35 @@
     "venue": "Polymarket",
     "name": "Will Bitcoin dip to $40,000 by December 31, 2026?",
     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
-    "yesPrice": 57.1,
-    "asOf": "2026-12-05T08:50:00+01:00",
-    "gapPts": -2.1,
+    "yesPrice": 34.6,
+    "asOf": "2026-12-07T09:00:00+01:00",
+    "gapPts": 3.4,
     "insideBand": true
    },
    "sources": [
     {
      "publisher": "Polymarket Gamma API",
-     "date": "Dec 5 2026",
-     "note": "'Will Bitcoin dip to $40,000 by December 31, 2026?' Yes 0.571 (bid 0.563 / ask 0.579, liquidity ~$106k), live, rules = Binance BTC/USDT 1m Low to Dec 31 23:59 ET",
+     "date": "Dec 7 2026",
+     "note": "'Will Bitcoin dip to $40,000 by December 31, 2026?' Yes 0.346 (bid 0.343 / ask 0.349), live, rules = Binance BTC/USDT 1m Low to Dec 31 23:59 ET",
      "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
     },
     {
-     "publisher": "Binance BTCUSDT 1d/1h klines",
-     "date": "Dec 5 2026",
-     "note": "spot ~$45,005, σ90 2.75%/day, window low $42,000 (4 Dec 23:00 UTC candle)",
-     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=91"
+     "publisher": "Binance BTCUSDT 1d klines",
+     "date": "Dec 7 2026",
+     "note": "spot ~$47,873, σ90 2.95%/day, window low $40,832.87 (5 Dec daily candle), $40k not touched",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=92"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Dec 6–7 2026",
+     "note": "BTC low ~$40,900 on Sat 5 Dec, ~7% Sunday rebound, above $48,000 Monday; analysts see relief rally capped near $60k with AI-encryption overhang",
+     "url": "https://www.cnbc.com/2026/12/07/bitcoin-rebounds-ai-encryption.html"
     },
     {
      "publisher": "CoinDesk",
      "date": "Dec 4 2026",
-     "note": "BTC as low as ~$41,700 (index) before ~$44,600; NSA post-quantum warning, tech selloff, margin calls, Fear & Greed 8",
+     "note": "BTC as low as ~$41,700 (index); NSA post-quantum warning, tech selloff, margin calls, Fear & Greed 8",
      "url": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed"
-    },
-    {
-     "publisher": "Onchainbeat",
-     "date": "Dec 4 2026",
-     "note": "BTC below $45k at 22:49 UTC, lowest since Feb 2024; US spot BTC ETF net outflows $715.6M on Dec 3",
-     "url": "https://onchainbeat.com/news/2026/12/bitcoin-falls-below-45-000-lowest-since-february-2024/"
     }
    ],
    "history": [
@@ -865,6 +865,18 @@
       70.0
      ],
      "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-12-07",
+     "from": [
+      40.0,
+      70.0
+     ],
+     "to": [
+      23.0,
+      53.0
+     ],
+     "reason": "Band moved because spot moved away from the barrier: BTC bounced from the 5 Dec Binance low of $40,832.87 (barrier not touched) to ~$47,873, and Polymarket repriced Yes 0.571 → 0.346. Rule: market anchor, logit×0.75 → ≈0.38, midpoint 38%, half-width 15 (~24 days left). Touch model cross-check: S $47,873, B $40,000, σ90 2.95%/day, 24.7 days → ≈0.22 (lower than market); stayed on the anchor per the 5 Dec lesson on catalyst-driven moves. Confidence stays Low (encryption overhang, record-oversold RSI)."
     }
    ],
    "outcome": null,
@@ -950,8 +962,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-18",
    "summary": "Ether trades near $2,230 after the Binance hack, well below its October levels. This asks whether a December network upgrade or a turn in ETF flows lifts it to $3,000 before year end.",
    "triggers": [
@@ -1200,8 +1212,8 @@
    "probHigh": 13.0,
    "midpoint": 7.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-18",
    "summary": "Hyperliquid's token trades around $84 after topping out near $98 in late October. This asks whether it reaches $100 before year end.",
    "triggers": [
@@ -1692,8 +1704,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -1854,8 +1866,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-11",
+   "lastReviewed": "2026-12-07",
    "created": "2026-10-18",
    "summary": "Uniswap's token now benefits from protocol fees that fund token burns, and briefly hit $10.94 in September. This asks whether it reaches $11 this year after falling back to about $7.",
    "triggers": [
