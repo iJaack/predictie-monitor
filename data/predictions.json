@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-08T08:55:14+01:00",
+ "generatedAt": "2026-12-09T08:49:41+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 22,
+  "active": 23,
   "resolved": 34,
   "byDomain": {
    "Macro": 4,
    "Crypto": 14,
-   "Geopolitics": 4
+   "Geopolitics": 5
   }
  },
  "predictions": [
@@ -22,8 +22,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-09",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-08",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-09",
    "created": "2026-11-11",
    "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
    "triggers": [
@@ -103,8 +103,8 @@
    "probHigh": 99.0,
    "midpoint": 94.0,
    "horizon": "2026-12-09",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-08",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-16",
    "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
    "triggers": [
@@ -257,8 +257,8 @@
    "probHigh": 97.0,
    "midpoint": 91.0,
    "horizon": "2026-12-17",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Most economists expect the ECB to hike in December with euro-area inflation near 4%. This tracks whether it delivers exactly a 25bp increase on Dec 16–17.",
    "triggers": [
@@ -353,6 +353,75 @@
    "resolvedOn": null
   },
   {
+   "id": "433076857c",
+   "question": "Will Benjamin Netanyahu cease to be Israel's Prime Minister (or his removal be announced) by Dec 20, 2026?",
+   "domain": "Geopolitics",
+   "status": "Active",
+   "confidence": "Medium",
+   "probLow": 86.0,
+   "probHigh": 100.0,
+   "midpoint": 93.0,
+   "horizon": "2026-12-20",
+   "staleAfter": "2026-12-15",
+   "lastReviewed": "2026-12-09",
+   "created": "2026-12-09",
+   "summary": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "Knesset confidence vote passes and Eisenkot's government is sworn in (session due by 14 Dec); United Torah Judaism or other parties join, widening the margin."
+    },
+    {
+     "label": "Toward no",
+     "text": "Arab-party outside support or Yashar/Change Bloc dissenters waver and the vote fails or slips past 20 Dec; Likud pressure peels off MKs; a security crisis (e.g. renewed Iran strikes) freezes the transition."
+    }
+   ],
+   "resolution": "Resolves Yes if Netanyahu ceases to be Prime Minister for any period, or his resignation/removal is officially announced, by Dec 20, 2026 (ET), per the Israeli government or consensus credible reporting (Polymarket rules). Resolves No otherwise. Wrong if Eisenkot's government fails its confidence vote and Netanyahu stays as caretaker past Dec 20.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Netanyahu out by December 20, 2026?",
+    "url": "https://polymarket.com/event/netanyahu-out-before-2027",
+    "yesPrice": 95.5,
+    "asOf": "2026-12-09T08:50:00+01:00",
+    "gapPts": -2.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 9 2026",
+     "note": "'Netanyahu out by December 20, 2026?' Yes 0.955 (bid 0.95 / ask 0.96, liquidity ~$40k), live, rules checked",
+     "url": "https://polymarket.com/event/netanyahu-out-before-2027"
+    },
+    {
+     "publisher": "Times of Israel",
+     "date": "Dec 7 2026",
+     "note": "Knesset speaker confirms the confidence vote on Eisenkot's government by Monday Dec 14; minority government backed by Arab parties from outside",
+     "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/"
+    },
+    {
+     "publisher": "BBC",
+     "date": "Dec 7 2026",
+     "note": "Change Bloc holds 47 of 120 seats; Likud urges MPs to reject the cabinet",
+     "url": "https://www.bbc.com/news/articles/cmp3e89w1k08o"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": null,
+     "to": [
+      86.0,
+      100.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": null,
+   "brier": null,
+   "resolvedOn": null
+  },
+  {
    "id": "766e79955f",
    "question": "Will AVAX trade at or above $13 on Binance AVAX/USDT (any 1-minute high) by Dec 31, 2026?",
    "domain": "Crypto",
@@ -362,8 +431,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "AVAX has slipped to around $8.40. This asks whether it rallies to at least $13 at any point before year end, which would take a gain of more than 50%.",
    "triggers": [
@@ -491,8 +560,8 @@
    "probHigh": 20.0,
    "midpoint": 10.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Aave is the largest crypto lending app. It held about $15.5B after a sharp drop on Oct 30, and this asks whether a crash cuts that below $10B on any day this year.",
    "triggers": [
@@ -590,8 +659,8 @@
    "probHigh": 2.0,
    "midpoint": 1.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "BNB trades near $700 after the Binance hack. This asks whether it can rally more than 40% to $1,000 by year end.",
    "triggers": [
@@ -701,8 +770,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Bitcoin is near $77k after a weak October and the Binance hack. This asks whether it can still reach $100k before the year ends.",
    "triggers": [
@@ -807,7 +876,7 @@
    "midpoint": 38.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-08",
+   "lastReviewed": "2026-12-09",
    "created": "2026-12-05",
    "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
@@ -893,8 +962,8 @@
    "probHigh": 3.0,
    "midpoint": 2.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Ethena's USDe is a synthetic dollar backed by hedged crypto positions. This asks whether it loses its $1 peg badly, below $0.98 for a full day, before year end.",
    "triggers": [
@@ -962,8 +1031,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Ether trades near $2,230 after the Binance hack, well below its October levels. This asks whether a December network upgrade or a turn in ETF flows lifts it to $3,000 before year end.",
    "triggers": [
@@ -1209,11 +1278,11 @@
    "status": "Active",
    "confidence": "Low",
    "probLow": 1.0,
-   "probHigh": 13.0,
-   "midpoint": 7.0,
+   "probHigh": 6.0,
+   "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Hyperliquid's token trades around $84 after topping out near $98 in late October. This asks whether it reaches $100 before year end.",
    "triggers": [
@@ -1233,8 +1302,8 @@
     "url": "https://polymarket.com/event/what-price-will-hyperliquid-hit-before-2027/will-hyperliquid-reach-100-by-december-31-2026",
     "yesPrice": 7.5,
     "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": -0.5,
-    "insideBand": true
+    "gapPts": -4.0,
+    "insideBand": false
    },
    "sources": [
     {
@@ -1365,8 +1434,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Tanker traffic through the Strait of Hormuz has collapsed after repeated attacks on shipping. This asks whether transits recover to near-normal levels by year end.",
    "triggers": [
@@ -1460,12 +1529,12 @@
    "domain": "Geopolitics",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 55.0,
-   "probHigh": 85.0,
-   "midpoint": 70.0,
+   "probLow": 61.0,
+   "probHigh": 91.0,
+   "midpoint": 76.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-08",
+   "staleAfter": "2026-12-14",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -1485,7 +1554,7 @@
     "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415",
     "yesPrice": 68.5,
     "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": 1.5,
+    "gapPts": 7.5,
     "insideBand": true
    },
    "sources": [
@@ -1605,8 +1674,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Mojtaba Khamenei became Iran's de facto leader in March but has rarely been seen since. This asks whether he is removed, incapacitated or replaced by year end, a risk concentrated around possible renewed strikes after the US midterms.",
    "triggers": [
@@ -1704,8 +1773,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -1779,8 +1848,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Tether's supply has stalled around $183–190B since spring, a sign of little new money entering crypto. This asks whether it jumps to $200B by year end.",
    "triggers": [
@@ -1866,8 +1935,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-07",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "Uniswap's token now benefits from protocol fees that fund token burns, and briefly hit $10.94 in September. This asks whether it reaches $11 this year after falling back to about $7.",
    "triggers": [
@@ -1971,8 +2040,8 @@
    "probHigh": 11.0,
    "midpoint": 6.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "This asks whether a general Russia–Ukraine ceasefire takes effect by year end and holds for at least ten days. Fighting and long-range strikes are currently intensifying.",
    "triggers": [
@@ -2040,8 +2109,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-04",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-09",
    "created": "2026-10-18",
    "summary": "The Clarity Act would set the main US market-structure rules for crypto. It stalled in the Senate in September; this asks whether it still becomes law in 2026.",
    "triggers": [
