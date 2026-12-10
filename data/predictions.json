@@ -1,197 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-09T08:49:41+01:00",
+ "generatedAt": "2026-12-10T08:48:28+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 23,
-  "resolved": 34,
+  "active": 21,
+  "resolved": 36,
   "byDomain": {
-   "Macro": 4,
    "Crypto": 14,
+   "Macro": 2,
    "Geopolitics": 5
   }
  },
  "predictions": [
-  {
-   "id": "f464f0a00b",
-   "question": "Will the FOMC raise the fed funds target range by 50bp or more at its Dec 8–9, 2026 meeting?",
-   "domain": "Macro",
-   "status": "Active",
-   "confidence": "Low",
-   "probLow": 1.0,
-   "probHigh": 5.0,
-   "midpoint": 3.0,
-   "horizon": "2026-12-09",
-   "staleAfter": "2026-12-10",
-   "lastReviewed": "2026-12-09",
-   "created": "2026-11-11",
-   "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
-   "triggers": [
-    {
-     "label": "Toward yes",
-     "text": "more FOMC voters beyond Waller openly backing 50bp; hot November CPI or PPI; strong November payrolls (Dec 4); inflation expectations un-anchoring in Michigan/NY Fed surveys; Fed leadership signalling a credibility-driven larger step."
-    },
-    {
-     "label": "Toward no",
-     "text": "Powell/Fed leadership pushing back on 50bp; softer November data; renewed equity/credit stress (as in the early-November tech rout); an Iran deal pulling energy prices down."
-    }
-   ],
-   "resolution": "Resolves Yes if the FOMC statement after the Dec 8–9, 2026 meeting raises the upper bound of the fed funds target range by 50bp or more versus its pre-meeting level (Polymarket rules: changes rounded up to the nearest 25bp). Resolves No on any smaller hike, hold or cut. Resolution source: FOMC statement / federalreserve.gov.",
-   "market": {
-    "venue": "Polymarket",
-    "name": "Fed decision in December",
-    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-    "yesPrice": 1.95,
-    "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": 1.1,
-    "insideBand": true
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 21 2026",
-     "note": "'Fed decision in December' 50+ bps increase Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k), live",
-     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
-    },
-    {
-     "publisher": "NBD",
-     "date": "Nov 20 2026",
-     "note": "December 25bp hike 96.4%, 50bp 3.6%",
-     "url": "https://www.nbd.com.cn/articles/2026-11-20/4653283.html"
-    },
-    {
-     "publisher": "CoinDesk",
-     "date": "Nov 20 2026",
-     "note": "Waller floated a 50bp hike earlier in the week; risk-off selloff across AI stocks and crypto",
-     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-11-11",
-     "from": null,
-     "to": [
-      1.0,
-      19.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      1.0,
-      19.0
-     ],
-     "to": [
-      1.0,
-      5.0
-     ],
-     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: even after Waller floated a 50bp move (CNBC, Nov 18) and the Oct minutes showed nearly all participants open to further hikes, CME FedWatch on Nov 20 priced 96.4% for 25bp and only 3.6% for 50bp in December (NBD/CME, Nov 20); the Nov 20 risk-off (Nasdaq 100 −5.5%, BTC < $60k) also argues against an outsized move. Midpoint 3% (≈1 pt above the market, near CME); half-width capped by distance to 0. Stale After → 2026-12-05 (after the Dec 4 jobs report)."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "ab9b34b2bd",
-   "question": "Will the FOMC raise the fed funds target range by at least 25bp at its Dec 8–9, 2026 meeting?",
-   "domain": "Macro",
-   "status": "Active",
-   "confidence": "High",
-   "probLow": 89.0,
-   "probHigh": 99.0,
-   "midpoint": 94.0,
-   "horizon": "2026-12-09",
-   "staleAfter": "2026-12-10",
-   "lastReviewed": "2026-12-09",
-   "created": "2026-10-16",
-   "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
-   "triggers": [
-    {
-     "label": "Toward hike",
-     "text": "Oct 28 statement/presser signalling more tightening; continued hot CPI/PPI (Sept PPI +6.3% y/y); Brent holding >$100; FedWatch December hike odds staying ≥85%."
-    },
-    {
-     "label": "Toward no hike",
-     "text": "an October hike that pulls the move forward, a sharp growth/labour slowdown, energy ceasefire or Middle East de-escalation pulling oil down, AI-credit stress (e.g. CoreWeave) tightening financial conditions."
-    }
-   ],
-   "resolution": "Resolves NO if the Dec 9 statement leaves the range unchanged or cuts. Note: if the Fed hikes on Oct 28 instead, December odds should be re-scored that day (pulled-forward move), not left stale.",
-   "market": {
-    "venue": "Polymarket",
-    "name": null,
-    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-    "yesPrice": 85.5,
-    "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": 8.5,
-    "insideBand": false
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 11 2026",
-     "note": "Fed December 2026 decision market: +25bp Yes 0.855, +50bp+ Yes 0.097, no change 0.0385",
-     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
-    },
-    {
-     "publisher": "CNBC",
-     "date": "Nov 10 2026",
-     "note": "October CPI +0.4% m/m, core +0.3% (vs 0.3%/0.2% expected); Waller open to 50bp; FedWatch fully prices a December hike",
-     "url": "https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"
-    },
-    {
-     "publisher": "Investing.com",
-     "date": "Nov 10 2026",
-     "note": "CME FedWatch: 88.8% 25bp / 11.2% 50bp, no hold priced",
-     "url": "https://www.investing.com/news/economy-news/fed-rate-hike-odds-in-december-at-88-after-hot-cpi-cme-fedwatch-5017585"
-    },
-    {
-     "publisher": "Federal Reserve FOMC calendar",
-     "date": null,
-     "note": "Dec 8–9 meeting",
-     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-16",
-     "from": null,
-     "to": [
-      72.0,
-      85.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-06",
-     "from": [
-      72.0,
-      85.0
-     ],
-     "to": [
-      54.0,
-      72.0
-     ],
-     "reason": "NEW INFORMATION: the Nov 5 AI/tech rout (Nasdaq -5.5%, S&P -4.4%, 2y yield -12bp) cut December hike pricing from ~80% to ~66% (CME FedWatch) and Reuters says markets no longer fully price the next hike until March. Rule: market anchor. Polymarket Fed +25bp Yes 0.665 (+50bp+ 0.0065; liquidity ~$465k, liquid), so P(>=25bp) ~0.672; shaded anchor logit(q)=0.75logit(0.672) = 0.63; midpoint 63% on the anchor. Half-width ~9 (widened gradually from 6.5 toward 15) because today's October payrolls (14:30 Rome) and Oct CPI can swing odds 10+ pts. Stale After stays 2026-11-13."
-    },
-    {
-     "date": "2026-11-07",
-     "from": [
-      54.0,
-      72.0
-     ],
-     "to": [
-      62.0,
-      80.0
-     ],
-     "reason": "NEW INFORMATION: October payrolls (Nov 6) +165k vs +65k consensus, unemployment 4.1% (from 4.2%), AHE +0.4%, Aug–Sep revised up +84k; Reuters says futures moved December +25bp odds to ~80% from ~75%; 10y ~4.88%. Rule: market anchor. Polymarket Fed December +25bp Yes 0.765 (+50bp+ 0.0065; liquidity ~$776k), so P(>=25bp) ~0.77; shaded anchor logit(q)=0.75logit(0.77) = 0.71; midpoint 71% on the anchor; half-width 9 kept (October CPI still ahead). Stale After stays 2026-11-13."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
   {
    "id": "3bd3b3efcb",
    "question": "Will BENQI sAVAX trade more than 3% below its on-chain redemption rate on any CoinGecko daily data point between Oct 19 and Dec 15, 2026?",
@@ -875,8 +695,8 @@
    "probHigh": 53.0,
    "midpoint": 38.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-09",
+   "staleAfter": "2026-12-14",
+   "lastReviewed": "2026-12-10",
    "created": "2026-12-05",
    "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
@@ -2257,6 +2077,186 @@
   }
  ],
  "resolved": [
+  {
+   "id": "ab9b34b2bd",
+   "question": "Will the FOMC raise the fed funds target range by at least 25bp at its Dec 8–9, 2026 meeting?",
+   "domain": "Macro",
+   "status": "Resolved-Yes",
+   "confidence": "High",
+   "probLow": 89.0,
+   "probHigh": 99.0,
+   "midpoint": 94.0,
+   "horizon": "2026-12-09",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-10",
+   "created": "2026-10-16",
+   "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
+   "triggers": [
+    {
+     "label": "Toward hike",
+     "text": "Oct 28 statement/presser signalling more tightening; continued hot CPI/PPI (Sept PPI +6.3% y/y); Brent holding >$100; FedWatch December hike odds staying ≥85%."
+    },
+    {
+     "label": "Toward no hike",
+     "text": "an October hike that pulls the move forward, a sharp growth/labour slowdown, energy ceasefire or Middle East de-escalation pulling oil down, AI-credit stress (e.g. CoreWeave) tightening financial conditions."
+    }
+   ],
+   "resolution": "Resolves NO if the Dec 9 statement leaves the range unchanged or cuts. Note: if the Fed hikes on Oct 28 instead, December odds should be re-scored that day (pulled-forward move), not left stale.",
+   "market": {
+    "venue": "Polymarket",
+    "name": null,
+    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+    "yesPrice": 85.5,
+    "asOf": "2026-11-11T08:55:00+01:00",
+    "gapPts": 8.5,
+    "insideBand": false
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 11 2026",
+     "note": "Fed December 2026 decision market: +25bp Yes 0.855, +50bp+ Yes 0.097, no change 0.0385",
+     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Nov 10 2026",
+     "note": "October CPI +0.4% m/m, core +0.3% (vs 0.3%/0.2% expected); Waller open to 50bp; FedWatch fully prices a December hike",
+     "url": "https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"
+    },
+    {
+     "publisher": "Investing.com",
+     "date": "Nov 10 2026",
+     "note": "CME FedWatch: 88.8% 25bp / 11.2% 50bp, no hold priced",
+     "url": "https://www.investing.com/news/economy-news/fed-rate-hike-odds-in-december-at-88-after-hot-cpi-cme-fedwatch-5017585"
+    },
+    {
+     "publisher": "Federal Reserve FOMC calendar",
+     "date": null,
+     "note": "Dec 8–9 meeting",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-16",
+     "from": null,
+     "to": [
+      72.0,
+      85.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-06",
+     "from": [
+      72.0,
+      85.0
+     ],
+     "to": [
+      54.0,
+      72.0
+     ],
+     "reason": "NEW INFORMATION: the Nov 5 AI/tech rout (Nasdaq -5.5%, S&P -4.4%, 2y yield -12bp) cut December hike pricing from ~80% to ~66% (CME FedWatch) and Reuters says markets no longer fully price the next hike until March. Rule: market anchor. Polymarket Fed +25bp Yes 0.665 (+50bp+ 0.0065; liquidity ~$465k, liquid), so P(>=25bp) ~0.672; shaded anchor logit(q)=0.75logit(0.672) = 0.63; midpoint 63% on the anchor. Half-width ~9 (widened gradually from 6.5 toward 15) because today's October payrolls (14:30 Rome) and Oct CPI can swing odds 10+ pts. Stale After stays 2026-11-13."
+    },
+    {
+     "date": "2026-11-07",
+     "from": [
+      54.0,
+      72.0
+     ],
+     "to": [
+      62.0,
+      80.0
+     ],
+     "reason": "NEW INFORMATION: October payrolls (Nov 6) +165k vs +65k consensus, unemployment 4.1% (from 4.2%), AHE +0.4%, Aug–Sep revised up +84k; Reuters says futures moved December +25bp odds to ~80% from ~75%; 10y ~4.88%. Rule: market anchor. Polymarket Fed December +25bp Yes 0.765 (+50bp+ 0.0065; liquidity ~$776k), so P(>=25bp) ~0.77; shaded anchor logit(q)=0.75logit(0.77) = 0.71; midpoint 71% on the anchor; half-width 9 kept (October CPI still ahead). Stale After stays 2026-11-13."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.0036,
+   "resolvedOn": "2026-12-09"
+  },
+  {
+   "id": "f464f0a00b",
+   "question": "Will the FOMC raise the fed funds target range by 50bp or more at its Dec 8–9, 2026 meeting?",
+   "domain": "Macro",
+   "status": "Resolved-No",
+   "confidence": "Low",
+   "probLow": 1.0,
+   "probHigh": 5.0,
+   "midpoint": 3.0,
+   "horizon": "2026-12-09",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-10",
+   "created": "2026-11-11",
+   "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "more FOMC voters beyond Waller openly backing 50bp; hot November CPI or PPI; strong November payrolls (Dec 4); inflation expectations un-anchoring in Michigan/NY Fed surveys; Fed leadership signalling a credibility-driven larger step."
+    },
+    {
+     "label": "Toward no",
+     "text": "Powell/Fed leadership pushing back on 50bp; softer November data; renewed equity/credit stress (as in the early-November tech rout); an Iran deal pulling energy prices down."
+    }
+   ],
+   "resolution": "Resolves Yes if the FOMC statement after the Dec 8–9, 2026 meeting raises the upper bound of the fed funds target range by 50bp or more versus its pre-meeting level (Polymarket rules: changes rounded up to the nearest 25bp). Resolves No on any smaller hike, hold or cut. Resolution source: FOMC statement / federalreserve.gov.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Fed decision in December",
+    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+    "yesPrice": 1.95,
+    "asOf": "2026-11-21T08:50:00+01:00",
+    "gapPts": 1.1,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 21 2026",
+     "note": "'Fed decision in December' 50+ bps increase Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k), live",
+     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
+    },
+    {
+     "publisher": "NBD",
+     "date": "Nov 20 2026",
+     "note": "December 25bp hike 96.4%, 50bp 3.6%",
+     "url": "https://www.nbd.com.cn/articles/2026-11-20/4653283.html"
+    },
+    {
+     "publisher": "CoinDesk",
+     "date": "Nov 20 2026",
+     "note": "Waller floated a 50bp hike earlier in the week; risk-off selloff across AI stocks and crypto",
+     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-11-11",
+     "from": null,
+     "to": [
+      1.0,
+      19.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      1.0,
+      19.0
+     ],
+     "to": [
+      1.0,
+      5.0
+     ],
+     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: even after Waller floated a 50bp move (CNBC, Nov 18) and the Oct minutes showed nearly all participants open to further hikes, CME FedWatch on Nov 20 priced 96.4% for 25bp and only 3.6% for 50bp in December (NBD/CME, Nov 20); the Nov 20 risk-off (Nasdaq 100 −5.5%, BTC < $60k) also argues against an outsized move. Midpoint 3% (≈1 pt above the market, near CME); half-width capped by distance to 0. Stale After → 2026-12-05 (after the Dec 4 jobs report)."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0009,
+   "resolvedOn": "2026-12-09"
+  },
   {
    "id": "7ce60dadda",
    "question": "Will Bitcoin trade at or below $50,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
