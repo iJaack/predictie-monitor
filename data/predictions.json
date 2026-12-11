@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T08:48:28+01:00",
+ "generatedAt": "2026-12-11T08:50:16+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 21,
-  "resolved": 36,
+  "active": 20,
+  "resolved": 37,
   "byDomain": {
    "Crypto": 14,
    "Macro": 2,
-   "Geopolitics": 5
+   "Geopolitics": 4
   }
  },
  "predictions": [
@@ -166,75 +166,6 @@
       97.0
      ],
      "reason": "Rule: judgment, with the thin market as a check (Gamma Yes 0.968, bid 0.963 / ask 0.973, 24h volume ~$0.2k, read Nov 16 ~09:00 Rome). New question-specific information: all 71 economists in the Reuters poll of Nov 10–12 expect a 25bp hike to 2.75% in December; Lane called a hike 'prudent' on an unchanged information set, Nagel sees a 'strong case', and Lagarde said it would take 'significant changes' to alter the direction of travel. Remaining NO risk: a hold after weak data, or a 50bp move (the question is exactly 25bp). Midpoint 91% sits ~6 pts under the market. Stale After → 2026-11-25."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "433076857c",
-   "question": "Will Benjamin Netanyahu cease to be Israel's Prime Minister (or his removal be announced) by Dec 20, 2026?",
-   "domain": "Geopolitics",
-   "status": "Active",
-   "confidence": "Medium",
-   "probLow": 86.0,
-   "probHigh": 100.0,
-   "midpoint": 93.0,
-   "horizon": "2026-12-20",
-   "staleAfter": "2026-12-15",
-   "lastReviewed": "2026-12-09",
-   "created": "2026-12-09",
-   "summary": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping.",
-   "triggers": [
-    {
-     "label": "Toward yes",
-     "text": "Knesset confidence vote passes and Eisenkot's government is sworn in (session due by 14 Dec); United Torah Judaism or other parties join, widening the margin."
-    },
-    {
-     "label": "Toward no",
-     "text": "Arab-party outside support or Yashar/Change Bloc dissenters waver and the vote fails or slips past 20 Dec; Likud pressure peels off MKs; a security crisis (e.g. renewed Iran strikes) freezes the transition."
-    }
-   ],
-   "resolution": "Resolves Yes if Netanyahu ceases to be Prime Minister for any period, or his resignation/removal is officially announced, by Dec 20, 2026 (ET), per the Israeli government or consensus credible reporting (Polymarket rules). Resolves No otherwise. Wrong if Eisenkot's government fails its confidence vote and Netanyahu stays as caretaker past Dec 20.",
-   "market": {
-    "venue": "Polymarket",
-    "name": "Netanyahu out by December 20, 2026?",
-    "url": "https://polymarket.com/event/netanyahu-out-before-2027",
-    "yesPrice": 95.5,
-    "asOf": "2026-12-09T08:50:00+01:00",
-    "gapPts": -2.5,
-    "insideBand": true
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Dec 9 2026",
-     "note": "'Netanyahu out by December 20, 2026?' Yes 0.955 (bid 0.95 / ask 0.96, liquidity ~$40k), live, rules checked",
-     "url": "https://polymarket.com/event/netanyahu-out-before-2027"
-    },
-    {
-     "publisher": "Times of Israel",
-     "date": "Dec 7 2026",
-     "note": "Knesset speaker confirms the confidence vote on Eisenkot's government by Monday Dec 14; minority government backed by Arab parties from outside",
-     "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/"
-    },
-    {
-     "publisher": "BBC",
-     "date": "Dec 7 2026",
-     "note": "Change Bloc holds 47 of 120 seats; Likud urges MPs to reject the cabinet",
-     "url": "https://www.bbc.com/news/articles/cmp3e89w1k08o"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-12-09",
-     "from": null,
-     "to": [
-      86.0,
-      100.0
-     ],
-     "reason": "Forecast opened."
     }
    ],
    "outcome": null,
@@ -2077,6 +2008,81 @@
   }
  ],
  "resolved": [
+  {
+   "id": "433076857c",
+   "question": "Will Benjamin Netanyahu cease to be Israel's Prime Minister (or his removal be announced) by Dec 20, 2026?",
+   "domain": "Geopolitics",
+   "status": "Resolved-Yes",
+   "confidence": "Medium",
+   "probLow": 86.0,
+   "probHigh": 100.0,
+   "midpoint": 93.0,
+   "horizon": "2026-12-20",
+   "staleAfter": "2026-12-15",
+   "lastReviewed": "2026-12-11",
+   "created": "2026-12-09",
+   "summary": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "Knesset confidence vote passes and Eisenkot's government is sworn in (session due by 14 Dec); United Torah Judaism or other parties join, widening the margin."
+    },
+    {
+     "label": "Toward no",
+     "text": "Arab-party outside support or Yashar/Change Bloc dissenters waver and the vote fails or slips past 20 Dec; Likud pressure peels off MKs; a security crisis (e.g. renewed Iran strikes) freezes the transition."
+    }
+   ],
+   "resolution": "Resolves Yes if Netanyahu ceases to be Prime Minister for any period, or his resignation/removal is officially announced, by Dec 20, 2026 (ET), per the Israeli government or consensus credible reporting (Polymarket rules). Resolves No otherwise. Wrong if Eisenkot's government fails its confidence vote and Netanyahu stays as caretaker past Dec 20.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Netanyahu out by December 20, 2026?",
+    "url": "https://polymarket.com/event/netanyahu-out-before-2027",
+    "yesPrice": 95.5,
+    "asOf": "2026-12-09T08:50:00+01:00",
+    "gapPts": -2.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 9 2026",
+     "note": "'Netanyahu out by December 20, 2026?' Yes 0.955 (bid 0.95 / ask 0.96, liquidity ~$40k), live, rules checked",
+     "url": "https://polymarket.com/event/netanyahu-out-before-2027"
+    },
+    {
+     "publisher": "Times of Israel",
+     "date": "Dec 7 2026",
+     "note": "Knesset speaker confirms the confidence vote on Eisenkot's government by Monday Dec 14; minority government backed by Arab parties from outside",
+     "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/"
+    },
+    {
+     "publisher": "BBC",
+     "date": "Dec 7 2026",
+     "note": "Change Bloc holds 47 of 120 seats; Likud urges MPs to reject the cabinet",
+     "url": "https://www.bbc.com/news/articles/cmp3e89w1k08o"
+    },
+    {
+     "publisher": "BBC",
+     "date": "Dec 10 2026",
+     "note": "Eisenkot sworn in as PM Thursday night after his minority government won the Knesset confidence vote with 58 votes, ousting Netanyahu",
+     "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": null,
+     "to": [
+      86.0,
+      100.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.0049,
+   "resolvedOn": "2026-12-10"
+  },
   {
    "id": "ab9b34b2bd",
    "question": "Will the FOMC raise the fed funds target range by at least 25bp at its Dec 8–9, 2026 meeting?",
