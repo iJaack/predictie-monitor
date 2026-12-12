@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-11T08:50:16+01:00",
+ "generatedAt": "2026-12-12T08:53:49+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 20,
+  "active": 21,
   "resolved": 37,
   "byDomain": {
    "Crypto": 14,
-   "Macro": 2,
+   "Macro": 3,
    "Geopolitics": 4
   }
  },
@@ -622,12 +622,12 @@
    "domain": "Crypto",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 23.0,
-   "probHigh": 53.0,
-   "midpoint": 38.0,
+   "probLow": 20.0,
+   "probHigh": 46.0,
+   "midpoint": 33.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-14",
-   "lastReviewed": "2026-12-10",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-12",
    "created": "2026-12-05",
    "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
@@ -647,7 +647,7 @@
     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
     "yesPrice": 34.6,
     "asOf": "2026-12-07T09:00:00+01:00",
-    "gapPts": 3.4,
+    "gapPts": -1.6,
     "insideBand": true
    },
    "sources": [
@@ -1280,12 +1280,12 @@
    "domain": "Geopolitics",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 61.0,
-   "probHigh": 91.0,
-   "midpoint": 76.0,
+   "probLow": 74.0,
+   "probHigh": 98.0,
+   "midpoint": 86.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-14",
-   "lastReviewed": "2026-12-09",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-12",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -1305,8 +1305,8 @@
     "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415",
     "yesPrice": 68.5,
     "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": 7.5,
-    "insideBand": true
+    "gapPts": 17.5,
+    "insideBand": false
    },
    "sources": [
     {
@@ -1917,6 +1917,85 @@
      "to": [
       1.0,
       7.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": null,
+   "brier": null,
+   "resolvedOn": null
+  },
+  {
+   "id": "34adc26e88",
+   "question": "Will the FOMC raise the fed funds target range by exactly 25bp at its Jan 26–27, 2027 meeting?",
+   "domain": "Macro",
+   "status": "Active",
+   "confidence": "Medium",
+   "probLow": 54.0,
+   "probHigh": 84.0,
+   "midpoint": 69.0,
+   "horizon": "2027-01-27",
+   "staleAfter": "2026-12-19",
+   "lastReviewed": "2026-12-12",
+   "created": "2026-12-12",
+   "summary": "Asks whether the Federal Reserve follows its December 2026 hike with another quarter-point increase at the January 26–27, 2027 meeting. Fed guidance points that way, while falling oil prices and new inflation data could still change it.",
+   "triggers": [
+    {
+     "label": "Toward +25bp",
+     "text": "core inflation still stuck near 3% (Waller, 11 Dec); December SEP signalling two to three more 2027 hikes; Fed speakers backing a January follow-up; a hot December CPI (mid-January)."
+    },
+    {
+     "label": "Toward hold",
+     "text": "oil keeps falling on Iran de-escalation (WTI ~$77 on 11 Dec), soft December CPI or payrolls, a tech/AI-credit selloff that tightens financial conditions."
+    },
+    {
+     "label": "Toward a 50bp+ hike (also NO)",
+     "text": "an inflation re-acceleration, which Waller said he is not considering now."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves on the change in the upper bound of the target range in the FOMC statement after the Jan 26–27, 2027 meeting versus the level before it (currently 4.25% upper bound after the 9 Dec hike to 4.00–4.25%). YES only for exactly +25bp (a 12.5bp move rounds up to 25). Hold, cut or ≥50bp → NO. If the meeting is moved, re-score on the new date.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+    "yesPrice": 74.5,
+    "asOf": "2026-12-12T08:50:00+01:00",
+    "gapPts": -5.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 12 2026",
+     "note": "'Will the Fed increase interest rates by 25 bps after the January 2027 meeting?' Yes 0.745 (bid 0.74 / ask 0.75, liquidity ~$579k), live; rules match the FOMC statement for Jan 26–27, 2027",
+     "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+    },
+    {
+     "publisher": "Atlantic Council transcript",
+     "date": "Dec 11 2026",
+     "note": "Waller: SEP signalled two to three more hikes in 2027; January hike pricing ~70% before the meeting and ~75% after; '25 in December and 25 in January it's the same as fifty in December'",
+     "url": "https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/"
+    },
+    {
+     "publisher": "Yahoo Finance",
+     "date": "Dec 11 2026",
+     "note": "Waller: core inflation still around 3% in November CPI; hawkish signal locked in a January hike",
+     "url": "https://finance.yahoo.com/economy/policy/article/feds-waller-fomc-locked-in-hawkish-signal-for-january-hike-matching-a-half-point-move-204128023.html"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 11 2026",
+     "note": "WTI fell ~5% to ~$77 after the House passed 213–208 a resolution to end US military operations in Iran (a disinflation offset)",
+     "url": "https://www.fxstreet.com/analysis/oil-plunges-over-5-on-fragile-us-iran-war-vote-as-equities-rebound-yields-ease-and-bitcoin-hovers-near-46-700-202612111809"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-12",
+     "from": null,
+     "to": [
+      54.0,
+      84.0
      ],
      "reason": "Forecast opened."
     }

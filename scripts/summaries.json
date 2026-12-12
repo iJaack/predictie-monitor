@@ -1,4 +1,6 @@
 {
+  "1351421332": "Asks whether Paraguay's president Santiago Peña leaves office by 30 November 2026. It resolved Yes after the Senate removed him on 6 November and the vice-president took over.",
+  "4026328865": "NEAR has more than doubled since August on a new US ETF and rising usage. This asks whether its governance body approves cutting new token issuance from 2.5% to 1.6% a year before year end.",
   "05b7a22d0a": "Meta reports Q3 results on Oct 21 and currently guides 2026 capex at $130–145B. This asks whether it lifts the bottom of that range, an early read on whether hyperscaler AI spending keeps accelerating as borrowing costs rise.",
   "f0d92a8ce1": "After hiking in September, the Fed met again on Oct 27–28 with inflation still hot. It held at 3.75–4.00%, with two officials voting for another hike, so this resolved Yes.",
   "8b2b3fa149": "US spot Bitcoin ETFs spent most of October in net outflows, then took in money late in the month. This asks whether the monthly total ends above zero, a gauge of institutional crypto demand.",
@@ -41,12 +43,10 @@
   "0b7511a83d": "Tether's supply has stalled around $183–190B since spring, a sign of little new money entering crypto. This asks whether it jumps to $200B by year end.",
   "805ac27b86": "Ethena's USDe is a synthetic dollar backed by hedged crypto positions. This asks whether it loses its $1 peg badly, below $0.98 for a full day, before year end.",
   "12fc7063da": "Aave is the largest crypto lending app. It held about $15.5B after a sharp drop on Oct 30, and this asks whether a crash cuts that below $10B on any day this year.",
-  "4026328865": "NEAR has more than doubled since August on a new US ETF and rising usage. This asks whether its governance body approves cutting new token issuance from 2.5% to 1.6% a year before year end.",
   "fa4953d1a0": "Final polls put Gadi Eisenkot's new Yashar party two seats ahead of Netanyahu's Likud before the Oct 27 vote. Likud finished first with 27 seats to Yashar's 21, so this resolved No.",
   "dc065893f9": "Anthropic publicly filed for its IPO on Oct 26, 2026, with a roadshow reported for around Nov 9 and a Nasdaq listing under the ticker ANT. This tracks whether its shares actually start trading before the end of November.",
   "87ecc4007a": "Binance halted withdrawals after a roughly $6.3B hack on Oct 29, the largest crypto theft on record, and says it aims to reopen them by Nov 1. This tracks whether ordinary users can withdraw BTC, ETH and USDT again by Nov 3.",
   "62a4892693": "Tracks whether Washington and Tehran both formally accept a deal that reopens or eases shipping through the Strait of Hormuz before the end of November. On Nov 12 Trump said the US does not need a deal with Iran and shut down Vice President Vance's talks.",
-  "1351421332": "Asks whether Paraguay's president Santiago Peña leaves office by 30 November 2026. It resolved Yes after the Senate removed him on 6 November and the vice-president took over.",
   "ee63032d2a": "Nvidia announced on Nov 12 that founder-CEO Jensen Huang had resigned immediately, with CFO Colette Kress named interim CEO. This asked whether that official announcement would come by Dec 31; it did, and the 1–27% band was a clear miss.",
   "f464f0a00b": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
   "395f69b286": "This asked whether Bitcoin's November slide would reach $60,000 on Binance before year-end. It did on Nov 20, amid a sell-off in AI stocks and record ETF outflows, and the 62–92% band resolved Yes.",
@@ -55,5 +55,6 @@
   "7411785dae": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
   "45335c4534": "After Bitcoin's sharp 3 December sell-off on post-quantum cryptography fears took it to about $51,000, this tracks whether the slide extends to $45,000 on Binance before the end of 2026.",
   "6bad4e1b22": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
-  "433076857c": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping."
+  "433076857c": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping.",
+  "34adc26e88": "Asks whether the Federal Reserve follows its December 2026 hike with another quarter-point increase at the January 26–27, 2027 meeting. Fed guidance points that way, while falling oil prices and new inflation data could still change it."
 }
