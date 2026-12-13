@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-12T08:53:49+01:00",
+ "generatedAt": "2026-12-13T08:50:19+01:00",
  "timezone": "Europe/Rome",
  "counts": {
   "active": 21,
@@ -23,7 +23,7 @@
    "midpoint": 5.5,
    "horizon": "2026-12-15",
    "staleAfter": "2026-12-15",
-   "lastReviewed": "2026-12-08",
+   "lastReviewed": "2026-12-13",
    "created": "2026-10-18",
    "summary": "sAVAX is BENQI's liquid-staked AVAX token and normally trades very close to its on-chain redemption value. This measures the risk of a meaningful depeg (more than 3%) before mid-December.",
    "triggers": [
