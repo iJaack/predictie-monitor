@@ -459,33 +459,36 @@
     conf.querySelectorAll("[data-conf]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.conf === state.conf ? "true" : "false"));
   }
 
-  function confBars(c) {
-    const n = CONF.indexOf(c) + 1;
-    return `<span class="conf" title="Confidence: ${esc(c)}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}<span>${esc(c || "—")}</span></span>`;
+  function confidenceWord(c) {
+    return `<span class="conf">${esc(c || "Unavailable")} confidence</span>`;
   }
 
   function bandSvg(p) {
     const hasBand = Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) && p.probLow <= p.probHigh;
-    const lo = +p.probLow || 0, hi = +p.probHigh || 0, mid = p.midpoint == null ? (lo + hi) / 2 : +p.midpoint;
-    const mkt = p.market && p.market.yesPrice != null ? +p.market.yesPrice : null;
+    const lo = +p.probLow || 0, hi = +p.probHigh || 0, mid = Number.isFinite(p.midpoint) ? p.midpoint : null;
+    const mkt = Number.isFinite(p.market?.yesPrice) ? p.market.yesPrice : null;
     const left = Math.max(0, Math.min(100, lo));
     const width = Math.max(Math.max(0, Math.min(100, hi)) - left, 0.8);
-    const label = `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
-    return `<div class="band" role="img" aria-label="${esc(label)}">
+    const label = PredictieFigure.bandLabel(p);
+    const weight = { Low: 24, Medium: 56, High: 100 }[p.confidence] ?? 24;
+    return `<div class="band" style="--pd-confidence:${weight}%" role="img" aria-label="${esc(label)}">
       <div class="band-track">
         ${hasBand ? `<div class="band-range" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></div>` : ""}
-        <div class="band-mid" style="left:${Math.max(0, Math.min(100, mid)).toFixed(2)}%"></div>
+        ${mid != null ? `<div class="band-mid" style="left:${Math.max(0, Math.min(100, mid)).toFixed(2)}%"></div>` : ""}
         ${mkt != null ? `<div class="band-mkt" style="left:${Math.max(0, Math.min(100, mkt)).toFixed(2)}%"></div>` : ""}
       </div>
       <div class="band-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
     </div>`;
   }
 
-  function outcomeClass(outcome) {
-    const o = String(outcome || "").toLowerCase();
-    if (o === "yes" || o.endsWith("-yes")) return "ok";
-    if (o === "no" || o.endsWith("-no")) return "fail";
-    return "";
+  function brierRuler(value) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return "";
+    const point = 2 + Math.max(0, Math.min(1, value)) * 64;
+    return `<svg class="brier-ruler" viewBox="0 0 68 24" role="img" aria-label="Brier ${value.toFixed(3)}, scale 0 to 0.25 and beyond; coin flip baseline 0.25">
+      <path d="M2 8H66"/><line data-brier-coin x1="18" x2="18" y1="2" y2="13"/>
+      <circle cx="${point}" cy="8" r="2"/>
+      <g aria-hidden="true"><text x="2" y="23">0</text><text x="18" y="23">0.25+</text></g>
+    </svg>`;
   }
 
   function trigClass(label) {
@@ -510,14 +513,13 @@
         <span class="t"><i class="chev" aria-hidden="true"></i>${esc(fmtShort(p.horizon))}</span>
         <span class="m jk-opt">${dot(p.domain)}${esc(p.domain)}</span>
         <span class="q">${esc(p.question)}</span>
-        <span class="c jk-opt">${confBars(p.confidence)}</span>
         <span class="r pd-row-figure" data-forecast-figure="list">${fmtP(p.midpoint)}</span>
       </summary>
       <div class="fc-body">
         <p class="prob-line">${Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) ? `Band <b>${fmtP(p.probLow)}–${fmtP(p.probHigh)}</b>` : "Interval unavailable"} · midpoint <b>${fmtP(p.midpoint)}</b> · ${marketLine}</p>
         ${bandSvg(p)}
         <p class="summary">${esc(p.summary)}</p>
-        <p class="meta">${confBars(p.confidence)}
+        <p class="meta">${confidenceWord(p.confidence)}
           <span>${esc(p.domain)}</span>
           <span title="${esc(countdown(p.horizon))}">${esc(fmtDate(p.horizon))} · ${esc(countdown(p.horizon))}</span>
           <span>Reviewed ${esc(fmtShort(p.lastReviewed))}</span>
@@ -651,8 +653,8 @@
     $("#resolved").innerHTML = `<ul class="jk-rows rows-res">
       ${R.map((r) => `<li>
         <span class="c-q">${esc(r.question)}</span>
-        <span class="c-out ${outcomeClass(r.outcome)}">${esc(r.outcome || String(r.status || "").replace("Resolved-", ""))}</span>
-        <span class="c-brier r">${r.brier != null ? Number(r.brier).toFixed(3) : "—"}</span>
+        <span class="c-out">${esc(String(r.outcome || String(r.status || "").replace("Resolved-", "")).toUpperCase())}</span>
+        <span class="c-brier r"><span${typeof r.brier === "number" && Number.isFinite(r.brier) ? ' aria-hidden="true"' : ""}>${r.brier != null ? Number(r.brier).toFixed(3) : "—"}</span>${brierRuler(r.brier)}</span>
         <span class="c-dom m jk-opt">${dot(r.domain)}${esc(r.domain)}</span>
         <span class="c-band p jk-opt">${fmtP(r.probLow)}–${fmtP(r.probHigh)}</span>
         <span class="c-date t jk-opt">${esc(fmtShort(r.resolvedOn))}</span>
