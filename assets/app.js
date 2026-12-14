@@ -535,7 +535,7 @@
     const left = Math.max(0, Math.min(100, lo));
     const width = Math.max(Math.max(0, Math.min(100, hi)) - left, 0.8);
     const from = changes?.moved.get(p.id)?.from;
-    const label = from ? `Band ${lo} to ${hi} percent, moved since your last visit from ${from[0]} to ${from[1]}`
+    const label = from && hasBand ? `Band ${lo} to ${hi} percent, moved since your last visit from ${from[0]} to ${from[1]}`
       : `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
     return `<div class="band" role="img" aria-label="${esc(label)}">
       <div class="band-track">
