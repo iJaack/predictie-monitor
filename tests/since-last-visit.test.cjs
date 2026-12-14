@@ -22,9 +22,11 @@ function load(raw, blocked, loaded = false) {
     getItem(key) { reads.push(key); if (blocked === 'get') throw Error(); return raw; },
     setItem(key, value) { if (blocked === 'set') throw Error(); writes.push([key, JSON.parse(value)]); }
   } };
-  vm.runInNewContext(source, { module, window, document, addEventListener: on,
+  const script = source.replace('module.exports = {', 'module.exports = { renderForecastFigures,');
+  vm.runInNewContext(script, { module, window, document, addEventListener: on,
+    MutationObserver: class { observe() {} },
     fetch: () => loaded ? Promise.resolve({ ok: true, json: () => data }) : new Promise(() => {}) });
-  return { ...module.exports, events, writes, reads, document };
+  return { ...module.exports, events, writes, reads, document, window };
 }
 
 for (const [label, raw] of Object.entries({
@@ -71,7 +73,7 @@ test('blocked writes are harmless', async () => {
 
 const { changesSince, visitSentence } = load();
 const sentence = (changes, days = 5) => visitSentence(changes, new Date(Date.parse(at) + days * 86400000))
-  .replace(/<[^>]+>/g, '');
+  .replace(/<[^>]+>/g, '').replaceAll('\u00a0', ' ');
 
 test('new takes precedence over moved and resolved rows count only once', () => {
   const changes = changesSince(data, at);
@@ -132,4 +134,32 @@ test('only the final reason makes moved a button', () => {
   const last = { ...move, from: move.to, to: [50, 64], reason: ' ' };
   assert.equal(visitMark(row.id, active([move, last])), '<span class="visit-mark">moved 38–52 → 50–64</span>');
   assert.equal(visitMark(row.id, active([move, { ...last, to: opening.to }])), '');
+});
+
+test('each decorative separator stays with the preceding link', () => {
+  const html = visitSentence(changesSince(data, at));
+  assert.equal(html.match(/<\/a><span aria-hidden="true">\u00a0·<\/span> <a /g)?.length, 2);
+});
+
+test('only the detail band shows the previous interval on a moved forecast', async () => {
+  const app = load(JSON.stringify({ at, gen: 'older' }), null, true);
+  await new Promise(setImmediate);
+  const mounted = [], outlines = [];
+  const list = { dataset: { forecastFigure: 'list' } };
+  const holder = { firstElementChild: { querySelectorAll: () => [list] } };
+  const grid = { querySelector: () => null, appendChild() {} };
+  app.document.querySelector = selector => ['#grid', '#figureGrid'].includes(selector) ? grid : null;
+  const cell = { dataset: {} };
+  const elements = [holder, cell];
+  app.document.createElement = tag => tag === 'span' ? { setAttribute() {} } : elements.shift();
+  app.window.PredictieFigure = {
+    init(host) {
+      mounted.push(host.dataset.forecastFigure);
+      host.querySelector = () => ({ parentElement: { appendChild(node) { outlines.push(node.className); } } });
+    }
+  };
+  app.renderForecastFigures([{ ...row, probLow: 44, probHigh: 58 }]);
+  assert.deepEqual(mounted, ['grid', 'list']);
+  assert.match(holder.innerHTML, /class="band-previous" aria-hidden="true" style="left:38%;width:14%"/);
+  assert.deepEqual(outlines, []);
 });
