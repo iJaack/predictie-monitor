@@ -166,6 +166,18 @@
       97.0
      ],
      "reason": "Rule: judgment, with the thin market as a check (Gamma Yes 0.968, bid 0.963 / ask 0.973, 24h volume ~$0.2k, read Nov 16 ~09:00 Rome). New question-specific information: all 71 economists in the Reuters poll of Nov 10–12 expect a 25bp hike to 2.75% in December; Lane called a hike 'prudent' on an unchanged information set, Nagel sees a 'strong case', and Lagarde said it would take 'significant changes' to alter the direction of travel. Remaining NO risk: a hold after weak data, or a 50bp move (the question is exactly 25bp). Midpoint 91% sits ~6 pts under the market. Stale After → 2026-11-25."
+    },
+    {
+     "date": "2026-12-14",
+     "from": [
+      85.0,
+      97.0
+     ],
+     "to": [
+      91.0,
+      99.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -697,6 +709,18 @@
       53.0
      ],
      "reason": "Band moved because spot moved away from the barrier: BTC bounced from the 5 Dec Binance low of $40,832.87 (barrier not touched) to ~$47,873, and Polymarket repriced Yes 0.571 → 0.346. Rule: market anchor, logit×0.75 → ≈0.38, midpoint 38%, half-width 15 (~24 days left). Touch model cross-check: S $47,873, B $40,000, σ90 2.95%/day, 24.7 days → ≈0.22 (lower than market); stayed on the anchor per the 5 Dec lesson on catalyst-driven moves. Confidence stays Low (encryption overhang, record-oversold RSI)."
+    },
+    {
+     "date": "2026-12-12",
+     "from": [
+      23.0,
+      53.0
+     ],
+     "to": [
+      20.0,
+      46.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -994,6 +1018,18 @@
      "reason": "Rule: judgment (no market), on new question-specific information. As of Nov 2 there is still no Hoodi or mainnet date, and the gates before one are now dated: audit results (ChainSecurity, Dedaub) around Nov 9, a new devnet no earlier than Nov 16–20 to test the non-backwards-compatible builder-onboarding fix (consensus-specs PR 5736, merged Oct 26), then new client releases with operator notice (RockLogic, Nov 2, citing ACDC #190 on Oct 29). EIP-8037 co-author and ACDE chair Ansgar Dietrichs called a mainnet fork before year end 'very unlikely' and agreed it would most likely slip into 2027 (Coindaro, citing ACDE #248). Past Hoodi→mainnet gaps were 35–42 days, so even a late-November Hoodi fork would put mainnet in January. Residual YES path: EIP-8037 dropped, Hoodi rushed in late November and a compressed mainnet date before the holiday freeze. Half-width 4 (capped by distance to 0). Stale After 2026-11-13 (after ACDT #103 Nov 9 and ACDC #191 Nov 12)."
     },
     {
+     "date": "2026-11-11",
+     "from": [
+      3.0,
+      11.0
+     ],
+     "to": [
+      1.0,
+      13.0
+     ],
+     "reason": ""
+    },
+    {
      "date": "2026-11-14",
      "from": [
       1.0,
@@ -1169,6 +1205,18 @@
       13.0
      ],
      "reason": "Rule: market anchor + touch model; re-score trigger fired (HYPE closed $61.07 on Nov 20, below $65). Polymarket Gamma Yes 0.075 (bid 0.07 / ask 0.08, liquidity ~$61k) read Nov 21 ~08:50 Rome, below 0.15 so used as-is. HYPE/USDT ~$58.35 (Nov 21 low $55.80) needs +71.4% to touch $100; σ90 = 3.58%/day, ~40.9 days → P(touch) 1.9%. Midpoint 7% (≈0.5 pt under the market, tilted toward the model); half-width capped by distance to 0. Re-band is the touch model's spot input under the row's own trigger, not momentum. Stale After stays 2026-11-27."
+    },
+    {
+     "date": "2026-12-09",
+     "from": [
+      1.0,
+      13.0
+     ],
+     "to": [
+      1.0,
+      6.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -1387,6 +1435,18 @@
      "reason": "Rule: market shade (0.75 logit) + judgment. Polymarket Gamma Yes 0.575 (bid 0.57 / ask 0.58, liquidity ~$138k) read Nov 9 ~08:50 Rome → shaded anchor 0.556; the old midpoint 41% sat ~15 pts under it, past the ~6-pt limit. Midpoint now 50%, kept ~5.5 pts under the anchor on question-specific risk: US and Israeli militaries prepared for renewed strikes over the weekend but Trump issued no order and gave Vance 'a few days' for a deal (Jerusalem Post via Iran International, Nov 8); Rubio calls talks unproductive; Israeli Defense Minister Katz says 'regarding Iran, the mission is not yet complete' (Nov 8). No Israel↔Iran qualifying strike found Nov 5–9 (Qeshm/Bandar Abbas blasts attributed by Tasnim to US forces, unverified). Full ±15 widening applied per the standing >1-month rule. Stale After stays 2026-11-13."
     },
     {
+     "date": "2026-11-11",
+     "from": [
+      35.0,
+      65.0
+     ],
+     "to": [
+      45.0,
+      75.0
+     ],
+     "reason": ""
+    },
+    {
      "date": "2026-11-26",
      "from": [
       45.0,
@@ -1409,6 +1469,30 @@
       85.0
      ],
      "reason": "Rule: market anchor (Gamma Yes 0.775, bid 0.77/ask 0.78, liquidity ~$105k, read 2 Dec) shaded → ~0.72; midpoint 70% is ~2 pts under. The earlier cited tilt (Netanyahu pressing for a strike) is partly offset by new question-specific information: AP/Times of Israel (1 Dec) report Netanyahu backed off a strike this week after the Trump administration discouraged it, and Trump said Israel should not attack before a new government is in place. Residual tilt kept for Netanyahu's continued push. No qualifying Israel↔Iran strike found through 2 Dec (an Ilke report surfacing in search describes the June 2026 breach, not a new strike). Stale After → 2026-12-07."
+    },
+    {
+     "date": "2026-12-09",
+     "from": [
+      55.0,
+      85.0
+     ],
+     "to": [
+      61.0,
+      91.0
+     ],
+     "reason": ""
+    },
+    {
+     "date": "2026-12-12",
+     "from": [
+      61.0,
+      91.0
+     ],
+     "to": [
+      74.0,
+      98.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -1508,6 +1592,18 @@
       19.0
      ],
      "reason": "Polymarket Gamma Yes 0.075 (liq ~$235k) read Nov 5; post-Qeshm reporting still treats Mojtaba as SL. Stale After → 2026-11-13. Source: https://polymarket.com/event/iran-leadership-change-by-december-31-974-976-658-482-568-685-996-469-827 ; https://www.aljazeera.com/news/2026/11/4/iran-says-us-reply-to-hormuz-plan-unconvincing-trump-confirms-strikes."
+    },
+    {
+     "date": "2026-11-29",
+     "from": [
+      4.0,
+      19.0
+     ],
+     "to": [
+      1.0,
+      9.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,

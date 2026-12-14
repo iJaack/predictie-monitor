@@ -212,7 +212,58 @@ def row_to_prediction(r, summaries, missing):
     }
 
 
-def main():
+def published_histories(path):
+    try:
+        data = json.loads(path.read_text())
+    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    histories = {}
+    for group in ("predictions", "resolved"):
+        rows = data.get(group, [])
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+                continue
+            history = row.get("history")
+            if isinstance(history, list) and all(valid_entry(e) for e in history):
+                histories[row["id"]] = history
+    return histories
+
+
+def valid_entry(entry):
+    def band(value):
+        return (isinstance(value, list) and len(value) == 2
+                and all(type(n) in (int, float) and 0 <= n <= 100 for n in value))
+
+    return (isinstance(entry, dict) and set(entry) == {"date", "from", "to", "reason"}
+            and (entry["date"] is None or isinstance(entry["date"], str))
+            and (entry["from"] is None or band(entry["from"]))
+            and band(entry["to"]) and isinstance(entry["reason"], str))
+
+
+def merge_history(previous, parsed, band, today):
+    # The parser infers an opening from today's band when there are no notes.
+    # Keep the published opening instead, even when the first note arrives later.
+    opening = previous[0] if previous and previous[0]["from"] is None else parsed[0]
+    moves = {}
+    for entry in previous + parsed[1:]:
+        if entry["from"] is not None:
+            # Replacing a published move keeps its position among same-day moves.
+            moves[tuple(entry["from"]), tuple(entry["to"])] = entry
+    history = sorted(moves.values(), key=lambda e: e["date"] or "")
+    if not previous and history:
+        opening["to"] = history[0]["from"]
+    if None not in opening["to"]:
+        history.insert(0, opening)
+    if None not in band and history and history[-1]["to"] != band:
+        history.append({"date": today, "from": history[-1]["to"], "to": band, "reason": ""})
+    return history
+
+
+def main(now=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("notion_json")
     ap.add_argument("--out", default=str(ROOT / "data" / "predictions.json"))
@@ -222,6 +273,11 @@ def main():
     summaries = json.loads((ROOT / "scripts" / "summaries.json").read_text())
     missing = []
     preds = [row_to_prediction(r, summaries, missing) for r in rows]
+    now = now.astimezone(ROME) if now is not None else dt.datetime.now(ROME)
+    previous = published_histories(Path(a.out))
+    for p in preds:
+        p["history"] = merge_history(previous.get(p["id"], []), p["history"],
+                                     [p["probLow"], p["probHigh"]], now.date().isoformat())
     active = [p for p in preds if p["status"] in ("Active", "Stale")]
     resolved = [p for p in preds if p["status"] in ("Resolved-Yes", "Resolved-No")]
     active.sort(key=lambda p: (p["horizon"] or "9999", p["question"]))
@@ -231,7 +287,7 @@ def main():
         by_domain[p["domain"]] = by_domain.get(p["domain"], 0) + 1
     out = {
         "schemaVersion": 1,
-        "generatedAt": dt.datetime.now(ROME).replace(microsecond=0).isoformat(),
+        "generatedAt": now.replace(microsecond=0).isoformat(),
         "timezone": "Europe/Rome",
         "counts": {"active": len(active), "resolved": len(resolved), "byDomain": by_domain},
         "predictions": active, "resolved": resolved,
