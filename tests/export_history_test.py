@@ -60,6 +60,21 @@ class ExportHistoryTest(unittest.TestCase):
         self.assertEqual(history[1]["date"], "2026-02-01")
         self.assertEqual(history[1]["reason"], "Blue sky.")
 
+    def test_repeated_transition(self):
+        a, b = [10, 20], [10, 30]
+        previous = [{"date": "2026-01-01", "from": None, "to": a, "reason": "Forecast opened."},
+                    {"date": "2026-01-02", "from": a, "to": b, "reason": ""},
+                    {"date": "2026-01-03", "from": b, "to": a, "reason": ""},
+                    {"date": "2026-01-04", "from": a, "to": b, "reason": ""}]
+        notes = ("2026-01-02: Band .1–.2 → .1–.3. First rise. "
+                 "2026-01-03: Band .1–.3 → .1–.2. Reversal. "
+                 "2026-01-04: Band .1–.2 → .1–.3. Second rise.")
+        for text in ("", notes):
+            with self.subTest(with_notes=bool(text)):
+                parsed = export.parse_history(text, "2026-01-01", *b)
+                history = export.merge_history(previous, parsed, b, "2026-01-05")
+                self.assertEqual(history, parsed if text else previous)
+
     def test_unchanged(self):
         self.assertEqual(self.publish(), self.publish())
 
