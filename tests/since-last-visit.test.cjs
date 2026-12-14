@@ -33,6 +33,8 @@ function load(raw, { blocked, failWrite, book } = {}) {
 
 for (const [name, raw, blocked] of [
   ['absent', null], ['corrupt', '{'], ['wrong shape', '{}'], ['invalid date', JSON.stringify({ ...seen, at: 'oops' })],
+  ['impossible date', JSON.stringify({ ...seen, at: '2025-02-31T12:00:00Z' })],
+  ['missing zone', JSON.stringify({ ...seen, at: '2025-12-09T12:00:00' })],
   ['missing bands', JSON.stringify({ at, gen: at })], ['bad interval', JSON.stringify({ ...seen, bands: { a: [90, 2] } })],
   ['future', JSON.stringify({ ...seen, at: '2999-01-01T00:00:00Z' })], ['blocked', null, true]
 ]) {
@@ -109,6 +111,8 @@ test('created after visit takes precedence over movement', () => {
 test('same-day snapshots detect moves, pluralize and omit zero counts', () => {
   const changes = diff([a, { ...a, id: 'z' }], { ...seen, bands: { a: [30, 50], z: [40, 54] } });
   assert.equal(words(changes), 'since 9 Dec: 2 bands moved');
+  assert.match(sentence(changes, new Date(), [{ id: 'z' }, a]), /href="#f-z"/);
+  assert.match(sentence(changes, new Date(), [{ id: 'z' }]), /href="#f-z"/);
 });
 
 for (const [stamp, day, timezone] of [

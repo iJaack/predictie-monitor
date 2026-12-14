@@ -113,6 +113,80 @@
   const meanOf = (list) => (list.length ? list.reduce((s, p) => s + (+p.midpoint || 0), 0) / list.length : null);
   const reduced = () => document.documentElement.classList.contains("jk-rm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function validBand(band) {
+    return Array.isArray(band) && band.length === 2 && band.every(Number.isFinite)
+      && band[0] >= 0 && band[0] <= band[1] && band[1] <= 100;
+  }
+
+  function validStamp(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT[0-2]\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)) return false;
+    const day = value.slice(0, 10);
+    return Number.isFinite(Date.parse(value)) && new Date(day + "T12:00:00Z").toISOString().startsWith(day);
+  }
+
+  function readSeen() {
+    try {
+      const value = JSON.parse(window.localStorage.getItem("pd-seen"));
+      if (!value || !validStamp(value.at) || Date.parse(value.at) > Date.now() || !validStamp(value.gen)
+        || !value.bands || typeof value.bands !== "object" || Array.isArray(value.bands)
+        || !Object.values(value.bands).every((band) => band === null || validBand(band))) return null;
+      return value;
+    } catch { return null; }
+  }
+
+  const seen = readSeen();
+  let changes = null;
+  function saveVisit() {
+    if (!DATA) return;
+    const bands = Object.fromEntries(DATA.predictions.map((p) => {
+      const band = [p.probLow, p.probHigh];
+      return [p.id, validBand(band) ? band : null];
+    }));
+    try {
+      window.localStorage.setItem("pd-seen", JSON.stringify({ at: new Date().toISOString(), gen: DATA.generatedAt, bands }));
+    } catch { /* Storage is optional. */ }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveVisit();
+  });
+  window.addEventListener("pagehide", saveVisit);
+
+  function changesSince(data, previous) {
+    // Events have calendar dates only. Compare strictly after the visit day in the book's zone.
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: data.timezone || TZ,
+      year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(previous.at));
+    const moved = new Map(), added = new Set(), resolved = new Set();
+    for (const p of data.predictions) {
+      if (p.created > day) {
+        added.add(p.id);
+        continue;
+      }
+      const from = previous.bands[p.id], to = [p.probLow, p.probHigh];
+      if (!validBand(from) || !validBand(to) || (from[0] === to[0] && from[1] === to[1])) continue;
+      // A revision can explain a snapshot change, but cannot establish one.
+      const last = p.history?.findLast((h) => h.from && h.date > day);
+      const reason = last?.to?.[0] === to[0] && last.to[1] === to[1] ? last.reason : undefined;
+      moved.set(p.id, { from, to, reason });
+    }
+    for (const r of data.resolved || []) if (r.resolvedOn > day) resolved.add(r.id);
+    return { day, at: previous.at, moved, added, resolved };
+  }
+
+  function sentence({ day, at, moved, added, resolved }, now = new Date(), list = []) {
+    const date = now - Date.parse(at) > 60 * 86400000 ? fmtDate(day) : fmtShort(day);
+    const parts = [];
+    function part(rows, label) {
+      if (!rows.size) return;
+      const first = list.find((p) => rows.has(p.id))?.id ?? rows.keys().next().value;
+      parts.push(`<a href="#f-${esc(first)}">${rows.size} ${label}</a>`);
+    }
+    part(moved, moved.size === 1 ? "band moved" : "bands moved");
+    part(added, "new");
+    part(resolved, "resolved");
+    return parts.length ? `since ${date}: ${parts.join(" · ")}` : `nothing changed since ${date}`;
+  }
+  if (typeof module === "object" && module.exports) module.exports = { seen, changesSince, sentence };
+
   // Only chapter figures opt in. Units/marks are persistent siblings of the text.
   const figures = new WeakMap();
   const movingFigures = new Set();
@@ -258,6 +332,7 @@
     const mean = meanOf(P);
     setFigure("#nActive", String(P.length), { unit: "active" });
     $("#cmpActive").innerHTML = `updated <b>${esc(fmtStamp(DATA.generatedAt))}</b> · <b>${DATA.counts.resolved || 0}</b> resolved${mean != null ? ` · mean midpoint <b>${fmtP(mean)}</b>` : ""} · ${due ? `<b>${due}</b> due for review` : "none due for review"}`;
+    if (changes) $("#cmpActive").innerHTML += ' <span class="pd-since"></span>';
     setFigure("#nSoon", String(soon.length), { unit: "soon" });
     $("#cmpSoon").innerHTML = soon[0]
       ? `next <b>${esc(fmtShort(soon[0].horizon))}</b> · ${esc(countdown(soon[0].horizon))}`
@@ -464,16 +539,53 @@
     return `<span class="conf" title="Confidence: ${esc(c)}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}<span>${esc(c || "—")}</span></span>`;
   }
 
+  function changeMark(p) {
+    if (changes?.added.has(p.id)) return '<span class="pd-change">new</span>';
+    const move = changes?.moved.get(p.id);
+    if (!move) return "";
+    const word = move.reason ? '<button type="button" class="pd-moved">moved</button>' : "moved";
+    return `<span class="pd-change">${word} ${move.from.join("–")} → ${move.to.join("–")}</span>`;
+  }
+
+  // The summary sparkline uses the shared vertical scale, unlike the 0–100 detail track.
+  function outlineSummary(host, from) {
+    const svg = host.querySelector(".jk-figure-spark");
+    const group = host.closest("[data-jk-figure-scale]");
+    function draw() {
+      const band = svg.querySelector(".jk-figure-band");
+      if (!band || svg.querySelector(".pd-previous")) return;
+      const [low, high] = group._jkFigureScale;
+      const pad = +band.getAttribute("x"), height = svg.viewBox.baseVal.height - 2 * pad;
+      const y = (v) => Math.max(0, Math.min(1, (high - v) / (high - low))) * height;
+      const top = y(from[1]), bottom = y(from[0]);
+      const size = Math.max(2, bottom - top);
+      const outline = band.cloneNode(false);
+      outline.setAttribute("class", "pd-previous");
+      outline.setAttribute("aria-hidden", "true");
+      outline.setAttribute("y", pad + Math.max(0, Math.min(height - size, (top + bottom - size) / 2)));
+      outline.setAttribute("height", size);
+      band.after(outline);
+    }
+    // Vendor redraws replace the SVG children on resize and filtering.
+    const observer = new MutationObserver(draw);
+    observer.observe(svg, { childList: true });
+    draw();
+    return observer;
+  }
+
   function bandSvg(p) {
     const hasBand = Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) && p.probLow <= p.probHigh;
     const lo = +p.probLow || 0, hi = +p.probHigh || 0, mid = p.midpoint == null ? (lo + hi) / 2 : +p.midpoint;
     const mkt = p.market && p.market.yesPrice != null ? +p.market.yesPrice : null;
     const left = Math.max(0, Math.min(100, lo));
     const width = Math.max(Math.max(0, Math.min(100, hi)) - left, 0.8);
-    const label = `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
+    const from = changes?.moved.get(p.id)?.from;
+    const label = from ? `Band ${lo} to ${hi} percent, moved since your last visit from ${from[0]} to ${from[1]}`
+      : `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
     return `<div class="band" role="img" aria-label="${esc(label)}">
       <div class="band-track">
         ${hasBand ? `<div class="band-range" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></div>` : ""}
+        ${from ? `<div class="pd-previous" aria-hidden="true" style="left:${from[0]}%;width:${from[1] - from[0]}%"></div>` : ""}
         <div class="band-mid" style="left:${Math.max(0, Math.min(100, mid)).toFixed(2)}%"></div>
         ${mkt != null ? `<div class="band-mkt" style="left:${Math.max(0, Math.min(100, mkt)).toFixed(2)}%"></div>` : ""}
       </div>
@@ -502,6 +614,7 @@
     const gapCls = gap == null ? "" : Math.abs(gap) < 0.05 ? "" : gap > 0 ? "ok" : "fail";
     const due = dayDiff(p.staleAfter);
     const hist = p.history || [];
+    const mark = changeMark(p);
     const marketLine = m && m.yesPrice != null
       ? `Market <b>${fmtP(m.yesPrice)}</b>${gap != null ? ` <span class="gap ${gapCls}">${esc(fmtPts(gap))} pts</span>` : ""} · ${m.insideBand ? "inside the band" : "outside the band"}`
       : `<span class="jk-na">No data</span> · no liquid market`;
@@ -512,12 +625,13 @@
         <span class="q">${esc(p.question)}</span>
         <span class="c jk-opt">${confBars(p.confidence)}</span>
         <span class="r pd-row-figure" data-forecast-figure="list">${fmtP(p.midpoint)}</span>
+        ${mark}
       </summary>
       <div class="fc-body">
         <p class="prob-line">${Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) ? `Band <b>${fmtP(p.probLow)}–${fmtP(p.probHigh)}</b>` : "Interval unavailable"} · midpoint <b>${fmtP(p.midpoint)}</b> · ${marketLine}</p>
         ${bandSvg(p)}
         <p class="summary">${esc(p.summary)}</p>
-        <p class="meta">${confBars(p.confidence)}
+        <p class="meta">${mark}${confBars(p.confidence)}
           <span>${esc(p.domain)}</span>
           <span title="${esc(countdown(p.horizon))}">${esc(fmtDate(p.horizon))} · ${esc(countdown(p.horizon))}</span>
           <span>Reviewed ${esc(fmtShort(p.lastReviewed))}</span>
@@ -531,7 +645,7 @@
         <details><summary>Sources <span class="cnt">${(p.sources || []).length}</span></summary><div class="dbody"><ul class="srcs">
           ${(p.sources || []).map((s) => `<li><span><a class="pub" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.publisher)}</a>${s.date ? `<span class="dt">${esc(s.date)}</span>` : ""}</span>${s.note ? `<span class="note">${esc(s.note)}</span>` : ""}</li>`).join("")}
         </ul></div></details>
-        <details><summary>Band history <span class="cnt">${hist.length}</span></summary><div class="dbody"><ul class="hist">
+        <details class="pd-history"><summary>Band history <span class="cnt">${hist.length}</span></summary><div class="dbody"><ul class="hist">
           ${hist.slice().reverse().map((h) => `<li><div class="hd"><span class="dt">${esc(fmtShort(h.date))}</span> ${h.from ? `${fmtP(h.from[0])}–${fmtP(h.from[1])} → ` : ""}<b>${h.to ? `${fmtP(h.to[0])}–${fmtP(h.to[1])}` : "Interval unavailable"}</b></div>${h.reason ? `<div class="why">${esc(h.reason)}</div>` : ""}</li>`).join("")}
         </ul></div></details>
       </div>
@@ -568,9 +682,12 @@
       grid.innerHTML = list.length ? list.map(forecast).join("") : `<p class="jk-note empty-note">No forecasts match these filters.</p>`;
       return;
     }
+    const group = $("#forecastFigures");
+    if (changes?.moved.size) group.dataset.jkFigureScale = "auto-percent";
     const ids = new Set(list.map((p) => p.id));
     forecastRows.forEach((entry, id) => {
       if (ids.has(id)) return;
+      entry.observer?.disconnect();
       entry.row.remove(); entry.cell.remove();
       entry.figures.forEach((figure) => figure.destroy());
       forecastRows.delete(id);
@@ -596,9 +713,23 @@
         hosts.forEach((host) => {
           host.textContent = "";
           entry.figures.push(window.PredictieFigure.init(host, p));
+          const move = changes?.moved.get(p.id);
+          if (move && host.dataset.forecastFigure === "list") entry.observer = outlineSummary(host, move.from);
         });
       }
     });
+    // A saved band can lie outside today's auto-scale. Widen it only as needed
+    // and use the vendor's fixed-scale mode until the next filter or sort.
+    if (list.length && changes?.moved.size) {
+      const [low, high] = group._jkFigureScale;
+      const bounds = list.flatMap((p) => changes.moved.get(p.id)?.from || []);
+      const min = Math.min(low, ...bounds), max = Math.max(high, ...bounds);
+      if (min < low || max > high) {
+        group._jkFigureScale = [Math.floor(min / 10) * 10, Math.ceil(max / 10) * 10];
+        group.dataset.jkFigureScale = JSON.stringify(group._jkFigureScale);
+        list.forEach((p) => forecastRows.get(p.id).figures.forEach((figure) => figure.update(p)));
+      }
+    }
     if (!list.length) {
       grid.innerHTML = `<p class="jk-note empty-note">No forecasts match these filters.</p>`;
       $("#forecastScale").textContent = "Shared scale unavailable";
@@ -607,6 +738,7 @@
 
   function renderOpen() {
     const list = visibleList();
+    if (changes) $(".pd-since").innerHTML = sentence(changes, new Date(), list);
     const total = DATA.predictions.length;
     const mean = meanOf(list);
     const bits = [];
@@ -649,9 +781,9 @@
     }
     $("#resolvedMeta").textContent = `${R.length} resolved${mean != null ? ` · mean Brier ${mean.toFixed(3)}` : ""}`;
     $("#resolved").innerHTML = `<ul class="jk-rows rows-res">
-      ${R.map((r) => `<li>
+      ${R.map((r) => `<li id="f-${esc(r.id)}">
         <span class="c-q">${esc(r.question)}</span>
-        <span class="c-out ${outcomeClass(r.outcome)}">${esc(r.outcome || String(r.status || "").replace("Resolved-", ""))}</span>
+        <span class="c-out ${outcomeClass(r.outcome)}">${esc(r.outcome || String(r.status || "").replace("Resolved-", ""))}${changes?.resolved.has(r.id) ? ' <span class="pd-change">new</span>' : ""}</span>
         <span class="c-brier r">${r.brier != null ? Number(r.brier).toFixed(3) : "—"}</span>
         <span class="c-dom m jk-opt">${dot(r.domain)}${esc(r.domain)}</span>
         <span class="c-band p jk-opt">${fmtP(r.probLow)}–${fmtP(r.probHigh)}</span>
@@ -662,6 +794,29 @@
 
   function bind() {
     document.addEventListener("click", (e) => {
+      const moved = e.target.closest(".pd-moved");
+      if (moved) {
+        e.preventDefault();
+        const row = moved.closest(".fc");
+        const history = row.querySelector(".pd-history");
+        row.open = history.open = true;
+        history.querySelector("summary").focus();
+        history.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      const link = e.target.closest(".pd-since a");
+      if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        const id = link.getAttribute("href").slice(1);
+        if (!document.getElementById(id)) {
+          state.domain = state.conf = "All";
+          state.q = $("#q").value = "";
+          renderFilters(); renderOpen();
+        }
+        const row = document.getElementById(id);
+        if (row) {
+          if ("open" in row) row.open = true;
+          row.style.scrollMarginTop = scrollOffset() + "px";
+        }
+      }
       const d = e.target.closest("[data-domain]"); if (d) { state.domain = d.dataset.domain; renderFilters(); renderOpen(); }
       const c = e.target.closest("[data-conf]"); if (c) { state.conf = c.dataset.conf; renderFilters(); renderOpen(); }
       const j = e.target.closest("[data-jump]"); if (j) jump(j.dataset.jump);
@@ -718,6 +873,7 @@
     .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((d) => {
       DATA = d;
+      if (seen) changes = changesSince(d, seen);
       renderBook(); renderMarket(); renderFilters(); renderOpen(); renderResolved(); bind();
     })
     .catch((err) => {
