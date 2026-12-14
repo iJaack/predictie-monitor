@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-13T08:50:19+01:00",
+ "generatedAt": "2026-12-14T08:53:10+01:00",
  "timezone": "Europe/Rome",
  "counts": {
   "active": 21,
@@ -23,7 +23,7 @@
    "midpoint": 5.5,
    "horizon": "2026-12-15",
    "staleAfter": "2026-12-15",
-   "lastReviewed": "2026-12-13",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "sAVAX is BENQI's liquid-staked AVAX token and normally trades very close to its on-chain redemption value. This measures the risk of a meaningful depeg (more than 3%) before mid-December.",
    "triggers": [
@@ -72,13 +72,13 @@
    "question": "Will the ECB raise the deposit facility rate by exactly 25bp at its Dec 16–17, 2026 meeting?",
    "domain": "Macro",
    "status": "Active",
-   "confidence": "Medium",
-   "probLow": 85.0,
-   "probHigh": 97.0,
-   "midpoint": 91.0,
+   "confidence": "High",
+   "probLow": 91.0,
+   "probHigh": 99.0,
+   "midpoint": 95.0,
    "horizon": "2026-12-17",
-   "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "staleAfter": "2026-12-17",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Most economists expect the ECB to hike in December with euro-area inflation near 4%. This tracks whether it delivers exactly a 25bp increase on Dec 16–17.",
    "triggers": [
@@ -94,25 +94,25 @@
    "resolution": "Per Polymarket rules: resolves on the change in the ECB deposit facility rate announced at the December 2026 meeting (Dec 16–17) vs its level before the meeting, per the official ECB statement. This market (25 bps increase) is YES only for an increase that rounds to 25bp (changes <25bp round to 25bp; >25bp round to nearest 25bp, away from zero on ties). Hold, cut or 50bp+ hike = NO. Re-score immediately after the Oct 29 decision.",
    "market": {
     "venue": "Polymarket",
-    "name": "Will the ECB announce a 25 bps increase at the December 2026 meeting?",
+    "name": null,
     "url": "https://polymarket.com/event/ecb-interest-rates-december-2026/will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
-    "yesPrice": 96.8,
-    "asOf": "2026-11-16T09:00:00+01:00",
-    "gapPts": -5.8,
-    "insideBand": true
+    "yesPrice": 99.75,
+    "asOf": "2026-12-14T08:55:00+01:00",
+    "gapPts": -4.8,
+    "insideBand": false
    },
    "sources": [
     {
      "publisher": "Polymarket Gamma API",
-     "date": "Nov 16 2026",
-     "note": "'Will the ECB announce a 25 bps increase at the December 2026 meeting?' Yes 0.968 (bid 0.963 / ask 0.973, thin volume)",
+     "date": "Dec 14 2026",
+     "note": "Yes 0.9975 (bid 0.997 / ask 0.998, liquidity ~$85k)",
      "url": "https://polymarket.com/event/ecb-interest-rates-december-2026/will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting"
     },
     {
      "publisher": "Reuters poll via Investing.com",
-     "date": "Nov 12 2026",
-     "note": "all 71 economists expect a December hike to 2.75%; 25 of 71 see another in early 2027",
-     "url": "https://www.investing.com/news/economy-news/ecb-set-for-last-rate-hike-in-december-but-inflation-risks-keep-door-open-for-one-more-reuters-poll-5021053"
+     "date": "Dec 9 2026",
+     "note": "all 73 economists expect a 25bp hike to 2.75% on Dec 17; 38 of 73 see another in Q1 2027",
+     "url": "https://www.investing.com/news/economy-news/ecb-to-hike-rates-on-december-17-and-again-next-quarter-economists-say-reuters-poll-5076229"
     },
     {
      "publisher": "Investing.com",
@@ -183,7 +183,7 @@
    "midpoint": 5.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "AVAX has slipped to around $8.40. This asks whether it rallies to at least $13 at any point before year end, which would take a gain of more than 50%.",
    "triggers": [
@@ -312,7 +312,7 @@
    "midpoint": 10.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Aave is the largest crypto lending app. It held about $15.5B after a sharp drop on Oct 30, and this asks whether a crash cuts that below $10B on any day this year.",
    "triggers": [
@@ -411,7 +411,7 @@
    "midpoint": 1.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "BNB trades near $700 after the Binance hack. This asks whether it can rally more than 40% to $1,000 by year end.",
    "triggers": [
@@ -522,7 +522,7 @@
    "midpoint": 3.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Bitcoin is near $77k after a weak October and the Binance hack. This asks whether it can still reach $100k before the year ends.",
    "triggers": [
@@ -627,7 +627,7 @@
    "midpoint": 33.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-12",
+   "lastReviewed": "2026-12-14",
    "created": "2026-12-05",
    "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
@@ -714,7 +714,7 @@
    "midpoint": 2.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Ethena's USDe is a synthetic dollar backed by hedged crypto positions. This asks whether it loses its $1 peg badly, below $0.98 for a full day, before year end.",
    "triggers": [
@@ -783,7 +783,7 @@
    "midpoint": 3.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Ether trades near $2,230 after the Binance hack, well below its October levels. This asks whether a December network upgrade or a turn in ETF flows lifts it to $3,000 before year end.",
    "triggers": [
@@ -912,7 +912,7 @@
    "midpoint": 2.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-02",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Glamsterdam is Ethereum's next major upgrade, raising capacity roughly threefold. Its final public test, planned for Oct 26, was postponed with no new date, so this asks whether it can still reach mainnet in 2026.",
    "triggers": [
@@ -1033,7 +1033,7 @@
    "midpoint": 3.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Hyperliquid's token trades around $84 after topping out near $98 in late October. This asks whether it reaches $100 before year end.",
    "triggers": [
@@ -1186,7 +1186,7 @@
    "midpoint": 3.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Tanker traffic through the Strait of Hormuz has collapsed after repeated attacks on shipping. This asks whether transits recover to near-normal levels by year end.",
    "triggers": [
@@ -1285,7 +1285,7 @@
    "midpoint": 86.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-12",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -1426,7 +1426,7 @@
    "midpoint": 5.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Mojtaba Khamenei became Iran's de facto leader in March but has rarely been seen since. This asks whether he is removed, incapacitated or replaced by year end, a risk concentrated around possible renewed strikes after the US midterms.",
    "triggers": [
@@ -1525,7 +1525,7 @@
    "midpoint": 4.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -1600,7 +1600,7 @@
    "midpoint": 3.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Tether's supply has stalled around $183–190B since spring, a sign of little new money entering crypto. This asks whether it jumps to $200B by year end.",
    "triggers": [
@@ -1687,7 +1687,7 @@
    "midpoint": 4.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Uniswap's token now benefits from protocol fees that fund token burns, and briefly hit $10.94 in September. This asks whether it reaches $11 this year after falling back to about $7.",
    "triggers": [
@@ -1792,7 +1792,7 @@
    "midpoint": 6.5,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "This asks whether a general Russia–Ukraine ceasefire takes effect by year end and holds for at least ten days. Fighting and long-range strikes are currently intensifying.",
    "triggers": [
@@ -1861,7 +1861,7 @@
    "midpoint": 4.0,
    "horizon": "2026-12-31",
    "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-09",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "The Clarity Act would set the main US market-structure rules for crypto. It stalled in the Senate in September; this asks whether it still becomes law in 2026.",
    "triggers": [
