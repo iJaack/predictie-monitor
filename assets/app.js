@@ -86,12 +86,67 @@
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
   const dot = (domain) => `<i class="dot mk-${DKEY[domain] || "geo"}" aria-hidden="true"></i>`;
 
-  // "today" as a Rome calendar date (YYYY-MM-DD)
-  const romeToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  const dayDiff = (iso) => {
+  function readSeen() {
+    try {
+      const value = JSON.parse(window.localStorage.getItem("pd-seen"));
+      if (typeof value?.at === "string" && typeof value.gen === "string" && value.gen &&
+          /^\d{4}-\d\d-\d\dT/.test(value.at) && Date.parse(value.at) <= Date.now()) return value;
+    } catch { /* Storage may be disabled or contain invalid JSON. */ }
+    return null;
+  }
+
+  const seen = readSeen();
+  let changes = null;
+  function remember() {
+    if (!DATA?.generatedAt) return;
+    try {
+      window.localStorage.setItem("pd-seen", JSON.stringify({ at: new Date().toISOString(), gen: DATA.generatedAt }));
+    } catch { /* A visit never depends on writable storage. */ }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") remember();
+  });
+  window.addEventListener("pagehide", remember);
+
+  // Exported dates are calendar days. Convert only the visit instant to the
+  // book's zone, then compare YYYY-MM-DD strings strictly, including across DST.
+  const calendarDay = (instant, timeZone) => new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(instant);
+
+  function changesSince(data, at) {
+    const zone = data.timezone || TZ;
+    const day = calendarDay(new Date(at), zone);
+    const after = date => date > day;
+    const moved = new Map(), fresh = new Set(), resolved = new Set();
+    for (const p of data.predictions) {
+      if (after(p.created)) { fresh.add(p.id); continue; }
+      const moves = (p.history || []).filter(h => h.from != null && after(h.date));
+      if (!moves.length) continue;
+      const { from } = moves[0], { to, reason } = moves.at(-1);
+      if (to && (from[0] !== to[0] || from[1] !== to[1])) moved.set(p.id, { from, to, reason });
+    }
+    for (const r of data.resolved || []) if (after(r.resolvedOn)) resolved.add(r.id);
+    return { day, zone, moved, fresh, resolved };
+  }
+
+  function visitSentence({ day, zone, moved, fresh, resolved }, now = new Date()) {
+    const date = dayDiff(day, calendarDay(now, zone)) < -60 ? fmtDate(day) : fmtShort(day);
+    const parts = [];
+    function part(items, label) {
+      if (items.size) parts.push(`<a href="#${esc(items.keys().next().value)}">${items.size} ${label}</a>`);
+    }
+    part(moved, moved.size === 1 ? "band moved" : "bands moved");
+    part(fresh, "new");
+    part(resolved, "resolved");
+    return parts.length ? `since ${date}: ${parts.join(" · ")}` : `nothing changed since ${date}`;
+  }
+  if (typeof module === "object" && module.exports) module.exports = { seen, changesSince, visitSentence, visitMark };
+
+  const dayDiff = (iso, today = calendarDay(new Date(), TZ)) => {
     if (!iso) return null;
-    const a = Date.UTC(...romeToday().split("-").map((n, i) => (i === 1 ? n - 1 : +n)));
-    const b = Date.UTC(...iso.split("-").map((n, i) => (i === 1 ? n - 1 : +n)));
+    const a = Date.parse(today + "T12:00:00Z");
+    const b = Date.parse(iso + "T12:00:00Z");
     return Math.round((b - a) / 86400000);
   };
   const fmtDate = (iso) => (iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—");
@@ -258,6 +313,7 @@
     const mean = meanOf(P);
     setFigure("#nActive", String(P.length), { unit: "active" });
     $("#cmpActive").innerHTML = `updated <b>${esc(fmtStamp(DATA.generatedAt))}</b> · <b>${DATA.counts.resolved || 0}</b> resolved${mean != null ? ` · mean midpoint <b>${fmtP(mean)}</b>` : ""} · ${due ? `<b>${due}</b> due for review` : "none due for review"}`;
+    if (changes) $("#cmpActive").innerHTML += `<span class="visit">${visitSentence(changes)}</span>`;
     setFigure("#nSoon", String(soon.length), { unit: "soon" });
     $("#cmpSoon").innerHTML = soon[0]
       ? `next <b>${esc(fmtShort(soon[0].horizon))}</b> · ${esc(countdown(soon[0].horizon))}`
@@ -464,16 +520,56 @@
     return `<span class="conf" title="Confidence: ${esc(c)}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}<span>${esc(c || "—")}</span></span>`;
   }
 
+  function visitMark(id, diff) {
+    if (diff?.fresh.has(id)) return '<span class="visit-mark">new</span>';
+    const move = diff?.moved.get(id);
+    if (!move) return "";
+    const word = move.reason?.trim() ? '<button type="button" class="visit-history">moved</button>' : "moved";
+    return `<span class="visit-mark">${word} ${esc(move.from.join("–"))} → ${esc(move.to.join("–"))}</span>`;
+  }
+
+  // The compact figures share a vertical scale. Follow vendor redraws without
+  // changing their scale, current interval or history path.
+  function previousInterval(host, from) {
+    const svg = host.querySelector(".jk-figure-spark");
+    const outline = document.createElement("span");
+    outline.className = "band-previous";
+    outline.setAttribute("aria-hidden", "true");
+    svg.parentElement.appendChild(outline);
+    function sync() {
+      if (!host.isConnected) return;
+      const band = svg.querySelector(".jk-figure-band");
+      if (!band) { outline.hidden = true; return; }
+      const [low, high] = host.closest("[data-jk-figure-scale]")._jkFigureScale;
+      const pad = Number(band.getAttribute("x"));
+      const { width, height } = svg.viewBox.baseVal;
+      const y = v => pad + (high - Math.max(low, Math.min(high, v))) / (high - low) * (height - 2 * pad);
+      const top = y(from[1]), bottom = y(from[0]);
+      outline.hidden = bottom <= top;
+      outline.style.left = svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + pad + "px";
+      outline.style.width = width - 2 * pad + "px";
+      outline.style.top = `calc(50% + ${top - height / 2}px)`;
+      outline.style.height = Math.max(2, bottom - top) + "px";
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(svg, { childList: true });
+    sync();
+    return observer;
+  }
+
   function bandSvg(p) {
     const hasBand = Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) && p.probLow <= p.probHigh;
     const lo = +p.probLow || 0, hi = +p.probHigh || 0, mid = p.midpoint == null ? (lo + hi) / 2 : +p.midpoint;
     const mkt = p.market && p.market.yesPrice != null ? +p.market.yesPrice : null;
     const left = Math.max(0, Math.min(100, lo));
     const width = Math.max(Math.max(0, Math.min(100, hi)) - left, 0.8);
-    const label = `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
+    const from = changes?.moved.get(p.id)?.from;
+    const label = from ? `Band ${lo} to ${hi} percent, moved since your last visit from ${from[0]} to ${from[1]}`
+      : `${hasBand ? `Band ${fmtP(lo)} to ${fmtP(hi)}` : "Interval unavailable"}, midpoint ${fmtP(mid)}${mkt != null ? `, market ${fmtP(mkt)}` : ""}`;
     return `<div class="band" role="img" aria-label="${esc(label)}">
       <div class="band-track">
         ${hasBand ? `<div class="band-range" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></div>` : ""}
+        ${from ? `<div class="band-previous" aria-hidden="true" style="left:${+from[0]}%;width:${from[1] - from[0]}%"></div>` : ""}
         <div class="band-mid" style="left:${Math.max(0, Math.min(100, mid)).toFixed(2)}%"></div>
         ${mkt != null ? `<div class="band-mkt" style="left:${Math.max(0, Math.min(100, mkt)).toFixed(2)}%"></div>` : ""}
       </div>
@@ -506,12 +602,13 @@
       ? `Market <b>${fmtP(m.yesPrice)}</b>${gap != null ? ` <span class="gap ${gapCls}">${esc(fmtPts(gap))} pts</span>` : ""} · ${m.insideBand ? "inside the band" : "outside the band"}`
       : `<span class="jk-na">No data</span> · no liquid market`;
     return `<details class="fc" id="f-${esc(p.id)}">
-      <summary class="fc-line">
+      <summary class="fc-line" id="${esc(p.id)}">
         <span class="t"><i class="chev" aria-hidden="true"></i>${esc(fmtShort(p.horizon))}</span>
         <span class="m jk-opt">${dot(p.domain)}${esc(p.domain)}</span>
         <span class="q">${esc(p.question)}</span>
         <span class="c jk-opt">${confBars(p.confidence)}</span>
         <span class="r pd-row-figure" data-forecast-figure="list">${fmtP(p.midpoint)}</span>
+        ${visitMark(p.id, changes)}
       </summary>
       <div class="fc-body">
         <p class="prob-line">${Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) ? `Band <b>${fmtP(p.probLow)}–${fmtP(p.probHigh)}</b>` : "Interval unavailable"} · midpoint <b>${fmtP(p.midpoint)}</b> · ${marketLine}</p>
@@ -571,6 +668,7 @@
     const ids = new Set(list.map((p) => p.id));
     forecastRows.forEach((entry, id) => {
       if (ids.has(id)) return;
+      entry.outlines.forEach(observer => observer.disconnect());
       entry.row.remove(); entry.cell.remove();
       entry.figures.forEach((figure) => figure.destroy());
       forecastRows.delete(id);
@@ -583,7 +681,7 @@
         holder.innerHTML = forecast(p);
         const cell = document.createElement("div");
         cell.dataset.forecastFigure = "grid";
-        entry = { row: holder.firstElementChild, cell, figures: [] };
+        entry = { row: holder.firstElementChild, cell, figures: [], outlines: [] };
         forecastRows.set(p.id, entry);
       }
       grid.appendChild(entry.row); overview.appendChild(entry.cell);
@@ -596,6 +694,8 @@
         hosts.forEach((host) => {
           host.textContent = "";
           entry.figures.push(window.PredictieFigure.init(host, p));
+          const move = changes?.moved.get(p.id);
+          if (move) entry.outlines.push(previousInterval(host, move.from));
         });
       }
     });
@@ -649,9 +749,9 @@
     }
     $("#resolvedMeta").textContent = `${R.length} resolved${mean != null ? ` · mean Brier ${mean.toFixed(3)}` : ""}`;
     $("#resolved").innerHTML = `<ul class="jk-rows rows-res">
-      ${R.map((r) => `<li>
+      ${R.map((r) => `<li id="${esc(r.id)}">
         <span class="c-q">${esc(r.question)}</span>
-        <span class="c-out ${outcomeClass(r.outcome)}">${esc(r.outcome || String(r.status || "").replace("Resolved-", ""))}</span>
+        <span class="c-out ${outcomeClass(r.outcome)}">${esc(r.outcome || String(r.status || "").replace("Resolved-", ""))}${changes?.resolved.has(r.id) ? ' <span class="visit-mark">new</span>' : ""}</span>
         <span class="c-brier r">${r.brier != null ? Number(r.brier).toFixed(3) : "—"}</span>
         <span class="c-dom m jk-opt">${dot(r.domain)}${esc(r.domain)}</span>
         <span class="c-band p jk-opt">${fmtP(r.probLow)}–${fmtP(r.probHigh)}</span>
@@ -662,6 +762,19 @@
 
   function bind() {
     document.addEventListener("click", (e) => {
+      const history = e.target.closest(".visit-history");
+      if (history) {
+        e.preventDefault();
+        const row = history.closest(".fc");
+        row.open = true;
+        const detail = row.querySelector(".hist").closest("details");
+        detail.open = true;
+        detail.querySelector("summary").focus();
+      }
+      const link = e.target.closest(".visit a");
+      if (link && !document.getElementById(link.hash.slice(1))) {
+        clearFilters();
+      }
       const d = e.target.closest("[data-domain]"); if (d) { state.domain = d.dataset.domain; renderFilters(); renderOpen(); }
       const c = e.target.closest("[data-conf]"); if (c) { state.conf = c.dataset.conf; renderFilters(); renderOpen(); }
       const j = e.target.closest("[data-jump]"); if (j) jump(j.dataset.jump);
@@ -675,10 +788,14 @@
     return top ? Math.ceil(top.getBoundingClientRect().bottom + 12) : 84;
   }
 
-  function jump(id) {
+  function clearFilters() {
     state.domain = "All"; state.conf = "All"; state.q = "";
     const q = $("#q"); if (q) q.value = "";
     renderFilters(); renderOpen();
+  }
+
+  function jump(id) {
+    clearFilters();
     const el = document.getElementById("f-" + id);
     if (!el) return;
     if ("open" in el) el.open = true;
@@ -718,6 +835,7 @@
     .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((d) => {
       DATA = d;
+      if (seen) changes = changesSince({ ...d, predictions: sorted(d.predictions) }, seen.at);
       renderBook(); renderMarket(); renderFilters(); renderOpen(); renderResolved(); bind();
     })
     .catch((err) => {

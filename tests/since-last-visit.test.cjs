@@ -120,3 +120,16 @@ for (const [instant, day, count] of [
   ], resolved: [{ id: 'z', resolvedOn: day }] }, instant);
   assert.deepEqual([diff.moved.size, diff.fresh.size, diff.resolved.size], [count, count, count]);
 });
+
+test('the book timezone overrides Rome', () => {
+  const diff = changesSince({ ...data, timezone: 'America/New_York' }, '2024-12-10T00:30Z');
+  assert.equal(diff.moved.size, 1);
+});
+
+test('only the final reason makes moved a button', () => {
+  const { visitMark } = load();
+  assert.match(visitMark(row.id, active([move])), /<button[^>]*>moved<\/button> 38–52 → 44–58/);
+  const last = { ...move, from: move.to, to: [50, 64], reason: ' ' };
+  assert.equal(visitMark(row.id, active([move, last])), '<span class="visit-mark">moved 38–52 → 50–64</span>');
+  assert.equal(visitMark(row.id, active([move, { ...last, to: opening.to }])), '');
+});
