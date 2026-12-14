@@ -75,6 +75,24 @@ class ExportHistoryTest(unittest.TestCase):
             with self.subTest(day=day):
                 self.assertEqual(self.publish(f"2026-01-{day}T10:00+00:00"), expected)
 
+    def test_same_day_notes_complete_inferred_span(self):
+        opening = self.publish("2026-01-01T10:00+00:00")
+        self.row["Prob High"] = .4
+        self.publish("2026-01-04T10:00+00:00")
+        self.row["Calibration Notes"] = ("2026-01-02: Band .1–.2 → .1–.3. "
+                                         "2026-01-04: Band .1–.3 → .1–.4.")
+        history = self.publish("2026-01-05T10:00+00:00")
+        self.assertEqual(history, opening + [
+            {"date": "2026-01-02", "from": [10, 20], "to": [10, 30], "reason": ""},
+            {"date": "2026-01-04", "from": [10, 30], "to": [10, 40], "reason": ""}])
+
+    def test_blank_note_preserves_published_reason(self):
+        self.row["Prob High"] = .3
+        self.row["Calibration Notes"] = "2026-01-02: Band .1–.2 → .1–.3. Clear sky."
+        previous = self.publish()
+        self.row["Calibration Notes"] = "2026-01-02: Band .1–.2 → .1–.3."
+        self.assertEqual(self.publish(), previous)
+
     def test_inferred_repeat_after_documented_reversal(self):
         self.row["Calibration Notes"] = ("2026-01-02: Band .1–.2 → .1–.3. "
                                          "2026-01-03: Band .1–.3 → .1–.2.")

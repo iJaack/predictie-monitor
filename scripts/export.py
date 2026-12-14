@@ -249,7 +249,8 @@ def merge_history(previous, parsed, band, today):
     # Keep the published opening instead, even when the first note arrives later.
     opening = previous[0] if previous and previous[0]["from"] is None else parsed[0]
     moves = {}
-    for source in (previous, parsed[1:]):
+    documented = set()
+    for source, is_note in ((previous, False), (parsed[1:], True)):
         occurrences = {}
         for entry in source:
             if entry["from"] is None:
@@ -257,7 +258,31 @@ def merge_history(previous, parsed, band, today):
             pair = tuple(entry["from"]), tuple(entry["to"])
             occurrences[pair] = occurrences.get(pair, 0) + 1
             # Match the nth note to the nth published move, preserving same-day order.
-            moves[pair, occurrences[pair]] = entry
+            key = pair, occurrences[pair]
+            if is_note or entry["reason"]:
+                documented.add(key)
+            if key in moves and not entry["reason"] and moves[key]["reason"]:
+                entry = dict(entry, reason=moves[key]["reason"])
+            moves[key] = entry
+
+    # Consider same-day notes before observations for evidence only. Keep the
+    # original stable order below when an observation leads into a day's notes.
+    starts = set()
+    end = None
+    for key in sorted(moves, key=lambda k: (moves[k]["date"] or "", k not in documented)):
+        entry = moves[key]
+        if key in documented and entry["date"]:
+            if entry["from"] != end:
+                starts.clear()
+            starts.add(tuple(entry["from"]))
+            end = entry["to"]
+        elif key not in documented and end == entry["to"] and tuple(entry["from"]) in starts:
+            # The continuous documented suffix already reached this observation.
+            del moves[key]
+        else:
+            # Do not reuse a chain across an unexplained move or a reversal.
+            starts.clear()
+            end = None
     history = sorted(moves.values(), key=lambda e: e["date"] or "")
     if not previous and history:
         opening["to"] = history[0]["from"]
