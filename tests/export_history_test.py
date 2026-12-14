@@ -112,6 +112,20 @@ class ExportHistoryTest(unittest.TestCase):
         self.assertEqual(self.publish("2026-01-05T10:00+00:00"), previous + [
             {"date": "2026-01-03", "from": [10, 30], "to": [10, 40], "reason": "New evidence."}])
 
+    def test_partial_note_on_repeated_transition(self):
+        opening = self.publish("2026-01-01T10:00+00:00")
+        for day, high in (("02", .3), ("03", .2), ("04", .3)):
+            self.row["Prob High"] = high
+            self.publish(f"2026-01-{day}T10:00+00:00")
+
+        self.row["Calibration Notes"] = "2026-01-04: Band .1–.2 → .1–.3. Late note."
+        expected = opening + [
+            {"date": "2026-01-02", "from": [10, 20], "to": [10, 30], "reason": ""},
+            {"date": "2026-01-03", "from": [10, 30], "to": [10, 20], "reason": ""},
+            {"date": "2026-01-04", "from": [10, 20], "to": [10, 30], "reason": "Late note."}]
+        self.assertEqual(self.publish("2026-01-05T10:00+00:00"), expected)
+        self.assertEqual(self.publish("2026-01-06T10:00+00:00"), expected)
+
     def test_repeated_transition(self):
         a, b = [10, 20], [10, 30]
         previous = [{"date": "2026-01-01", "from": None, "to": a, "reason": "Forecast opened."},

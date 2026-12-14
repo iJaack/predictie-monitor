@@ -255,10 +255,11 @@ def merge_history(previous, parsed, band, today):
         for entry in source:
             if entry["from"] is None:
                 continue
-            pair = tuple(entry["from"]), tuple(entry["to"])
-            occurrences[pair] = occurrences.get(pair, 0) + 1
-            # Match the nth note to the nth published move, preserving same-day order.
-            key = pair, occurrences[pair]
+            # Notes may skip earlier repeats. Only count ties within a day.
+            # Backdated notes supersede later observations via the chain below.
+            move = entry["date"], tuple(entry["from"]), tuple(entry["to"])
+            occurrences[move] = occurrences.get(move, 0) + 1
+            key = move, occurrences[move]
             if is_note or entry["reason"]:
                 documented.add(key)
             if key in moves and not entry["reason"] and moves[key]["reason"]:
