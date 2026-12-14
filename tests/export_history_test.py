@@ -60,6 +60,40 @@ class ExportHistoryTest(unittest.TestCase):
         self.assertEqual(history[1]["date"], "2026-02-01")
         self.assertEqual(history[1]["reason"], "Blue sky.")
 
+    def test_late_notes_replace_inferred_span(self):
+        opening = self.publish("2026-01-01T10:00+00:00")
+        self.row["Prob High"] = .4
+        inferred = self.publish("2026-01-04T10:00+00:00")
+        self.assertEqual(inferred, opening + [
+            {"date": "2026-01-04", "from": [10, 20], "to": [10, 40], "reason": ""}])
+        self.row["Calibration Notes"] = ("2026-01-02: Band .1–.2 → .1–.3. First rise. "
+                                         "2026-01-03: Band .1–.3 → .1–.4. Second rise.")
+        expected = opening + [
+            {"date": "2026-01-02", "from": [10, 20], "to": [10, 30], "reason": "First rise."},
+            {"date": "2026-01-03", "from": [10, 30], "to": [10, 40], "reason": "Second rise."}]
+        for day in ("05", "06", "07"):
+            with self.subTest(day=day):
+                self.assertEqual(self.publish(f"2026-01-{day}T10:00+00:00"), expected)
+
+    def test_inferred_repeat_after_documented_reversal(self):
+        self.row["Calibration Notes"] = ("2026-01-02: Band .1–.2 → .1–.3. "
+                                         "2026-01-03: Band .1–.3 → .1–.2.")
+        documented = self.publish("2026-01-03T10:00+00:00")
+        self.row["Prob High"] = .3
+        expected = documented + [
+            {"date": "2026-01-04", "from": [10, 20], "to": [10, 30], "reason": ""}]
+        self.assertEqual(self.publish("2026-01-04T10:00+00:00"), expected)
+        self.assertEqual(self.publish("2026-01-05T10:00+00:00"), expected)
+
+    def test_unexplained_inference_before_notes_survives(self):
+        self.publish("2026-01-01T10:00+00:00")
+        self.row["Prob High"] = .3
+        previous = self.publish("2026-01-02T10:00+00:00")
+        self.row["Calibration Notes"] = "2026-01-03: Band .1–.3 → .1–.4. New evidence."
+        self.row["Prob High"] = .4
+        self.assertEqual(self.publish("2026-01-05T10:00+00:00"), previous + [
+            {"date": "2026-01-03", "from": [10, 30], "to": [10, 40], "reason": "New evidence."}])
+
     def test_repeated_transition(self):
         a, b = [10, 20], [10, 30]
         previous = [{"date": "2026-01-01", "from": None, "to": a, "reason": "Forecast opened."},
