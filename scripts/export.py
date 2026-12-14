@@ -249,10 +249,15 @@ def merge_history(previous, parsed, band, today):
     # Keep the published opening instead, even when the first note arrives later.
     opening = previous[0] if previous and previous[0]["from"] is None else parsed[0]
     moves = {}
-    for entry in previous + parsed[1:]:
-        if entry["from"] is not None:
-            # Replacing a published move keeps its position among same-day moves.
-            moves[tuple(entry["from"]), tuple(entry["to"])] = entry
+    for source in (previous, parsed[1:]):
+        occurrences = {}
+        for entry in source:
+            if entry["from"] is None:
+                continue
+            pair = tuple(entry["from"]), tuple(entry["to"])
+            occurrences[pair] = occurrences.get(pair, 0) + 1
+            # Match the nth note to the nth published move, preserving same-day order.
+            moves[pair, occurrences[pair]] = entry
     history = sorted(moves.values(), key=lambda e: e["date"] or "")
     if not previous and history:
         opening["to"] = history[0]["from"]
