@@ -400,8 +400,6 @@ html[data-theme="dark"] .jk-figure{--jk-figure-band:rgba(233,228,218,.08)}
 .fc-line>.visit-mark{grid-column:2/-1;justify-self:start;overflow:visible}
 .fc-line,.rows-res li{scroll-margin-top:var(--jk-top-clearance)}
 .band-previous{position:absolute;box-sizing:border-box;top:5px;height:18px;border:1px dashed var(--jk-ink);opacity:.4;border-radius:6px;pointer-events:none}
-.jk-figure-history:has(.band-previous){position:relative}
-.jk-figure-history .band-previous{border-radius:0}
 @media (max-width:599px){
   .visit{max-width:28ch;text-wrap:balance}
 }

@@ -139,7 +139,7 @@
     part(moved, moved.size === 1 ? "band moved" : "bands moved");
     part(fresh, "new");
     part(resolved, "resolved");
-    return parts.length ? `since ${date}: ${parts.join(" · ")}` : `nothing changed since ${date}`;
+    return parts.length ? `since ${date}: ${parts.join('<span aria-hidden="true">\u00a0·</span> ')}` : `nothing changed since ${date}`;
   }
   if (typeof module === "object" && module.exports) module.exports = { seen, changesSince, visitSentence, visitMark };
 
@@ -528,35 +528,6 @@
     return `<span class="visit-mark">${word} ${esc(move.from.join("–"))} → ${esc(move.to.join("–"))}</span>`;
   }
 
-  // The compact figures share a vertical scale. Follow vendor redraws without
-  // changing their scale, current interval or history path.
-  function previousInterval(host, from) {
-    const svg = host.querySelector(".jk-figure-spark");
-    const outline = document.createElement("span");
-    outline.className = "band-previous";
-    outline.setAttribute("aria-hidden", "true");
-    svg.parentElement.appendChild(outline);
-    function sync() {
-      if (!host.isConnected) return;
-      const band = svg.querySelector(".jk-figure-band");
-      if (!band) { outline.hidden = true; return; }
-      const [low, high] = host.closest("[data-jk-figure-scale]")._jkFigureScale;
-      const pad = Number(band.getAttribute("x"));
-      const { width, height } = svg.viewBox.baseVal;
-      const y = v => pad + (high - Math.max(low, Math.min(high, v))) / (high - low) * (height - 2 * pad);
-      const top = y(from[1]), bottom = y(from[0]);
-      outline.hidden = bottom <= top;
-      outline.style.left = svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + pad + "px";
-      outline.style.width = width - 2 * pad + "px";
-      outline.style.top = `calc(50% + ${top - height / 2}px)`;
-      outline.style.height = Math.max(2, bottom - top) + "px";
-    }
-    const observer = new MutationObserver(sync);
-    observer.observe(svg, { childList: true });
-    sync();
-    return observer;
-  }
-
   function bandSvg(p) {
     const hasBand = Number.isFinite(p.probLow) && Number.isFinite(p.probHigh) && p.probLow <= p.probHigh;
     const lo = +p.probLow || 0, hi = +p.probHigh || 0, mid = p.midpoint == null ? (lo + hi) / 2 : +p.midpoint;
@@ -668,7 +639,6 @@
     const ids = new Set(list.map((p) => p.id));
     forecastRows.forEach((entry, id) => {
       if (ids.has(id)) return;
-      entry.outlines.forEach(observer => observer.disconnect());
       entry.row.remove(); entry.cell.remove();
       entry.figures.forEach((figure) => figure.destroy());
       forecastRows.delete(id);
@@ -681,7 +651,7 @@
         holder.innerHTML = forecast(p);
         const cell = document.createElement("div");
         cell.dataset.forecastFigure = "grid";
-        entry = { row: holder.firstElementChild, cell, figures: [], outlines: [] };
+        entry = { row: holder.firstElementChild, cell, figures: [] };
         forecastRows.set(p.id, entry);
       }
       grid.appendChild(entry.row); overview.appendChild(entry.cell);
@@ -694,8 +664,6 @@
         hosts.forEach((host) => {
           host.textContent = "";
           entry.figures.push(window.PredictieFigure.init(host, p));
-          const move = changes?.moved.get(p.id);
-          if (move) entry.outlines.push(previousInterval(host, move.from));
         });
       }
     });
