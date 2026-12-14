@@ -22,7 +22,7 @@ function load(raw, blocked, loaded = false) {
     getItem(key) { reads.push(key); if (blocked === 'get') throw Error(); return raw; },
     setItem(key, value) { if (blocked === 'set') throw Error(); writes.push([key, JSON.parse(value)]); }
   } };
-  const script = source.replace('module.exports = {', 'module.exports = { renderForecastFigures,');
+  const script = source.replace('module.exports = {', 'module.exports = { bandSvg, renderForecastFigures,');
   vm.runInNewContext(script, { module, window, document, addEventListener: on,
     MutationObserver: class { observe() {} },
     fetch: () => loaded ? Promise.resolve({ ok: true, json: () => data }) : new Promise(() => {}) });
@@ -139,6 +139,17 @@ test('only the final reason makes moved a button', () => {
 test('each decorative separator stays with the preceding link', () => {
   const html = visitSentence(changesSince(data, at));
   assert.equal(html.match(/<\/a><span aria-hidden="true">\u00a0·<\/span> <a /g)?.length, 2);
+});
+
+test('a moved forecast announces its current band only when available', async () => {
+  const app = load(JSON.stringify({ at, gen: 'older' }), null, true);
+  await new Promise(setImmediate);
+  const label = (probLow, probHigh) =>
+    app.bandSvg({ ...row, probLow, probHigh }).match(/aria-label="([^"]*)"/)[1];
+  assert.equal(label(44, 58), 'Band 44 to 58 percent, moved since your last visit from 38 to 52');
+  const unavailable = label(null, null);
+  assert.match(unavailable, /Interval unavailable/);
+  assert.doesNotMatch(unavailable, /Band 0 to 0/);
 });
 
 test('only the detail band shows the previous interval on a moved forecast', async () => {
