@@ -1,197 +1,17 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-03T08:53:03+01:00",
+ "generatedAt": "2026-12-15T16:36:27+01:00",
  "timezone": "Europe/Rome",
  "counts": {
-  "active": 22,
-  "resolved": 32,
+  "active": 21,
+  "resolved": 37,
   "byDomain": {
-   "Macro": 4,
    "Crypto": 14,
+   "Macro": 3,
    "Geopolitics": 4
   }
  },
  "predictions": [
-  {
-   "id": "f464f0a00b",
-   "question": "Will the FOMC raise the fed funds target range by 50bp or more at its Dec 8–9, 2026 meeting?",
-   "domain": "Macro",
-   "status": "Active",
-   "confidence": "Low",
-   "probLow": 1.0,
-   "probHigh": 5.0,
-   "midpoint": 3.0,
-   "horizon": "2026-12-09",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
-   "created": "2026-11-11",
-   "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
-   "triggers": [
-    {
-     "label": "Toward yes",
-     "text": "more FOMC voters beyond Waller openly backing 50bp; hot November CPI or PPI; strong November payrolls (Dec 4); inflation expectations un-anchoring in Michigan/NY Fed surveys; Fed leadership signalling a credibility-driven larger step."
-    },
-    {
-     "label": "Toward no",
-     "text": "Powell/Fed leadership pushing back on 50bp; softer November data; renewed equity/credit stress (as in the early-November tech rout); an Iran deal pulling energy prices down."
-    }
-   ],
-   "resolution": "Resolves Yes if the FOMC statement after the Dec 8–9, 2026 meeting raises the upper bound of the fed funds target range by 50bp or more versus its pre-meeting level (Polymarket rules: changes rounded up to the nearest 25bp). Resolves No on any smaller hike, hold or cut. Resolution source: FOMC statement / federalreserve.gov.",
-   "market": {
-    "venue": "Polymarket",
-    "name": "Fed decision in December",
-    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-    "yesPrice": 1.95,
-    "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": 1.1,
-    "insideBand": true
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 21 2026",
-     "note": "'Fed decision in December' 50+ bps increase Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k), live",
-     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
-    },
-    {
-     "publisher": "NBD",
-     "date": "Nov 20 2026",
-     "note": "December 25bp hike 96.4%, 50bp 3.6%",
-     "url": "https://www.nbd.com.cn/articles/2026-11-20/4653283.html"
-    },
-    {
-     "publisher": "CoinDesk",
-     "date": "Nov 20 2026",
-     "note": "Waller floated a 50bp hike earlier in the week; risk-off selloff across AI stocks and crypto",
-     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-11-11",
-     "from": null,
-     "to": [
-      1.0,
-      19.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-21",
-     "from": [
-      1.0,
-      19.0
-     ],
-     "to": [
-      1.0,
-      5.0
-     ],
-     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: even after Waller floated a 50bp move (CNBC, Nov 18) and the Oct minutes showed nearly all participants open to further hikes, CME FedWatch on Nov 20 priced 96.4% for 25bp and only 3.6% for 50bp in December (NBD/CME, Nov 20); the Nov 20 risk-off (Nasdaq 100 −5.5%, BTC < $60k) also argues against an outsized move. Midpoint 3% (≈1 pt above the market, near CME); half-width capped by distance to 0. Stale After → 2026-12-05 (after the Dec 4 jobs report)."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
-  {
-   "id": "ab9b34b2bd",
-   "question": "Will the FOMC raise the fed funds target range by at least 25bp at its Dec 8–9, 2026 meeting?",
-   "domain": "Macro",
-   "status": "Active",
-   "confidence": "High",
-   "probLow": 89.0,
-   "probHigh": 99.0,
-   "midpoint": 94.0,
-   "horizon": "2026-12-09",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
-   "created": "2026-10-16",
-   "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
-   "triggers": [
-    {
-     "label": "Toward hike",
-     "text": "Oct 28 statement/presser signalling more tightening; continued hot CPI/PPI (Sept PPI +6.3% y/y); Brent holding >$100; FedWatch December hike odds staying ≥85%."
-    },
-    {
-     "label": "Toward no hike",
-     "text": "an October hike that pulls the move forward, a sharp growth/labour slowdown, energy ceasefire or Middle East de-escalation pulling oil down, AI-credit stress (e.g. CoreWeave) tightening financial conditions."
-    }
-   ],
-   "resolution": "Resolves NO if the Dec 9 statement leaves the range unchanged or cuts. Note: if the Fed hikes on Oct 28 instead, December odds should be re-scored that day (pulled-forward move), not left stale.",
-   "market": {
-    "venue": "Polymarket",
-    "name": null,
-    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
-    "yesPrice": 85.5,
-    "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": 8.5,
-    "insideBand": false
-   },
-   "sources": [
-    {
-     "publisher": "Polymarket Gamma API",
-     "date": "Nov 11 2026",
-     "note": "Fed December 2026 decision market: +25bp Yes 0.855, +50bp+ Yes 0.097, no change 0.0385",
-     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
-    },
-    {
-     "publisher": "CNBC",
-     "date": "Nov 10 2026",
-     "note": "October CPI +0.4% m/m, core +0.3% (vs 0.3%/0.2% expected); Waller open to 50bp; FedWatch fully prices a December hike",
-     "url": "https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"
-    },
-    {
-     "publisher": "Investing.com",
-     "date": "Nov 10 2026",
-     "note": "CME FedWatch: 88.8% 25bp / 11.2% 50bp, no hold priced",
-     "url": "https://www.investing.com/news/economy-news/fed-rate-hike-odds-in-december-at-88-after-hot-cpi-cme-fedwatch-5017585"
-    },
-    {
-     "publisher": "Federal Reserve FOMC calendar",
-     "date": null,
-     "note": "Dec 8–9 meeting",
-     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-    }
-   ],
-   "history": [
-    {
-     "date": "2026-10-16",
-     "from": null,
-     "to": [
-      72.0,
-      85.0
-     ],
-     "reason": "Forecast opened."
-    },
-    {
-     "date": "2026-11-06",
-     "from": [
-      72.0,
-      85.0
-     ],
-     "to": [
-      54.0,
-      72.0
-     ],
-     "reason": "NEW INFORMATION: the Nov 5 AI/tech rout (Nasdaq -5.5%, S&P -4.4%, 2y yield -12bp) cut December hike pricing from ~80% to ~66% (CME FedWatch) and Reuters says markets no longer fully price the next hike until March. Rule: market anchor. Polymarket Fed +25bp Yes 0.665 (+50bp+ 0.0065; liquidity ~$465k, liquid), so P(>=25bp) ~0.672; shaded anchor logit(q)=0.75logit(0.672) = 0.63; midpoint 63% on the anchor. Half-width ~9 (widened gradually from 6.5 toward 15) because today's October payrolls (14:30 Rome) and Oct CPI can swing odds 10+ pts. Stale After stays 2026-11-13."
-    },
-    {
-     "date": "2026-11-07",
-     "from": [
-      54.0,
-      72.0
-     ],
-     "to": [
-      62.0,
-      80.0
-     ],
-     "reason": "NEW INFORMATION: October payrolls (Nov 6) +165k vs +65k consensus, unemployment 4.1% (from 4.2%), AHE +0.4%, Aug–Sep revised up +84k; Reuters says futures moved December +25bp odds to ~80% from ~75%; 10y ~4.88%. Rule: market anchor. Polymarket Fed December +25bp Yes 0.765 (+50bp+ 0.0065; liquidity ~$776k), so P(>=25bp) ~0.77; shaded anchor logit(q)=0.75logit(0.77) = 0.71; midpoint 71% on the anchor; half-width 9 kept (October CPI still ahead). Stale After stays 2026-11-13."
-    }
-   ],
-   "outcome": null,
-   "brier": null,
-   "resolvedOn": null
-  },
   {
    "id": "3bd3b3efcb",
    "question": "Will BENQI sAVAX trade more than 3% below its on-chain redemption rate on any CoinGecko daily data point between Oct 19 and Dec 15, 2026?",
@@ -202,8 +22,8 @@
    "probHigh": 10.0,
    "midpoint": 5.5,
    "horizon": "2026-12-15",
-   "staleAfter": "2026-12-07",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-15",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "sAVAX is BENQI's liquid-staked AVAX token and normally trades very close to its on-chain redemption value. This measures the risk of a meaningful depeg (more than 3%) before mid-December.",
    "triggers": [
@@ -252,13 +72,13 @@
    "question": "Will the ECB raise the deposit facility rate by exactly 25bp at its Dec 16–17, 2026 meeting?",
    "domain": "Macro",
    "status": "Active",
-   "confidence": "Medium",
-   "probLow": 85.0,
-   "probHigh": 97.0,
-   "midpoint": 91.0,
+   "confidence": "High",
+   "probLow": 91.0,
+   "probHigh": 99.0,
+   "midpoint": 95.0,
    "horizon": "2026-12-17",
-   "staleAfter": "2026-12-11",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-17",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Most economists expect the ECB to hike in December with euro-area inflation near 4%. This tracks whether it delivers exactly a 25bp increase on Dec 16–17.",
    "triggers": [
@@ -274,25 +94,25 @@
    "resolution": "Per Polymarket rules: resolves on the change in the ECB deposit facility rate announced at the December 2026 meeting (Dec 16–17) vs its level before the meeting, per the official ECB statement. This market (25 bps increase) is YES only for an increase that rounds to 25bp (changes <25bp round to 25bp; >25bp round to nearest 25bp, away from zero on ties). Hold, cut or 50bp+ hike = NO. Re-score immediately after the Oct 29 decision.",
    "market": {
     "venue": "Polymarket",
-    "name": "Will the ECB announce a 25 bps increase at the December 2026 meeting?",
+    "name": null,
     "url": "https://polymarket.com/event/ecb-interest-rates-december-2026/will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
-    "yesPrice": 96.8,
-    "asOf": "2026-11-16T09:00:00+01:00",
-    "gapPts": -5.8,
-    "insideBand": true
+    "yesPrice": 99.75,
+    "asOf": "2026-12-14T08:55:00+01:00",
+    "gapPts": -4.8,
+    "insideBand": false
    },
    "sources": [
     {
      "publisher": "Polymarket Gamma API",
-     "date": "Nov 16 2026",
-     "note": "'Will the ECB announce a 25 bps increase at the December 2026 meeting?' Yes 0.968 (bid 0.963 / ask 0.973, thin volume)",
+     "date": "Dec 14 2026",
+     "note": "Yes 0.9975 (bid 0.997 / ask 0.998, liquidity ~$85k)",
      "url": "https://polymarket.com/event/ecb-interest-rates-december-2026/will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting"
     },
     {
      "publisher": "Reuters poll via Investing.com",
-     "date": "Nov 12 2026",
-     "note": "all 71 economists expect a December hike to 2.75%; 25 of 71 see another in early 2027",
-     "url": "https://www.investing.com/news/economy-news/ecb-set-for-last-rate-hike-in-december-but-inflation-risks-keep-door-open-for-one-more-reuters-poll-5021053"
+     "date": "Dec 9 2026",
+     "note": "all 73 economists expect a 25bp hike to 2.75% on Dec 17; 38 of 73 see another in Q1 2027",
+     "url": "https://www.investing.com/news/economy-news/ecb-to-hike-rates-on-december-17-and-again-next-quarter-economists-say-reuters-poll-5076229"
     },
     {
      "publisher": "Investing.com",
@@ -346,6 +166,18 @@
       97.0
      ],
      "reason": "Rule: judgment, with the thin market as a check (Gamma Yes 0.968, bid 0.963 / ask 0.973, 24h volume ~$0.2k, read Nov 16 ~09:00 Rome). New question-specific information: all 71 economists in the Reuters poll of Nov 10–12 expect a 25bp hike to 2.75% in December; Lane called a hike 'prudent' on an unchanged information set, Nagel sees a 'strong case', and Lagarde said it would take 'significant changes' to alter the direction of travel. Remaining NO risk: a hold after weak data, or a 50bp move (the question is exactly 25bp). Midpoint 91% sits ~6 pts under the market. Stale After → 2026-11-25."
+    },
+    {
+     "date": "2026-12-14",
+     "from": [
+      85.0,
+      97.0
+     ],
+     "to": [
+      91.0,
+      99.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -362,8 +194,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "AVAX has slipped to around $8.40. This asks whether it rallies to at least $13 at any point before year end, which would take a gain of more than 50%.",
    "triggers": [
@@ -491,8 +323,8 @@
    "probHigh": 20.0,
    "midpoint": 10.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Aave is the largest crypto lending app. It held about $15.5B after a sharp drop on Oct 30, and this asks whether a crash cuts that below $10B on any day this year.",
    "triggers": [
@@ -590,8 +422,8 @@
    "probHigh": 2.0,
    "midpoint": 1.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-05",
-   "lastReviewed": "2026-12-03",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "BNB trades near $700 after the Binance hack. This asks whether it can rally more than 40% to $1,000 by year end.",
    "triggers": [
@@ -701,8 +533,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Bitcoin is near $77k after a weak October and the Binance hack. This asks whether it can still reach $100k before the year ends.",
    "triggers": [
@@ -797,86 +629,98 @@
    "resolvedOn": null
   },
   {
-   "id": "7ce60dadda",
-   "question": "Will Bitcoin trade at or below $50,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
+   "id": "6bad4e1b22",
+   "question": "Will Bitcoin trade at or below $40,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
    "domain": "Crypto",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 15.0,
-   "probHigh": 45.0,
-   "midpoint": 30.0,
+   "probLow": 20.0,
+   "probHigh": 46.0,
+   "midpoint": 33.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-07",
-   "lastReviewed": "2026-12-02",
-   "created": "2026-11-21",
-   "summary": "Bitcoin broke below $60,000 on Nov 20 and hit $55,130 on Nov 21. This asks whether it falls to $50,000 or lower on Binance before the end of 2026.",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
+   "created": "2026-12-05",
+   "summary": "After Bitcoin fell to about $42,000 on Binance on 4 December, this asks whether it drops to $40,000 or lower at any point before the end of 2026. The market puts this a little above even odds.",
    "triggers": [
     {
      "label": "Toward yes",
-     "text": "AI-equity rout deepening after Anthropic's debut (Nasdaq 100 −5.5% on Nov 20), continued spot-ETF outflows (IBIT record −$541M on Nov 19), a break of the $55,130 Nov 21 low and the $57,700 summer low turning into resistance, a hawkish Dec 9 FOMC (hike plus higher dots) or a 50bp signal, another leveraged liquidation wave, Binance-hack coins being sold."
+     "text": "another leg of the post-quantum/cryptography scare (new NSA/NIST or vendor warnings, viral 'break' claims), further US tech-stock selling, more forced selling from BTC-backed loans and leveraged positions (Fear & Greed at 8), continued spot-ETF outflows; a retest of the $42,000 4 Dec low."
     },
     {
      "label": "Toward no",
-     "text": "liquidations and sellers exhausted (Fear & Greed at 9, extreme fear), ETF flows turning positive, AI/tech stocks stabilizing, softer Nov jobs/CPI data, BTC reclaiming $60k–$62k."
+     "text": "BTC reclaims and holds ~$50k, ETF flows turn positive, credible expert pushback that calms the quantum narrative, a risk-on turn in tech stocks."
     }
    ],
-   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $50,000; only the Binance BTC/USDT pair counts. Otherwise NO. Lowest Binance print in the window so far is $55,130 (Nov 21, 2026). Re-score if BTC closes below $53k or above $66k.",
+   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $40,000; only the Binance BTC/USDT pair counts. Otherwise NO. Window low so far $42,000 (Binance, 4 Dec 2026 ~23:00 UTC). Re-score if BTC reclaims $50k or touches $41k.",
    "market": {
     "venue": "Polymarket",
-    "name": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
-    "yesPrice": 43.0,
-    "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": -13.0,
+    "name": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
+    "yesPrice": 34.6,
+    "asOf": "2026-12-07T09:00:00+01:00",
+    "gapPts": -1.6,
     "insideBand": true
    },
    "sources": [
     {
      "publisher": "Polymarket Gamma API",
-     "date": "Nov 21 2026",
-     "note": "'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.43 (bid 0.425 / ask 0.434, liquidity ~$115k), live; resolves on any Binance BTC/USDT 1m Low ≤ $50,000 from Nov 24 2025 to Dec 31 2026 23:59 ET",
-     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111"
+     "date": "Dec 7 2026",
+     "note": "'Will Bitcoin dip to $40,000 by December 31, 2026?' Yes 0.346 (bid 0.343 / ask 0.349), live, rules = Binance BTC/USDT 1m Low to Dec 31 23:59 ET",
+     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
     },
     {
-     "publisher": "Binance BTCUSDT 91×1d klines + ticker",
-     "date": "Nov 21 2026",
-     "note": "spot $57,863, σ90 2.08%/day; low since Nov 24 2025 $55,130 (Nov 21)",
-     "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=91"
+     "publisher": "Binance BTCUSDT 1d klines",
+     "date": "Dec 7 2026",
+     "note": "spot ~$47,873, σ90 2.95%/day, window low $40,832.87 (5 Dec daily candle), $40k not touched",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=92"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Dec 6–7 2026",
+     "note": "BTC low ~$40,900 on Sat 5 Dec, ~7% Sunday rebound, above $48,000 Monday; analysts see relief rally capped near $60k with AI-encryption overhang",
+     "url": "https://www.cnbc.com/2026/12/07/bitcoin-rebounds-ai-encryption.html"
     },
     {
      "publisher": "CoinDesk",
-     "date": "Nov 20 2026",
-     "note": "BTC below $59,000, erasing the Aug–Sep rebound, near the $57,700 summer low; ~$1.5B liquidations; Delphi warns Fed hikes could deepen the selloff",
-     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
-    },
-    {
-     "publisher": "Cointelegraph",
-     "date": "Nov 20 2026",
-     "note": "BTC below $60k for the first time since July; Nasdaq −5.28%; IBIT −$541.1M on Nov 19 (Farside); CoinShares sees $60k–$90k range, temporary break",
-     "url": "https://cointelegraph.com/markets/bitcoin-falls-below-60k-for-first-time-since-july-amid-broader-market-selloff"
+     "date": "Dec 4 2026",
+     "note": "BTC as low as ~$41,700 (index); NSA post-quantum warning, tech selloff, margin calls, Fear & Greed 8",
+     "url": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed"
     }
    ],
    "history": [
     {
-     "date": "2026-11-21",
+     "date": "2026-12-05",
      "from": null,
      "to": [
-      25.0,
-      55.0
+      40.0,
+      70.0
      ],
      "reason": "Forecast opened."
     },
     {
-     "date": "2026-11-26",
+     "date": "2026-12-07",
      "from": [
-      25.0,
-      55.0
+      40.0,
+      70.0
      ],
      "to": [
-      15.0,
-      45.0
+      23.0,
+      53.0
      ],
-     "reason": "(Low). Rule: market anchor cross-checked with touch model. Polymarket Gamma 'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.266 (bid 0.26 / ask 0.272, 24h vol ~$86k) read Nov 26 ~08:58 Rome → 0.75 log-odds shading → anchor 0.318. Touch model: BTC/USDT ~$60,572 is 21% above $50k; σ90 = 2.08%/day (91 Binance daily klines), ~34.7 days → P(touch) 0.12; in this range the model is not in its high-running zone. Old midpoint 0.40 sat ~8 pts above the anchor, beyond the ~6-pt limit; new midpoint 0.30 is ~2 pts under the anchor, tilted toward the model. Half-width 15 (horizon > 1 month). Not a momentum move: the anchor rule required it. 7-day Binance low $55,130 (Nov 21), barrier untouched. Stale After → 2026-11-30."
+     "reason": "Band moved because spot moved away from the barrier: BTC bounced from the 5 Dec Binance low of $40,832.87 (barrier not touched) to ~$47,873, and Polymarket repriced Yes 0.571 → 0.346. Rule: market anchor, logit×0.75 → ≈0.38, midpoint 38%, half-width 15 (~24 days left). Touch model cross-check: S $47,873, B $40,000, σ90 2.95%/day, 24.7 days → ≈0.22 (lower than market); stayed on the anchor per the 5 Dec lesson on catalyst-driven moves. Confidence stays Low (encryption overhang, record-oversold RSI)."
+    },
+    {
+     "date": "2026-12-12",
+     "from": [
+      23.0,
+      53.0
+     ],
+     "to": [
+      20.0,
+      46.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -893,8 +737,8 @@
    "probHigh": 3.0,
    "midpoint": 2.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Ethena's USDe is a synthetic dollar backed by hedged crypto positions. This asks whether it loses its $1 peg badly, below $0.98 for a full day, before year end.",
    "triggers": [
@@ -962,8 +806,8 @@
    "probHigh": 5.0,
    "midpoint": 3.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Ether trades near $2,230 after the Binance hack, well below its October levels. This asks whether a December network upgrade or a turn in ETF flows lifts it to $3,000 before year end.",
    "triggers": [
@@ -1091,8 +935,8 @@
    "probHigh": 3.0,
    "midpoint": 2.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-16",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Glamsterdam is Ethereum's next major upgrade, raising capacity roughly threefold. Its final public test, planned for Oct 26, was postponed with no new date, so this asks whether it can still reach mainnet in 2026.",
    "triggers": [
@@ -1174,6 +1018,18 @@
      "reason": "Rule: judgment (no market), on new question-specific information. As of Nov 2 there is still no Hoodi or mainnet date, and the gates before one are now dated: audit results (ChainSecurity, Dedaub) around Nov 9, a new devnet no earlier than Nov 16–20 to test the non-backwards-compatible builder-onboarding fix (consensus-specs PR 5736, merged Oct 26), then new client releases with operator notice (RockLogic, Nov 2, citing ACDC #190 on Oct 29). EIP-8037 co-author and ACDE chair Ansgar Dietrichs called a mainnet fork before year end 'very unlikely' and agreed it would most likely slip into 2027 (Coindaro, citing ACDE #248). Past Hoodi→mainnet gaps were 35–42 days, so even a late-November Hoodi fork would put mainnet in January. Residual YES path: EIP-8037 dropped, Hoodi rushed in late November and a compressed mainnet date before the holiday freeze. Half-width 4 (capped by distance to 0). Stale After 2026-11-13 (after ACDT #103 Nov 9 and ACDC #191 Nov 12)."
     },
     {
+     "date": "2026-11-11",
+     "from": [
+      3.0,
+      11.0
+     ],
+     "to": [
+      1.0,
+      13.0
+     ],
+     "reason": ""
+    },
+    {
      "date": "2026-11-14",
      "from": [
       1.0,
@@ -1209,11 +1065,11 @@
    "status": "Active",
    "confidence": "Low",
    "probLow": 1.0,
-   "probHigh": 13.0,
-   "midpoint": 7.0,
+   "probHigh": 6.0,
+   "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Hyperliquid's token trades around $84 after topping out near $98 in late October. This asks whether it reaches $100 before year end.",
    "triggers": [
@@ -1233,8 +1089,8 @@
     "url": "https://polymarket.com/event/what-price-will-hyperliquid-hit-before-2027/will-hyperliquid-reach-100-by-december-31-2026",
     "yesPrice": 7.5,
     "asOf": "2026-11-21T08:50:00+01:00",
-    "gapPts": -0.5,
-    "insideBand": true
+    "gapPts": -4.0,
+    "insideBand": false
    },
    "sources": [
     {
@@ -1349,6 +1205,18 @@
       13.0
      ],
      "reason": "Rule: market anchor + touch model; re-score trigger fired (HYPE closed $61.07 on Nov 20, below $65). Polymarket Gamma Yes 0.075 (bid 0.07 / ask 0.08, liquidity ~$61k) read Nov 21 ~08:50 Rome, below 0.15 so used as-is. HYPE/USDT ~$58.35 (Nov 21 low $55.80) needs +71.4% to touch $100; σ90 = 3.58%/day, ~40.9 days → P(touch) 1.9%. Midpoint 7% (≈0.5 pt under the market, tilted toward the model); half-width capped by distance to 0. Re-band is the touch model's spot input under the row's own trigger, not momentum. Stale After stays 2026-11-27."
+    },
+    {
+     "date": "2026-12-09",
+     "from": [
+      1.0,
+      13.0
+     ],
+     "to": [
+      1.0,
+      6.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -1365,8 +1233,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Tanker traffic through the Strait of Hormuz has collapsed after repeated attacks on shipping. This asks whether transits recover to near-normal levels by year end.",
    "triggers": [
@@ -1460,12 +1328,12 @@
    "domain": "Geopolitics",
    "status": "Active",
    "confidence": "Low",
-   "probLow": 55.0,
-   "probHigh": 85.0,
-   "midpoint": 70.0,
+   "probLow": 74.0,
+   "probHigh": 98.0,
+   "midpoint": 86.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-07",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Israel and Iran are in an uneasy ceasefire. This asks whether neither side strikes the other's territory through year end.",
    "triggers": [
@@ -1485,8 +1353,8 @@
     "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-through-december-31-415",
     "yesPrice": 68.5,
     "asOf": "2026-11-11T08:55:00+01:00",
-    "gapPts": 1.5,
-    "insideBand": true
+    "gapPts": 17.5,
+    "insideBand": false
    },
    "sources": [
     {
@@ -1567,6 +1435,18 @@
      "reason": "Rule: market shade (0.75 logit) + judgment. Polymarket Gamma Yes 0.575 (bid 0.57 / ask 0.58, liquidity ~$138k) read Nov 9 ~08:50 Rome → shaded anchor 0.556; the old midpoint 41% sat ~15 pts under it, past the ~6-pt limit. Midpoint now 50%, kept ~5.5 pts under the anchor on question-specific risk: US and Israeli militaries prepared for renewed strikes over the weekend but Trump issued no order and gave Vance 'a few days' for a deal (Jerusalem Post via Iran International, Nov 8); Rubio calls talks unproductive; Israeli Defense Minister Katz says 'regarding Iran, the mission is not yet complete' (Nov 8). No Israel↔Iran qualifying strike found Nov 5–9 (Qeshm/Bandar Abbas blasts attributed by Tasnim to US forces, unverified). Full ±15 widening applied per the standing >1-month rule. Stale After stays 2026-11-13."
     },
     {
+     "date": "2026-11-11",
+     "from": [
+      35.0,
+      65.0
+     ],
+     "to": [
+      45.0,
+      75.0
+     ],
+     "reason": ""
+    },
+    {
      "date": "2026-11-26",
      "from": [
       45.0,
@@ -1589,6 +1469,30 @@
       85.0
      ],
      "reason": "Rule: market anchor (Gamma Yes 0.775, bid 0.77/ask 0.78, liquidity ~$105k, read 2 Dec) shaded → ~0.72; midpoint 70% is ~2 pts under. The earlier cited tilt (Netanyahu pressing for a strike) is partly offset by new question-specific information: AP/Times of Israel (1 Dec) report Netanyahu backed off a strike this week after the Trump administration discouraged it, and Trump said Israel should not attack before a new government is in place. Residual tilt kept for Netanyahu's continued push. No qualifying Israel↔Iran strike found through 2 Dec (an Ilke report surfacing in search describes the June 2026 breach, not a new strike). Stale After → 2026-12-07."
+    },
+    {
+     "date": "2026-12-09",
+     "from": [
+      55.0,
+      85.0
+     ],
+     "to": [
+      61.0,
+      91.0
+     ],
+     "reason": ""
+    },
+    {
+     "date": "2026-12-12",
+     "from": [
+      61.0,
+      91.0
+     ],
+     "to": [
+      74.0,
+      98.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -1605,8 +1509,8 @@
    "probHigh": 9.0,
    "midpoint": 5.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "Mojtaba Khamenei became Iran's de facto leader in March but has rarely been seen since. This asks whether he is removed, incapacitated or replaced by year end, a risk concentrated around possible renewed strikes after the US midterms.",
    "triggers": [
@@ -1688,6 +1592,18 @@
       19.0
      ],
      "reason": "Polymarket Gamma Yes 0.075 (liq ~$235k) read Nov 5; post-Qeshm reporting still treats Mojtaba as SL. Stale After → 2026-11-13. Source: https://polymarket.com/event/iran-leadership-change-by-december-31-974-976-658-482-568-685-996-469-827 ; https://www.aljazeera.com/news/2026/11/4/iran-says-us-reply-to-hormuz-plan-unconvincing-trump-confirms-strikes."
+    },
+    {
+     "date": "2026-11-29",
+     "from": [
+      4.0,
+      19.0
+     ],
+     "to": [
+      1.0,
+      9.0
+     ],
+     "reason": ""
     }
    ],
    "outcome": null,
@@ -1704,8 +1620,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-11-24",
    "summary": "Sky's USDS stablecoin has come under stress after a lending-pool freeze and Korean exchange warnings, but it still trades at $1. This asks whether it falls below 98 cents for a full day before the end of 2026.",
    "triggers": [
@@ -1779,8 +1695,8 @@
    "probHigh": 6.0,
    "midpoint": 3.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Tether's supply has stalled around $183–190B since spring, a sign of little new money entering crypto. This asks whether it jumps to $200B by year end.",
    "triggers": [
@@ -1866,8 +1782,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-09",
-   "lastReviewed": "2026-12-02",
+   "staleAfter": "2026-12-16",
+   "lastReviewed": "2026-12-14",
    "created": "2026-10-18",
    "summary": "Uniswap's token now benefits from protocol fees that fund token burns, and briefly hit $10.94 in September. This asks whether it reaches $11 this year after falling back to about $7.",
    "triggers": [
@@ -1971,8 +1887,8 @@
    "probHigh": 11.0,
    "midpoint": 6.5,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "This asks whether a general Russia–Ukraine ceasefire takes effect by year end and holds for at least ten days. Fighting and long-range strikes are currently intensifying.",
    "triggers": [
@@ -2040,8 +1956,8 @@
    "probHigh": 7.0,
    "midpoint": 4.0,
    "horizon": "2026-12-31",
-   "staleAfter": "2026-12-06",
-   "lastReviewed": "2026-11-29",
+   "staleAfter": "2026-12-22",
+   "lastReviewed": "2026-12-15",
    "created": "2026-10-18",
    "summary": "The Clarity Act would set the main US market-structure rules for crypto. It stalled in the Senate in September; this asks whether it still becomes law in 2026.",
    "triggers": [
@@ -2097,6 +2013,85 @@
      "to": [
       1.0,
       7.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": null,
+   "brier": null,
+   "resolvedOn": null
+  },
+  {
+   "id": "34adc26e88",
+   "question": "Will the FOMC raise the fed funds target range by exactly 25bp at its Jan 26–27, 2027 meeting?",
+   "domain": "Macro",
+   "status": "Active",
+   "confidence": "Medium",
+   "probLow": 54.0,
+   "probHigh": 84.0,
+   "midpoint": 69.0,
+   "horizon": "2027-01-27",
+   "staleAfter": "2026-12-19",
+   "lastReviewed": "2026-12-12",
+   "created": "2026-12-12",
+   "summary": "Asks whether the Federal Reserve follows its December 2026 hike with another quarter-point increase at the January 26–27, 2027 meeting. Fed guidance points that way, while falling oil prices and new inflation data could still change it.",
+   "triggers": [
+    {
+     "label": "Toward +25bp",
+     "text": "core inflation still stuck near 3% (Waller, 11 Dec); December SEP signalling two to three more 2027 hikes; Fed speakers backing a January follow-up; a hot December CPI (mid-January)."
+    },
+    {
+     "label": "Toward hold",
+     "text": "oil keeps falling on Iran de-escalation (WTI ~$77 on 11 Dec), soft December CPI or payrolls, a tech/AI-credit selloff that tightens financial conditions."
+    },
+    {
+     "label": "Toward a 50bp+ hike (also NO)",
+     "text": "an inflation re-acceleration, which Waller said he is not considering now."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves on the change in the upper bound of the target range in the FOMC statement after the Jan 26–27, 2027 meeting versus the level before it (currently 4.25% upper bound after the 9 Dec hike to 4.00–4.25%). YES only for exactly +25bp (a 12.5bp move rounds up to 25). Hold, cut or ≥50bp → NO. If the meeting is moved, re-score on the new date.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
+    "yesPrice": 74.5,
+    "asOf": "2026-12-12T08:50:00+01:00",
+    "gapPts": -5.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 12 2026",
+     "note": "'Will the Fed increase interest rates by 25 bps after the January 2027 meeting?' Yes 0.745 (bid 0.74 / ask 0.75, liquidity ~$579k), live; rules match the FOMC statement for Jan 26–27, 2027",
+     "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+    },
+    {
+     "publisher": "Atlantic Council transcript",
+     "date": "Dec 11 2026",
+     "note": "Waller: SEP signalled two to three more hikes in 2027; January hike pricing ~70% before the meeting and ~75% after; '25 in December and 25 in January it's the same as fifty in December'",
+     "url": "https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/"
+    },
+    {
+     "publisher": "Yahoo Finance",
+     "date": "Dec 11 2026",
+     "note": "Waller: core inflation still around 3% in November CPI; hawkish signal locked in a January hike",
+     "url": "https://finance.yahoo.com/economy/policy/article/feds-waller-fomc-locked-in-hawkish-signal-for-january-hike-matching-a-half-point-move-204128023.html"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 11 2026",
+     "note": "WTI fell ~5% to ~$77 after the House passed 213–208 a resolution to end US military operations in Iran (a disinflation offset)",
+     "url": "https://www.fxstreet.com/analysis/oil-plunges-over-5-on-fragile-us-iran-war-vote-as-equities-rebound-yields-ease-and-bitcoin-hovers-near-46-700-202612111809"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-12",
+     "from": null,
+     "to": [
+      54.0,
+      84.0
      ],
      "reason": "Forecast opened."
     }
@@ -2188,6 +2183,423 @@
   }
  ],
  "resolved": [
+  {
+   "id": "433076857c",
+   "question": "Will Benjamin Netanyahu cease to be Israel's Prime Minister (or his removal be announced) by Dec 20, 2026?",
+   "domain": "Geopolitics",
+   "status": "Resolved-Yes",
+   "confidence": "Medium",
+   "probLow": 86.0,
+   "probHigh": 100.0,
+   "midpoint": 93.0,
+   "horizon": "2026-12-20",
+   "staleAfter": "2026-12-15",
+   "lastReviewed": "2026-12-11",
+   "created": "2026-12-09",
+   "summary": "Tracks whether Benjamin Netanyahu leaves office by 20 December 2026, as Gadi Eisenkot seeks a Knesset confidence vote for a minority government due by 14 December. The market treats the handover as very likely; the main risk is the vote failing or slipping.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "Knesset confidence vote passes and Eisenkot's government is sworn in (session due by 14 Dec); United Torah Judaism or other parties join, widening the margin."
+    },
+    {
+     "label": "Toward no",
+     "text": "Arab-party outside support or Yashar/Change Bloc dissenters waver and the vote fails or slips past 20 Dec; Likud pressure peels off MKs; a security crisis (e.g. renewed Iran strikes) freezes the transition."
+    }
+   ],
+   "resolution": "Resolves Yes if Netanyahu ceases to be Prime Minister for any period, or his resignation/removal is officially announced, by Dec 20, 2026 (ET), per the Israeli government or consensus credible reporting (Polymarket rules). Resolves No otherwise. Wrong if Eisenkot's government fails its confidence vote and Netanyahu stays as caretaker past Dec 20.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Netanyahu out by December 20, 2026?",
+    "url": "https://polymarket.com/event/netanyahu-out-before-2027",
+    "yesPrice": 95.5,
+    "asOf": "2026-12-09T08:50:00+01:00",
+    "gapPts": -2.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 9 2026",
+     "note": "'Netanyahu out by December 20, 2026?' Yes 0.955 (bid 0.95 / ask 0.96, liquidity ~$40k), live, rules checked",
+     "url": "https://polymarket.com/event/netanyahu-out-before-2027"
+    },
+    {
+     "publisher": "Times of Israel",
+     "date": "Dec 7 2026",
+     "note": "Knesset speaker confirms the confidence vote on Eisenkot's government by Monday Dec 14; minority government backed by Arab parties from outside",
+     "url": "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/"
+    },
+    {
+     "publisher": "BBC",
+     "date": "Dec 7 2026",
+     "note": "Change Bloc holds 47 of 120 seats; Likud urges MPs to reject the cabinet",
+     "url": "https://www.bbc.com/news/articles/cmp3e89w1k08o"
+    },
+    {
+     "publisher": "BBC",
+     "date": "Dec 10 2026",
+     "note": "Eisenkot sworn in as PM Thursday night after his minority government won the Knesset confidence vote with 58 votes, ousting Netanyahu",
+     "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": null,
+     "to": [
+      86.0,
+      100.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.0049,
+   "resolvedOn": "2026-12-10"
+  },
+  {
+   "id": "ab9b34b2bd",
+   "question": "Will the FOMC raise the fed funds target range by at least 25bp at its Dec 8–9, 2026 meeting?",
+   "domain": "Macro",
+   "status": "Resolved-Yes",
+   "confidence": "High",
+   "probLow": 89.0,
+   "probHigh": 99.0,
+   "midpoint": 94.0,
+   "horizon": "2026-12-09",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-10",
+   "created": "2026-10-16",
+   "summary": "Futures price a high chance of another Fed hike in December. This tracks whether the FOMC actually raises rates at its Dec 8–9 meeting.",
+   "triggers": [
+    {
+     "label": "Toward hike",
+     "text": "Oct 28 statement/presser signalling more tightening; continued hot CPI/PPI (Sept PPI +6.3% y/y); Brent holding >$100; FedWatch December hike odds staying ≥85%."
+    },
+    {
+     "label": "Toward no hike",
+     "text": "an October hike that pulls the move forward, a sharp growth/labour slowdown, energy ceasefire or Middle East de-escalation pulling oil down, AI-credit stress (e.g. CoreWeave) tightening financial conditions."
+    }
+   ],
+   "resolution": "Resolves NO if the Dec 9 statement leaves the range unchanged or cuts. Note: if the Fed hikes on Oct 28 instead, December odds should be re-scored that day (pulled-forward move), not left stale.",
+   "market": {
+    "venue": "Polymarket",
+    "name": null,
+    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+    "yesPrice": 85.5,
+    "asOf": "2026-11-11T08:55:00+01:00",
+    "gapPts": 8.5,
+    "insideBand": false
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 11 2026",
+     "note": "Fed December 2026 decision market: +25bp Yes 0.855, +50bp+ Yes 0.097, no change 0.0385",
+     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
+    },
+    {
+     "publisher": "CNBC",
+     "date": "Nov 10 2026",
+     "note": "October CPI +0.4% m/m, core +0.3% (vs 0.3%/0.2% expected); Waller open to 50bp; FedWatch fully prices a December hike",
+     "url": "https://www.cnbc.com/2026/11/10/cpi-inflation-report-october-2026.html"
+    },
+    {
+     "publisher": "Investing.com",
+     "date": "Nov 10 2026",
+     "note": "CME FedWatch: 88.8% 25bp / 11.2% 50bp, no hold priced",
+     "url": "https://www.investing.com/news/economy-news/fed-rate-hike-odds-in-december-at-88-after-hot-cpi-cme-fedwatch-5017585"
+    },
+    {
+     "publisher": "Federal Reserve FOMC calendar",
+     "date": null,
+     "note": "Dec 8–9 meeting",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-10-16",
+     "from": null,
+     "to": [
+      72.0,
+      85.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-06",
+     "from": [
+      72.0,
+      85.0
+     ],
+     "to": [
+      54.0,
+      72.0
+     ],
+     "reason": "NEW INFORMATION: the Nov 5 AI/tech rout (Nasdaq -5.5%, S&P -4.4%, 2y yield -12bp) cut December hike pricing from ~80% to ~66% (CME FedWatch) and Reuters says markets no longer fully price the next hike until March. Rule: market anchor. Polymarket Fed +25bp Yes 0.665 (+50bp+ 0.0065; liquidity ~$465k, liquid), so P(>=25bp) ~0.672; shaded anchor logit(q)=0.75logit(0.672) = 0.63; midpoint 63% on the anchor. Half-width ~9 (widened gradually from 6.5 toward 15) because today's October payrolls (14:30 Rome) and Oct CPI can swing odds 10+ pts. Stale After stays 2026-11-13."
+    },
+    {
+     "date": "2026-11-07",
+     "from": [
+      54.0,
+      72.0
+     ],
+     "to": [
+      62.0,
+      80.0
+     ],
+     "reason": "NEW INFORMATION: October payrolls (Nov 6) +165k vs +65k consensus, unemployment 4.1% (from 4.2%), AHE +0.4%, Aug–Sep revised up +84k; Reuters says futures moved December +25bp odds to ~80% from ~75%; 10y ~4.88%. Rule: market anchor. Polymarket Fed December +25bp Yes 0.765 (+50bp+ 0.0065; liquidity ~$776k), so P(>=25bp) ~0.77; shaded anchor logit(q)=0.75logit(0.77) = 0.71; midpoint 71% on the anchor; half-width 9 kept (October CPI still ahead). Stale After stays 2026-11-13."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.0036,
+   "resolvedOn": "2026-12-09"
+  },
+  {
+   "id": "f464f0a00b",
+   "question": "Will the FOMC raise the fed funds target range by 50bp or more at its Dec 8–9, 2026 meeting?",
+   "domain": "Macro",
+   "status": "Resolved-No",
+   "confidence": "Low",
+   "probLow": 1.0,
+   "probHigh": 5.0,
+   "midpoint": 3.0,
+   "horizon": "2026-12-09",
+   "staleAfter": "2026-12-10",
+   "lastReviewed": "2026-12-10",
+   "created": "2026-11-11",
+   "summary": "After a hotter-than-expected October CPI, Fed Governor Waller said a half-point hike should be considered in December. This tracks whether the Fed actually raises rates by 50bp or more on Dec 9, rather than the expected quarter point.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "more FOMC voters beyond Waller openly backing 50bp; hot November CPI or PPI; strong November payrolls (Dec 4); inflation expectations un-anchoring in Michigan/NY Fed surveys; Fed leadership signalling a credibility-driven larger step."
+    },
+    {
+     "label": "Toward no",
+     "text": "Powell/Fed leadership pushing back on 50bp; softer November data; renewed equity/credit stress (as in the early-November tech rout); an Iran deal pulling energy prices down."
+    }
+   ],
+   "resolution": "Resolves Yes if the FOMC statement after the Dec 8–9, 2026 meeting raises the upper bound of the fed funds target range by 50bp or more versus its pre-meeting level (Polymarket rules: changes rounded up to the nearest 25bp). Resolves No on any smaller hike, hold or cut. Resolution source: FOMC statement / federalreserve.gov.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Fed decision in December",
+    "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+    "yesPrice": 1.95,
+    "asOf": "2026-11-21T08:50:00+01:00",
+    "gapPts": 1.1,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Nov 21 2026",
+     "note": "'Fed decision in December' 50+ bps increase Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k), live",
+     "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632"
+    },
+    {
+     "publisher": "NBD",
+     "date": "Nov 20 2026",
+     "note": "December 25bp hike 96.4%, 50bp 3.6%",
+     "url": "https://www.nbd.com.cn/articles/2026-11-20/4653283.html"
+    },
+    {
+     "publisher": "CoinDesk",
+     "date": "Nov 20 2026",
+     "note": "Waller floated a 50bp hike earlier in the week; risk-off selloff across AI stocks and crypto",
+     "url": "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-11-11",
+     "from": null,
+     "to": [
+      1.0,
+      19.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-21",
+     "from": [
+      1.0,
+      19.0
+     ],
+     "to": [
+      1.0,
+      5.0
+     ],
+     "reason": "Rule: market anchor (below 0.15, used as-is). Polymarket Gamma Yes 0.0195 (bid 0.019 / ask 0.020, liquidity ~$700k) read Nov 21 ~08:50 Rome; market live, rules unchanged. New information: even after Waller floated a 50bp move (CNBC, Nov 18) and the Oct minutes showed nearly all participants open to further hikes, CME FedWatch on Nov 20 priced 96.4% for 25bp and only 3.6% for 50bp in December (NBD/CME, Nov 20); the Nov 20 risk-off (Nasdaq 100 −5.5%, BTC < $60k) also argues against an outsized move. Midpoint 3% (≈1 pt above the market, near CME); half-width capped by distance to 0. Stale After → 2026-12-05 (after the Dec 4 jobs report)."
+    }
+   ],
+   "outcome": "No",
+   "brier": 0.0009,
+   "resolvedOn": "2026-12-09"
+  },
+  {
+   "id": "7ce60dadda",
+   "question": "Will Bitcoin trade at or below $50,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
+   "domain": "Crypto",
+   "status": "Resolved-Yes",
+   "confidence": "Low",
+   "probLow": 63.0,
+   "probHigh": 93.0,
+   "midpoint": 78.0,
+   "horizon": "2026-12-31",
+   "staleAfter": "2026-12-05",
+   "lastReviewed": "2026-12-05",
+   "created": "2026-11-21",
+   "summary": "Bitcoin broke below $60,000 on Nov 20 and hit $55,130 on Nov 21. This asks whether it falls to $50,000 or lower on Binance before the end of 2026.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "AI-equity rout deepening after Anthropic's debut (Nasdaq 100 −5.5% on Nov 20), continued spot-ETF outflows (IBIT record −$541M on Nov 19), a break of the $55,130 Nov 21 low and the $57,700 summer low turning into resistance, a hawkish Dec 9 FOMC (hike plus higher dots) or a 50bp signal, another leveraged liquidation wave, Binance-hack coins being sold."
+    },
+    {
+     "label": "Toward no",
+     "text": "liquidations and sellers exhausted (Fear & Greed at 9, extreme fear), ETF flows turning positive, AI/tech stocks stabilizing, softer Nov jobs/CPI data, BTC reclaiming $60k–$62k."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $50,000; only the Binance BTC/USDT pair counts. Otherwise NO. Lowest Binance print in the window so far is $50,855 (Dec 3, 2026). Re-score if BTC reclaims $58k or the post-quantum scare is credibly defused.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will Bitcoin dip to $50,000 by December 31, 2026?",
+    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
+    "yesPrice": 82.8,
+    "asOf": "2026-12-04T08:55:00+01:00",
+    "gapPts": -4.8,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 4 2026",
+     "note": "'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.828 (bid 0.831 / ask 0.834, liquidity ~$98k), live",
+     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111"
+    },
+    {
+     "publisher": "Binance BTCUSDT 1d/1h klines + ticker",
+     "date": "Dec 4 2026",
+     "note": "spot $51,116, σ90 2.30%/day; window low $50,855 (Dec 3, ~13:00 Rome)",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 3 2026",
+     "note": "BTC briefly below $51k after NSA post-quantum warning; >$2.56B liquidations",
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-plunges-below-51k-as-us-quantum-security-warning-rattles-crypto-202612031837"
+    },
+    {
+     "publisher": "CoinDesk",
+     "date": "Dec 3 2026",
+     "note": "BTC at lowest since Aug 2024 as NSA/Cloudflare warnings stoke cryptography fears",
+     "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-11-21",
+     "from": null,
+     "to": [
+      25.0,
+      55.0
+     ],
+     "reason": "Forecast opened."
+    },
+    {
+     "date": "2026-11-26",
+     "from": [
+      25.0,
+      55.0
+     ],
+     "to": [
+      15.0,
+      45.0
+     ],
+     "reason": "(Low). Rule: market anchor cross-checked with touch model. Polymarket Gamma 'Will Bitcoin dip to $50,000 by December 31, 2026?' Yes 0.266 (bid 0.26 / ask 0.272, 24h vol ~$86k) read Nov 26 ~08:58 Rome → 0.75 log-odds shading → anchor 0.318. Touch model: BTC/USDT ~$60,572 is 21% above $50k; σ90 = 2.08%/day (91 Binance daily klines), ~34.7 days → P(touch) 0.12; in this range the model is not in its high-running zone. Old midpoint 0.40 sat ~8 pts above the anchor, beyond the ~6-pt limit; new midpoint 0.30 is ~2 pts under the anchor, tilted toward the model. Half-width 15 (horizon > 1 month). Not a momentum move: the anchor rule required it. 7-day Binance low $55,130 (Nov 21), barrier untouched. Stale After → 2026-11-30."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.0484,
+   "resolvedOn": "2026-12-04"
+  },
+  {
+   "id": "45335c4534",
+   "question": "Will Bitcoin trade at or below $45,000 on Binance BTC/USDT (any 1-minute low) by Dec 31, 2026?",
+   "domain": "Crypto",
+   "status": "Resolved-Yes",
+   "confidence": "Low",
+   "probLow": 25.0,
+   "probHigh": 55.0,
+   "midpoint": 40.0,
+   "horizon": "2026-12-31",
+   "staleAfter": "2026-12-07",
+   "lastReviewed": "2026-12-05",
+   "created": "2026-12-04",
+   "summary": "After Bitcoin's sharp 3 December sell-off on post-quantum cryptography fears took it to about $51,000, this tracks whether the slide extends to $45,000 on Binance before the end of 2026.",
+   "triggers": [
+    {
+     "label": "Toward yes",
+     "text": "a break of $50k (the next liquid level, now ~2% below spot), more AI/post-quantum disclosures naming ECDSA/secp256k1 or a credible practical attack claim, further ETF outflows and liquidation waves (>$2.56B on 3 Dec), a hawkish Dec 9 FOMC (hike plus higher dots), weak Nasdaq/AI equities."
+    },
+    {
+     "label": "Toward no",
+     "text": "officials and researchers confirming no practical threat to Bitcoin's elliptic-curve signatures (NSA/CISA said no immediate, widespread threat), a concrete Bitcoin post-quantum migration plan gaining traction, liquidations exhausted and BTC reclaiming $55k–$58k, softer jobs/CPI data."
+    }
+   ],
+   "resolution": "Per Polymarket rules: resolves YES immediately if any Binance BTC/USDT 1-minute candle between Nov 24, 2025 14:00 ET and Dec 31, 2026 23:59 ET has a final Low ≤ $45,000; only the Binance BTC/USDT pair counts. Otherwise NO. Window low so far $50,855 (Dec 3, 2026). Re-score if BTC reclaims $58k or touches $47k.",
+   "market": {
+    "venue": "Polymarket",
+    "name": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+    "yesPrice": 44.45,
+    "asOf": "2026-12-04T08:55:00+01:00",
+    "gapPts": -4.5,
+    "insideBand": true
+   },
+   "sources": [
+    {
+     "publisher": "Polymarket Gamma API",
+     "date": "Dec 4 2026",
+     "note": "'Will Bitcoin dip to $45,000 by December 31, 2026?' Yes 0.4445 (bid 0.438 / ask 0.451, liquidity ~$112k), live",
+     "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573"
+    },
+    {
+     "publisher": "Binance BTCUSDT 1d/1h klines + ticker",
+     "date": "Dec 4 2026",
+     "note": "spot $51,116, σ90 2.30%/day; window low $50,855 (Dec 3, ~13:00 Rome)",
+     "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100"
+    },
+    {
+     "publisher": "FXStreet",
+     "date": "Dec 3 2026",
+     "note": "BTC briefly below $51k after NSA post-quantum warning; >$2.56B liquidations",
+     "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-plunges-below-51k-as-us-quantum-security-warning-rattles-crypto-202612031837"
+    },
+    {
+     "publisher": "CoinDesk",
+     "date": "Dec 3 2026",
+     "note": "BTC at lowest since Aug 2024 as NSA/Cloudflare warnings stoke cryptography fears",
+     "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-04",
+     "from": null,
+     "to": [
+      25.0,
+      55.0
+     ],
+     "reason": "Forecast opened."
+    }
+   ],
+   "outcome": "Yes",
+   "brier": 0.36,
+   "resolvedOn": "2026-12-04"
+  },
   {
    "id": "37cc34ac5c",
    "question": "By Nov 30, 2026, will the US government officially confirm a suspension of intelligence sharing with Ukraine or of PURL weapons purchases for Ukraine?",

@@ -308,6 +308,34 @@ for (const theme of ['light', 'dark']) for (const [width, height] of [[466,678],
         await page.locator('#f-synthetic-p21-0').scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(process.env.PATTERN21_EVIDENCE_DIR,`viewport-closed-${theme}-${width}.png`)});
       }
+      await t.test('return visit keeps both confidence and forecast changes', async () => {
+        const returning = structuredClone(fixture);
+        const moved = returning.predictions[0];
+        moved.history[0].to = [30, 45];
+        moved.history.push({ date:'2026-12-02', from:[30, 45], to:[38, 52], reason:'Synthetic revision.' });
+        await page.route('**/data/predictions.json', route => route.fulfill({ json:returning }));
+        await page.addInitScript(() => localStorage.setItem('pd-seen', JSON.stringify({
+          at:'2026-12-01T12:00:00Z', gen:'2026-12-01T09:00:00Z'
+        })));
+        await page.reload({waitUntil:'domcontentloaded'});
+        const movedRow = page.locator('#f-synthetic-p21-0');
+        const summary = movedRow.locator(':scope > summary');
+        const button = summary.getByRole('button', { name:'moved', exact:true });
+        await button.focus();
+        await page.keyboard.press('Enter');
+        assert.match(await page.locator(':focus').textContent(), /Band history/);
+        const detail = movedRow.locator('.fc-body .band');
+        assert.match(await detail.getAttribute('aria-label'), /confidence low, .*moved since your last visit from 30 to 45/);
+        assert.equal(await detail.locator('.band-previous').isVisible(), true);
+        assert.equal(await summary.locator('.pd-summary-track .band-range').evaluate(el => getComputedStyle(el).backgroundColor), view.rows.find(r => r.id === moved.id).fill);
+        const resolved = page.locator(`#resolved li[id="${returning.resolved[0].id}"]`);
+        assert.equal(await resolved.locator('.c-out .visit-mark').textContent(), 'new');
+        assert.equal(await resolved.locator('.brier-ruler').isVisible(), true);
+        assert.deepEqual(errors, []);
+        if (process.env.PATTERN21_SCREENSHOTS === '1') {
+          await movedRow.screenshot({path:path.join(process.env.PATTERN21_EVIDENCE_DIR,`returning-${theme}-${width}.png`)});
+        }
+      });
     } finally { await page.close(); }
   });
 }
