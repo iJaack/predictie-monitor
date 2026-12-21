@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const PredictieFigure = require('../assets/forecast-figure.js');
 const source = fs.readFileSync('assets/app.js', 'utf8');
 const at = '2024-12-09T12:00:00.000Z';
 const gen = '2024-12-14T08:00:00Z';
@@ -23,7 +24,7 @@ function load(raw, blocked, loaded = false) {
     setItem(key, value) { if (blocked === 'set') throw Error(); writes.push([key, JSON.parse(value)]); }
   } };
   const script = source.replace('module.exports = {', 'module.exports = { bandSvg, renderForecastFigures,');
-  vm.runInNewContext(script, { module, window, document, addEventListener: on,
+  vm.runInNewContext(script, { module, window, document, PredictieFigure, addEventListener: on,
     MutationObserver: class { observe() {} },
     fetch: () => loaded ? Promise.resolve({ ok: true, json: () => data }) : new Promise(() => {}) });
   return { ...module.exports, events, writes, reads, document, window };
@@ -145,11 +146,12 @@ test('a moved forecast announces its current band only when available', async ()
   const app = load(JSON.stringify({ at, gen: 'older' }), null, true);
   await new Promise(setImmediate);
   const label = (probLow, probHigh) =>
-    app.bandSvg({ ...row, probLow, probHigh }).match(/aria-label="([^"]*)"/)[1];
-  assert.equal(label(44, 58), 'Band 44 to 58 percent, moved since your last visit from 38 to 52');
+    app.bandSvg({ ...row, probLow, probHigh, confidence: 'Medium' }).match(/aria-label="([^"]*)"/)[1];
+  assert.match(label(44, 58), /^Band 44 to 58 percent, .*confidence medium, .*moved since your last visit from 38 to 52$/);
   const unavailable = label(null, null);
   assert.match(unavailable, /Interval unavailable/);
   assert.doesNotMatch(unavailable, /Band 0 to 0/);
+  assert.doesNotMatch(unavailable, /moved since your last visit/);
 });
 
 test('only the detail band shows the previous interval on a moved forecast', async () => {

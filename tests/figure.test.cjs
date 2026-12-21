@@ -6,6 +6,17 @@ const { history, data, steps } = require('../assets/forecast-figure.js');
 const fixture = require('./fixtures/synthetic/predictions.json');
 const TODAY = '2026-11-17';
 
+test('US-3 band names preserve missing values, signed gaps, ties and no market', () => {
+  const { bandLabel } = require('../assets/forecast-figure.js');
+  const p = { probLow: 38, probHigh: 52, midpoint: 45, confidence: 'Low', market: { yesPrice: 31, gapPts: 14 } };
+  assert.equal(bandLabel(p), 'Band 38 to 52 percent, midpoint 45, confidence low, market 31, 14 points above the market');
+  assert.match(bandLabel({ ...p, market: { yesPrice: 59, gapPts: -14 } }), /14 points below the market/);
+  assert.match(bandLabel({ ...p, market: { yesPrice: 45, gapPts: 0 } }), /level with the market/);
+  assert.match(bandLabel({ ...p, market: { yesPrice: 0, gapPts: null } }), /market 0, gap unavailable/);
+  assert.equal(bandLabel({ probLow: null, probHigh: null, midpoint: null }), 'Interval unavailable, midpoint unavailable, confidence unavailable, no liquid market');
+  assert.match(bandLabel({ ...p, midpoint: NaN, market: { yesPrice: NaN } }), /midpoint unavailable, confidence low, no liquid market/);
+});
+
 test('site template keeps the summary figure and detail band without mounting a second figure', () => {
   const app = fs.readFileSync('assets/app.js', 'utf8');
   const html = fs.readFileSync('index.html', 'utf8');
@@ -69,10 +80,35 @@ function load({ reduced = false, rm = false } = {}) {
   vm.runInContext(fs.readFileSync('assets/forecast-figure.js', 'utf8'), context);
   const flush = () => observers.filter((o) => o.target?.tagName === 'svg').forEach((o) => o.fn());
   return { group, label, frames, timers, reads, observers, resizes, root, media, flush,
-    add(p) { const host = group.appendChild(new Element()); const figure = window.PredictieFigure.init(host, p, TODAY); flush(); return { host, figure }; },
+    add(p, view) { const host = group.appendChild(new Element()); if (view) host.dataset.forecastFigure = view; const figure = window.PredictieFigure.init(host, p, TODAY); flush(); return { host, figure }; },
     advance(time) { now = time; const pending = [...frames.values()]; frames.clear(); pending.forEach((fn) => fn(time)); }
   };
 }
+
+test('US-2/9 summary interval owns a separate track without remapping historical data', () => {
+  const ui=load();
+  const p={question:'Synthetic summary',created:'2026-11-15',probLow:38,probHigh:52,midpoint:45,confidence:'Low',market:{yesPrice:31,gapPts:14}};
+  const {host,figure}=ui.add(p,'list');
+  const track=host.querySelector('.pd-summary-track');
+  assert.ok(track);assert.equal(track.getAttribute('aria-hidden'),'true');
+  assert.equal(track.getAttribute('style'),'--pd-confidence:24%');
+  assert.equal(track.querySelector('.band-range').getAttribute('style'),'left:38%;width:14%');
+  assert.equal(track.querySelector('.band-mid').getAttribute('style'),'left:45%;');
+  assert.equal(track.querySelector('.band-mkt').getAttribute('style'),'left:31%;');
+  const path=host.querySelector('.jk-figure-line').getAttribute('d');
+  ui.resizes.forEach(fn=>fn());ui.flush();
+  assert.equal(host.querySelector('.pd-summary-track'),track);
+  assert.equal(host.querySelector('.jk-figure-line').getAttribute('d'),path);
+  figure.update({...p,probLow:100,probHigh:100,midpoint:100,confidence:'High',market:null},TODAY);
+  assert.equal(track.getAttribute('style'),'--pd-confidence:100%');
+  assert.equal(track.querySelector('.band-range').getAttribute('style'),'left:99.2%;width:0.8%');
+  assert.equal(track.querySelector('.band-mkt'),null);
+  figure.update({...p,probLow:null,probHigh:null,midpoint:null,market:null},TODAY);
+  assert.equal(track.querySelector('.band-range'),null);
+  assert.equal(track.querySelector('.band-mid'),null);
+  assert.equal(track.querySelector('.band-mkt'),null);
+  figure.destroy();assert.equal(host._jkFigure,undefined);
+});
 
 test('daily UTC carry-forward uses published revisions, last same-day revision, and terminal snapshot', () => {
   const p = { created: '2026-11-12', midpoint: 62, history: [
