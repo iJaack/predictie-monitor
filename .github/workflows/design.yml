@@ -21,4 +21,4 @@ jobs:
       - run: python3 tests/forma_v2_test.py
       - run: node --test tests/motion.test.cjs
       - name: No animation longer than 280 ms
-        run: python3 .github/design/check_motion.py assets/*.css assets/*.js vendor/jaack/tokens.css
+        run: python3 .github/design/check_motion.py assets/*.css assets/*.js vendor/jaack/*.css vendor/jaack/*.js
